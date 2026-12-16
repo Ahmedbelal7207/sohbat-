@@ -214,9 +214,9 @@
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 13px;
+            padding: 12px;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s;
@@ -235,7 +235,7 @@
             background-color: #f1f5f9;
             color: var(--text-main);
             border: 1.5px solid #cbd5e1;
-            padding: 11px 16px;
+            padding: 11px 14px;
             border-radius: 10px;
             font-size: 0.95rem;
             font-weight: 700;
@@ -314,7 +314,7 @@
             outline: none;
         }
 
-        /* قسم الجروب */
+        /* قسم الجروب وتعدد الجروبات */
         .section-title {
             font-size: 1.1rem;
             font-weight: 800;
@@ -325,10 +325,38 @@
             justify-content: space-between;
         }
 
+        .group-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .group-tab-btn {
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .group-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         .group-actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+            margin-bottom: 12px;
         }
 
         .group-streak-banner {
@@ -558,7 +586,7 @@
     <!-- شاشة إكمال البيانات لأول مرة (Onboarding) -->
     <div id="onboarding-section" class="card hidden">
         <h2 style="color: var(--primary); margin-bottom: 6px;">أهلاً بك! أكمل بياناتك</h2>
-        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">تظهر هذه البيانات لأعضاء مجموعتك فقط</p>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">تظهر هذه البيانات لأعضاء مجموعاتك فقط</p>
         
         <form id="onboarding-form">
             <div class="form-group">
@@ -633,45 +661,56 @@
             </div>
         </div>
 
-        <!-- قسم الجروب (الصحبة) -->
+        <!-- قسم الجروبات (الصحبة) -->
         <div class="card" id="group-card">
             <div class="section-title">
-                <span>🤝 مجموعة الصحبة</span>
+                <span>🤝 مجموعات الصحبة</span>
                 <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود الجروب"></span>
             </div>
 
-            <!-- حالة: المستخدم ليس في جروب -->
-            <div id="no-group-view">
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
-                    انضم لمجموعة مع أصحابك أو أنشئ مجموعة جديدة؛ ستريك المجموعة يزيد فقط لما كلكم تقرأوا وردكم اليومي!
-                </p>
-                <div class="group-actions-grid">
-                    <button type="button" id="show-create-group-btn" class="btn-submit">➕ Create Group</button>
-                    <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 Join Group</button>
-                </div>
+            <!-- شريط التنقل بين الجروبات المشترك فيها المستخدم -->
+            <div id="user-groups-tabs" class="group-tabs hidden"></div>
 
-                <!-- فورم إنشاء جروب -->
-                <div id="create-group-box" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
-                    <div class="form-group">
-                        <label>اسم المجموعة الجديدة</label>
-                        <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
-                    </div>
-                    <button type="button" id="confirm-create-group-btn" class="btn-submit">تأكيد إنشاء المجموعة</button>
-                </div>
-
-                <!-- فورم الانضمام لجروب -->
-                <div id="join-group-box" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
-                    <div class="form-group">
-                        <label>أدخل كود المجموعة</label>
-                        <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
-                    </div>
-                    <button type="button" id="confirm-join-group-btn" class="btn-submit">انضمام الآن</button>
-                </div>
-                <div id="group-action-status" class="status-msg hidden"></div>
+            <!-- أزرار إنشاء أو انضمام لجروب (متاحة دائماً لإضافة جروبات جديدة) -->
+            <div class="group-actions-grid">
+                <button type="button" id="show-create-group-btn" class="btn-submit">➕ Create Group</button>
+                <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 Join Group</button>
             </div>
 
-            <!-- حالة: المستخدم داخل جروب -->
-            <div id="in-group-view" class="hidden">
+            <!-- فورم إنشاء جروب -->
+            <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label>اسم المجموعة الجديدة</label>
+                    <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" id="confirm-create-group-btn" class="btn-submit">تأكيد الإنشاء</button>
+                    <button type="button" id="cancel-create-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                </div>
+            </div>
+
+            <!-- فورم الانضمام لجروب -->
+            <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label>أدخل كود المجموعة</label>
+                    <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" id="confirm-join-group-btn" class="btn-submit">انضمام الآن</button>
+                    <button type="button" id="cancel-join-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                </div>
+            </div>
+            <div id="group-action-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
+            <!-- حالة: المستخدم ليس في أي جروب -->
+            <div id="no-group-view">
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;">
+                    انضم لمجموعة أو أكثر مع أصحابك؛ ستريك كل مجموعة يزيد لما جميع أعضائها يقرأوا وردهم اليومي!
+                </p>
+            </div>
+
+            <!-- حالة: عرض الجروب المختار حالياً -->
+            <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
                 <div style="font-weight: 800; font-size: 1rem; margin-bottom: 10px;" id="active-group-title"></div>
                 
                 <!-- بانر ستريك الجروب -->
@@ -683,20 +722,20 @@
                     <div style="font-size: 1.5rem; font-weight: 800; color: var(--fire);" id="group-streak-count">0 يوم</div>
                 </div>
 
-                <!-- دعوة صديق باليوزر نيم (تظهر بعد إنشاء/دخول الجروب) -->
+                <!-- دعوة صديق باليوزر نيم -->
                 <div class="invite-box">
                     <input type="text" id="invite-username-input" placeholder="اكتب Username صديقك لدعوته..." dir="ltr">
                     <button type="button" id="invite-member-btn">Invite ➕</button>
                 </div>
-                <div id="invite-status" class="status-msg hidden"></div>
+                <div id="invite-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
 
                 <!-- قائمة أعضاء الجروب وحالتهم اليوم -->
                 <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: var(--text-muted);">
-                    أعضاء المجموعة وحالة اليوم:
+                    أعضاء هذه المجموعة وحالة اليوم:
                 </div>
                 <div id="group-members-list"></div>
 
-                <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
+                <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة هذه المجموعة</button>
             </div>
         </div>
 
@@ -719,10 +758,10 @@
             </form>
         </div>
 
-        <!-- سجل إنجازات أعضاء مجموعتك فقط -->
+        <!-- سجل إنجازات أعضاء المجموعة المختارة حالياً -->
         <div class="card" id="group-feed-card">
             <div class="section-title">
-                <span>📜 أحدث قراءات مجموعتك</span>
+                <span id="feed-section-title">📜 أحدث قراءات المجموعة</span>
             </div>
             <div id="achievements-list">
                 <div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>
@@ -754,7 +793,6 @@
         query, 
         where,
         getDocs,
-        orderBy, 
         limit, 
         onSnapshot, 
         serverTimestamp,
@@ -777,10 +815,8 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // تفعيل "تذكرني" بشكل دائم
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    // دوال مساعدة للتاريخ والعمر
     function getTodayStr() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -807,34 +843,34 @@
     // حالة التطبيق
     let currentUser = null;
     let userProfile = null;
+    let userGroupsList = [];
+    let selectedGroupId = null;
+
     let unsubscribeUser = null;
+    let unsubscribeUserGroups = null;
     let unsubscribeGroup = null;
     let unsubscribeMembers = null;
     let unsubscribeFeed = null;
 
-    // عناصر الواجهة
     const loadingScreen = document.getElementById('loading-screen');
     const authSection = document.getElementById('auth-section');
     const onboardingSection = document.getElementById('onboarding-section');
     const appSection = document.getElementById('app-section');
 
-    // مراقبة حالة المصادقة
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUser = user;
-            // الاستماع لبيانات المستخدم في Firestore
             const userRef = doc(db, "users", user.uid);
+            
             unsubscribeUser = onSnapshot(userRef, (docSnap) => {
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
                 if (!docSnap.exists() || !docSnap.data().username) {
-                    // أول مرة يسجل: اعرض شاشة إكمال البيانات
                     document.getElementById('ob-name').value = user.displayName || '';
                     onboardingSection.classList.remove('hidden');
                     appSection.classList.add('hidden');
                 } else {
-                    // مستخدم مسجل بياناته: ادخل على التطبيق الكامل
                     userProfile = docSnap.data();
                     onboardingSection.classList.add('hidden');
                     appSection.classList.remove('hidden');
@@ -844,10 +880,25 @@
                 loadingScreen.classList.add('hidden');
                 alert("تنبيه من قاعدة البيانات: " + err.message);
             });
+
+            // الاستماع لكل الجروبات اللي المستخدم عضو فيها
+            const myGroupsQuery = query(collection(db, "groups"), where("members", "array-contains", user.uid));
+            unsubscribeUserGroups = onSnapshot(myGroupsQuery, (snap) => {
+                userGroupsList = [];
+                snap.forEach(d => {
+                    userGroupsList.push({ id: d.id, ...d.data() });
+                });
+                renderGroupTabsAndView();
+            });
+
         } else {
             currentUser = null;
             userProfile = null;
+            userGroupsList = [];
+            selectedGroupId = null;
+
             if (unsubscribeUser) unsubscribeUser();
+            if (unsubscribeUserGroups) unsubscribeUserGroups();
             if (unsubscribeGroup) unsubscribeGroup();
             if (unsubscribeMembers) unsubscribeMembers();
             if (unsubscribeFeed) unsubscribeFeed();
@@ -859,7 +910,6 @@
         }
     });
 
-    // تسجيل الدخول بجوجل
     document.getElementById('google-login-btn').addEventListener('click', async () => {
         const authError = document.getElementById('auth-error');
         authError.classList.add('hidden');
@@ -871,10 +921,8 @@
         }
     });
 
-    // تسجيل الخروج
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
-    // حفظ بيانات أول مرة (Onboarding)
     document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const obError = document.getElementById('ob-error');
@@ -896,7 +944,6 @@
         obBtn.textContent = "جاري التحقق والحفظ...";
 
         try {
-            // التأكد إن اليوزر نيم مش متاخد
             const q = query(collection(db, "users"), where("username", "==", rawUsername));
             const snap = await getDocs(q);
             if (!snap.empty) {
@@ -915,7 +962,7 @@
                 lastStreakDate: "",
                 todayDate: getTodayStr(),
                 todayPages: 0,
-                groupId: null,
+                groupIds: [],
                 createdAt: serverTimestamp()
             });
         } catch (err) {
@@ -927,22 +974,18 @@
         }
     });
 
-    // عرض وتحديث واجهة المستخدم الرئيسية
     function renderUserDashboard() {
         const today = getTodayStr();
         const yesterday = getYesterdayStr();
 
-        // تحديث الهيدر الشخصي (الاسم + العمر المحسوب تلقائياً + النوع + اليوزر نيم)
         const age = calculateAge(userProfile.dob);
         document.getElementById('user-name').textContent = `${userProfile.name} (@${userProfile.username})`;
         document.getElementById('user-meta').textContent = `${userProfile.gender} • ${age} سنة`;
         document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
 
-        // حساب صفحات اليوم والستريك الفردي الفعلي
         const todayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
         const dailyGoal = userProfile.dailyGoal || 2;
         
-        // لو آخر يوم عمل فيه ستريك لا هو النهاردة ولا إمبارح، يبقى الستريك الفردي اتكسر
         let effectiveStreak = userProfile.personalStreak || 0;
         if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) {
             effectiveStreak = 0;
@@ -955,33 +998,68 @@
         const isGoalMetToday = todayPages >= dailyGoal;
         document.getElementById('personal-streak-box').classList.toggle('done', isGoalMetToday);
         document.getElementById('today-pages-box').classList.toggle('done', isGoalMetToday);
+    }
 
-        // إدارة عرض الجروب
-        if (userProfile.groupId) {
-            document.getElementById('no-group-view').classList.add('hidden');
-            document.getElementById('in-group-view').classList.remove('hidden');
-            listenToGroup(userProfile.groupId);
-        } else {
+    // عرض شريط التبويبات بين الجروبات وتحديث الجروب المختار
+    function renderGroupTabsAndView() {
+        const tabsEl = document.getElementById('user-groups-tabs');
+        const noGroupView = document.getElementById('no-group-view');
+        const inGroupView = document.getElementById('in-group-view');
+        const codeBadge = document.getElementById('group-code-display');
+
+        if (userGroupsList.length === 0) {
+            selectedGroupId = null;
             if (unsubscribeGroup) unsubscribeGroup();
             if (unsubscribeMembers) unsubscribeMembers();
             if (unsubscribeFeed) unsubscribeFeed();
-            document.getElementById('no-group-view').classList.remove('hidden');
-            document.getElementById('in-group-view').classList.add('hidden');
-            document.getElementById('group-code-display').classList.add('hidden');
+
+            tabsEl.classList.add('hidden');
+            noGroupView.classList.remove('hidden');
+            inGroupView.classList.add('hidden');
+            codeBadge.classList.add('hidden');
+            document.getElementById('feed-section-title').textContent = '📜 أحدث قراءات المجموعة';
             document.getElementById('achievements-list').innerHTML = '<div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>';
+            return;
         }
+
+        // التأكد إن الجروب المختار حالياً موجود في قائمة جروبات المستخدم
+        if (!selectedGroupId || !userGroupsList.some(g => g.id === selectedGroupId)) {
+            selectedGroupId = userGroupsList[0].id;
+        }
+
+        tabsEl.classList.remove('hidden');
+        tabsEl.innerHTML = '';
+        userGroupsList.forEach(g => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `group-tab-btn ${g.id === selectedGroupId ? 'active' : ''}`;
+            btn.textContent = `${g.name} (${g.members ? g.members.length : 1})`;
+            btn.onclick = () => {
+                if (selectedGroupId !== g.id) {
+                    selectedGroupId = g.id;
+                    renderGroupTabsAndView();
+                }
+            };
+            tabsEl.appendChild(btn);
+        });
+
+        noGroupView.classList.add('hidden');
+        inGroupView.classList.remove('hidden');
+        listenToGroup(selectedGroupId);
     }
 
-    // تغيير الهدف اليومي
     document.getElementById('daily-goal-select').addEventListener('change', async (e) => {
         const newGoal = parseInt(e.target.value, 10);
         await updateDoc(doc(db, "users", currentUser.uid), { dailyGoal: newGoal });
     });
 
-    // إظهار وإخفاء فورم إنشاء / انضمام لجروب
     document.getElementById('show-create-group-btn').addEventListener('click', () => {
         document.getElementById('create-group-box').classList.remove('hidden');
         document.getElementById('join-group-box').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-create-group-btn').addEventListener('click', () => {
+        document.getElementById('create-group-box').classList.add('hidden');
     });
 
     document.getElementById('show-join-group-btn').addEventListener('click', () => {
@@ -989,9 +1067,14 @@
         document.getElementById('create-group-box').classList.add('hidden');
     });
 
-    // إنشاء جروب جديد
+    document.getElementById('cancel-join-group-btn').addEventListener('click', () => {
+        document.getElementById('join-group-box').classList.add('hidden');
+    });
+
+    // إنشاء جروب جديد (متاح في أي وقت)
     document.getElementById('confirm-create-group-btn').addEventListener('click', async () => {
-        const groupName = document.getElementById('new-group-name').value.trim();
+        const nameInput = document.getElementById('new-group-name');
+        const groupName = nameInput.value.trim();
         if (!groupName) return;
 
         const code = 'QRN-' + Math.floor(1000 + Math.random() * 9000);
@@ -1006,13 +1089,18 @@
         });
 
         await updateDoc(doc(db, "users", currentUser.uid), {
-            groupId: groupRef.id
+            groupIds: arrayUnion(groupRef.id)
         });
+
+        nameInput.value = '';
+        document.getElementById('create-group-box').classList.add('hidden');
+        selectedGroupId = groupRef.id;
     });
 
-    // الانضمام لجروب بالكود
+    // الانضمام لجروب بالكود (متاح في أي وقت)
     document.getElementById('confirm-join-group-btn').addEventListener('click', async () => {
-        const code = document.getElementById('join-group-code').value.trim().toUpperCase();
+        const codeInput = document.getElementById('join-group-code');
+        const code = codeInput.value.trim().toUpperCase();
         const statusEl = document.getElementById('group-action-status');
         statusEl.classList.add('hidden');
         if (!code) return;
@@ -1027,22 +1115,40 @@
         }
 
         const groupDoc = snap.docs[0];
+        const groupData = groupDoc.data();
+
+        if (groupData.members && groupData.members.includes(currentUser.uid)) {
+            statusEl.textContent = "أنت منضم بالفعل لهذه المجموعة!";
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+            return;
+        }
+
         await updateDoc(doc(db, "groups", groupDoc.id), {
             members: arrayUnion(currentUser.uid)
         });
         await updateDoc(doc(db, "users", currentUser.uid), {
-            groupId: groupDoc.id
+            groupIds: arrayUnion(groupDoc.id)
         });
+
+        codeInput.value = '';
+        document.getElementById('join-group-box').classList.add('hidden');
+        selectedGroupId = groupDoc.id;
+
+        statusEl.textContent = `تم الانضمام لمجموعة "${groupData.name}" بنجاح!`;
+        statusEl.className = "status-msg status-success";
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 3000);
     });
 
-    // دعوة صديق بالـ Username
+    // دعوة صديق بالـ Username (يسمح بدعوته حتى لو مشترك في جروبات تانية)
     document.getElementById('invite-member-btn').addEventListener('click', async () => {
         const input = document.getElementById('invite-username-input');
         const statusEl = document.getElementById('invite-status');
         const targetUsername = input.value.trim().toLowerCase().replace('@', '');
         statusEl.classList.add('hidden');
 
-        if (!targetUsername || !userProfile.groupId) return;
+        if (!targetUsername || !selectedGroupId) return;
 
         const q = query(collection(db, "users"), where("username", "==", targetUsername));
         const snap = await getDocs(q);
@@ -1055,19 +1161,20 @@
 
         const friendDoc = snap.docs[0];
         const friendData = friendDoc.data();
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
 
-        if (friendData.groupId) {
-            statusEl.textContent = "هذا المستخدم منضم بالفعل لمجموعة أخرى!";
+        if (activeGroup && activeGroup.members && activeGroup.members.includes(friendDoc.id)) {
+            statusEl.textContent = "هذا المستخدم موجود بالفعل في هذه المجموعة!";
             statusEl.className = "status-msg status-error";
             statusEl.classList.remove('hidden');
             return;
         }
 
-        await updateDoc(doc(db, "groups", userProfile.groupId), {
+        await updateDoc(doc(db, "groups", selectedGroupId), {
             members: arrayUnion(friendDoc.id)
         });
         await updateDoc(doc(db, "users", friendDoc.id), {
-            groupId: userProfile.groupId
+            groupIds: arrayUnion(selectedGroupId)
         });
 
         input.value = '';
@@ -1077,19 +1184,21 @@
         setTimeout(() => statusEl.classList.add('hidden'), 3000);
     });
 
-    // مغادرة الجروب
+    // مغادرة الجروب الحالي فقط
     document.getElementById('leave-group-btn').addEventListener('click', async () => {
-        if (!confirm("هل أنت متأكد من مغادرة المجموعة؟")) return;
-        const gId = userProfile.groupId;
+        if (!selectedGroupId) return;
+        if (!confirm("هل أنت متأكد من مغادرة هذه المجموعة؟")) return;
+        const gId = selectedGroupId;
+        selectedGroupId = null;
         await updateDoc(doc(db, "groups", gId), {
             members: arrayRemove(currentUser.uid)
         });
         await updateDoc(doc(db, "users", currentUser.uid), {
-            groupId: null
+            groupIds: arrayRemove(gId)
         });
     });
 
-    // الاستماع لبيانات الجروب وأعضائه وحساب ستريك الجروب
+    // الاستماع لبيانات الجروب المختار وأعضائه وحساب ستريك الجروب
     function listenToGroup(groupId) {
         if (unsubscribeGroup) unsubscribeGroup();
         if (unsubscribeMembers) unsubscribeMembers();
@@ -1101,6 +1210,8 @@
             const groupData = gSnap.data();
 
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
+            document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
+
             const codeBadge = document.getElementById('group-code-display');
             codeBadge.textContent = `الكود: ${groupData.code} 📋`;
             codeBadge.classList.remove('hidden');
@@ -1110,9 +1221,16 @@
                 setTimeout(() => codeBadge.textContent = `الكود: ${groupData.code} 📋`, 2000);
             };
 
-            // الاستماع لكل أعضاء الجروب
-            const membersQuery = query(collection(db, "users"), where("groupId", "==", groupId));
+            const memberUids = groupData.members || [];
             if (unsubscribeMembers) unsubscribeMembers();
+
+            if (memberUids.length === 0) {
+                document.getElementById('group-members-list').innerHTML = '';
+                return;
+            }
+
+            // جلب بيانات أعضاء هذا الجروب عبر مصفوفة members
+            const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
             unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
                 const membersListEl = document.getElementById('group-members-list');
                 membersListEl.innerHTML = '';
@@ -1157,13 +1275,11 @@
                     membersListEl.appendChild(row);
                 });
 
-                // منطق حساب ستريك الجروب الجماعي
                 let currentGroupStreak = groupData.groupStreak || 0;
                 if (groupData.lastGroupStreakDate !== today && groupData.lastGroupStreakDate !== yesterday) {
                     currentGroupStreak = 0;
                 }
 
-                // إذا أتم جميع الأعضاء ورد اليوم ولم يُحسب ستريك الجروب لليوم بعد
                 if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
                     const newGroupStreak = (groupData.lastGroupStreakDate === yesterday) ? (currentGroupStreak + 1) : 1;
                     currentGroupStreak = newGroupStreak;
@@ -1187,7 +1303,7 @@
             });
         });
 
-        // الاستماع لسجل قراءات أعضاء هذا الجروب فقط
+        // الاستماع لسجل قراءات أعضاء هذا الجروب (يدعم السجلات القديمة والجديدة)
         const feedQuery = query(
             collection(db, "achievements"),
             where("groupId", "==", groupId),
@@ -1197,11 +1313,10 @@
         unsubscribeFeed = onSnapshot(feedQuery, (snapshot) => {
             const listEl = document.getElementById('achievements-list');
             if (snapshot.empty) {
-                listEl.innerHTML = '<div class="loader">لا توجد قراءات مسجلة في مجموعتكم اليوم بعد!</div>';
+                listEl.innerHTML = '<div class="loader">لا توجد قراءات مسجلة في هذه المجموعة بعد!</div>';
                 return;
             }
 
-            // ترتيب القراءات من الأحدث للأقدم داخل المتصفح
             const docsList = [];
             snapshot.forEach(d => docsList.push(d.data()));
             docsList.sort((a, b) => {
@@ -1240,7 +1355,7 @@
         });
     }
 
-    // تسجيل القراءة وتحديث الستريك الفردي
+    // تسجيل القراءة ونشرها في كل الجروبات المشترك بها المستخدم
     document.getElementById('achievement-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentUser || !userProfile) return;
@@ -1271,7 +1386,6 @@
 
             let newLastStreakDate = userProfile.lastStreakDate || "";
 
-            // إذا حقق الهدف اليومي لأول مرة النهاردة، زوّد الستريك الفردي
             if (newTodayPages >= goal && newLastStreakDate !== today) {
                 newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
                 newLastStreakDate = today;
@@ -1285,16 +1399,19 @@
                 lastStreakDate: newLastStreakDate
             });
 
-            // 2. إضافة سجل القراءة (مربوط بالجروب لو منضم لجروب)
-            await addDoc(collection(db, "achievements"), {
-                uid: currentUser.uid,
-                groupId: userProfile.groupId || "none",
-                name: userProfile.name,
-                photoURL: userProfile.photoURL || '',
-                pages: pagesAdded,
-                note: noteText,
-                createdAt: serverTimestamp()
-            });
+            // 2. إضافة سجل القراءة في كل الجروبات المنضم ليها المستخدم
+            const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+            for (const gId of targetGroups) {
+                await addDoc(collection(db, "achievements"), {
+                    uid: currentUser.uid,
+                    groupId: gId,
+                    name: userProfile.name,
+                    photoURL: userProfile.photoURL || '',
+                    pages: pagesAdded,
+                    note: noteText,
+                    createdAt: serverTimestamp()
+                });
+            }
 
             document.getElementById('pages-input').value = '';
             document.getElementById('note-input').value = '';

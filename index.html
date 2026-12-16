@@ -24,6 +24,8 @@
             --danger: #ef4444;
             --fire: #f97316;
             --fire-bg: #fff7ed;
+            --gold: #d97706;
+            --gold-bg: #fefce8;
         }
 
         * {
@@ -248,12 +250,12 @@
             background-color: #e2e8f0;
         }
 
-        /* كارت الستريك الفردي */
+        /* كارت الستريك الفردي والختمات */
         .streak-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .streak-box {
@@ -270,7 +272,7 @@
         }
 
         .streak-number {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--fire);
             line-height: 1.2;
@@ -285,6 +287,55 @@
             color: var(--text-muted);
             font-weight: 600;
             margin-top: 4px;
+        }
+
+        .total-khatma-banner {
+            background: linear-gradient(135deg, #fefce8, #fef3c7);
+            border: 1.5px solid #fcd34d;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .khatma-banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .khatma-title-tag {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        .khatma-pages-small {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #b45309;
+        }
+
+        .khatma-progress-value {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #78350f;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(180, 83, 9, 0.15);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #0f766e);
+            border-radius: 999px;
+            transition: width 0.4s ease;
         }
 
         .goal-selector-row {
@@ -409,6 +460,125 @@
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
+        }
+
+        /* الليدربورد (Leaderboard) */
+        .leaderboard-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #0f766e;
+        }
+
+        .lb-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+
+        .lb-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .lb-row.rank-1 {
+            background: linear-gradient(135deg, #fefce8, #ffffff);
+            border-color: #facc15;
+        }
+
+        .lb-row.rank-2 {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            border-color: #cbd5e1;
+        }
+
+        .lb-row.rank-3 {
+            background: linear-gradient(135deg, #fff7ed, #ffffff);
+            border-color: #fdba74;
+        }
+
+        .lb-rank-badge {
+            font-size: 1.15rem;
+            font-weight: 800;
+            min-width: 28px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .lb-user-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lb-user-info img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .lb-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lb-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lb-progress-text {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .lb-mini-bar {
+            width: 100%;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .lb-mini-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+        }
+
+        .lb-pages-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
         }
 
         .member-row {
@@ -585,6 +755,82 @@
             background: var(--danger);
             color: #ffffff;
         }
+
+        /* إشعار الأذكار المنبثق (Toast) */
+        .zikr-toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(130%);
+            background: linear-gradient(135deg, #064e3b, #0f766e);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(6, 78, 59, 0.38);
+            border: 1.5px solid #fbbf24;
+            z-index: 9999;
+            width: 92%;
+            max-width: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        .zikr-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .zikr-toast-body {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .zikr-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .zikr-tag {
+            font-size: 0.72rem;
+            color: #fde68a;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .zikr-text {
+            font-size: 0.98rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .zikr-close {
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .zikr-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -660,7 +906,7 @@
             <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
 
-        <!-- كارت الستريك الفردي والهدف اليومي -->
+        <!-- كارت الستريك الفردي والختمات والهدف اليومي -->
         <div class="card">
             <div class="section-title">
                 <span>🔥 إنجازك الفردي</span>
@@ -675,6 +921,19 @@
                     <div class="streak-label">صفحات اليوم / الهدف</div>
                 </div>
             </div>
+
+            <!-- شريط إجمالي الختمات والأجزاء -->
+            <div class="total-khatma-banner">
+                <div class="khatma-banner-top">
+                    <span class="khatma-title-tag">🏆 إجمالي رصيدك في الختمة</span>
+                    <span class="khatma-pages-small" id="user-total-pages-text">0 / 604 صفحة</span>
+                </div>
+                <div class="khatma-progress-value" id="user-khatma-label">0 صفحة</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="user-khatma-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
             <div class="goal-selector-row">
                 <label for="daily-goal-select">الهدف اليومي لاحتساب الستريك:</label>
                 <select id="daily-goal-select">
@@ -733,7 +992,7 @@
             <!-- حالة: المستخدم ليس في أي جروب -->
             <div id="no-group-view">
                 <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;">
-                    انضم لمجموعة أو أكثر مع أصحابك؛ ستريك كل مجموعة يزيد لما جميع أعضائها يقرأوا وردهم اليومي!
+                    انضم لمجموعة أو أكثر مع أصحابك؛ وتنافسوا في الليدربورد على من يختم القرآن أسرع!
                 </p>
             </div>
 
@@ -750,6 +1009,15 @@
                     <div style="font-size: 1.5rem; font-weight: 800; color: var(--fire);" id="group-streak-count">0 يوم</div>
                 </div>
 
+                <!-- الليدربورد التنافسية للمجموعة -->
+                <div class="leaderboard-box">
+                    <div class="leaderboard-header">
+                        <span>🏆 ترتيب المتنافسين (الختمات والأجزاء)</span>
+                        <span style="font-size: 0.74rem; color: var(--text-muted);">المصحف = 604 صفحة</span>
+                    </div>
+                    <div id="group-leaderboard-list"></div>
+                </div>
+
                 <!-- دعوة صديق باليوزر نيم -->
                 <div class="invite-box">
                     <input type="text" id="invite-username-input" placeholder="اكتب Username صديقك لدعوته..." dir="ltr">
@@ -759,7 +1027,7 @@
 
                 <!-- قائمة أعضاء الجروب وحالتهم اليوم -->
                 <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: var(--text-muted);">
-                    أعضاء هذه المجموعة وحالة اليوم:
+                    متابعة الورد اليومي للأعضاء:
                 </div>
                 <div id="group-members-list"></div>
 
@@ -801,6 +1069,18 @@
     </div>
 </div>
 
+<!-- إشعار الأذكار المنبثق كل دقيقة -->
+<div id="zikr-toast" class="zikr-toast" role="status" aria-live="polite">
+    <div class="zikr-toast-body" id="zikr-toast-body" title="اضغط للإغلاق">
+        <span class="zikr-icon">🌿</span>
+        <div>
+            <span class="zikr-tag">اذكر الله يذكرك</span>
+            <div class="zikr-text" id="zikr-text">لا إله إلا الله</div>
+        </div>
+    </div>
+    <button type="button" id="zikr-close-btn" class="zikr-close" aria-label="إغلاق">×</button>
+</div>
+
 <!-- Firebase SDKs -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -829,7 +1109,8 @@
         onSnapshot, 
         serverTimestamp,
         arrayUnion,
-        arrayRemove
+        arrayRemove,
+        increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -848,6 +1129,51 @@
     const provider = new GoogleAuthProvider();
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
+
+    const QURAN_TOTAL_PAGES = 604;
+    const JUZ_PAGES = 20;
+
+    // صياغة الكلمات العربية للأرقام (ختمة / جزء / صفحة)
+    function formatArabicCount(n, singular, dual, plural3to10, singular11plus) {
+        if (n === 1) return singular;
+        if (n === 2) return dual;
+        if (n >= 3 && n <= 10) return `${n} ${plural3to10}`;
+        return `${n} ${singular11plus}`;
+    }
+
+    // تحويل إجمالي الصفحات إلى (ختمة + جزء + صفحة) بدقة المصحف (604 صفحة)
+    function formatQuranProgress(totalPages) {
+        const pages = Math.max(0, Math.floor(totalPages || 0));
+        if (pages === 0) return "0 صفحة";
+
+        const khatmas = Math.floor(pages / QURAN_TOTAL_PAGES);
+        const remAfterKhatma = pages % QURAN_TOTAL_PAGES;
+
+        // كل جزء = 20 صفحة، والجزء الـ 30 يمتد من 580 إلى 603 (24 صفحة) ليكتمل المصحف عند 604
+        let juz = Math.floor(remAfterKhatma / JUZ_PAGES);
+        let remPages = remAfterKhatma % JUZ_PAGES;
+
+        if (juz >= 30) {
+            juz = 29;
+            remPages = remAfterKhatma - (29 * JUZ_PAGES);
+        }
+
+        const parts = [];
+        if (khatmas > 0) {
+            parts.push(formatArabicCount(khatmas, "ختمة", "ختمتان", "ختمات", "ختمة"));
+        }
+        if (juz > 0) {
+            parts.push(formatArabicCount(juz, "جزء", "جزآن", "أجزاء", "جزءاً"));
+        }
+        if (remPages > 0) {
+            parts.push(formatArabicCount(remPages, "صفحة", "صفحتان", "صفحات", "صفحة"));
+        }
+
+        if (khatmas > 0 && parts.length === 1) {
+            return parts[0] + " كاملة 🏆";
+        }
+        return parts.join(" + ");
+    }
 
     function getTodayStr() {
         const d = new Date();
@@ -877,6 +1203,7 @@
     let userProfile = null;
     let userGroupsList = [];
     let selectedGroupId = null;
+    let hasMigratedTotalPages = false;
 
     let unsubscribeUser = null;
     let unsubscribeUserGroups = null;
@@ -894,7 +1221,7 @@
             currentUser = user;
             const userRef = doc(db, "users", user.uid);
             
-            unsubscribeUser = onSnapshot(userRef, (docSnap) => {
+            unsubscribeUser = onSnapshot(userRef, async (docSnap) => {
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
@@ -904,6 +1231,33 @@
                     appSection.classList.add('hidden');
                 } else {
                     userProfile = docSnap.data();
+
+                    // ترحيل تلقائي لإجمالي الصفحات للحسابات القديمة مرة واحدة
+                    if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
+                        hasMigratedTotalPages = true;
+                        try {
+                            const achSnap = await getDocs(query(collection(db, "achievements"), where("uid", "==", user.uid)));
+                            // لتفادي تكرار الجمع لو اتسجلت في أكتر من جروب، ناخد القيمة الأعلى أو نجمعها بذكاء
+                            const uniqueTimestamps = new Set();
+                            let calculatedTotal = 0;
+                            achSnap.forEach(aDoc => {
+                                const d = aDoc.data();
+                                const key = d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id;
+                                if (!uniqueTimestamps.has(key)) {
+                                    uniqueTimestamps.add(key);
+                                    calculatedTotal += (d.pages || 0);
+                                }
+                            });
+                            if (calculatedTotal === 0 && (userProfile.todayPages || 0) > 0) {
+                                calculatedTotal = userProfile.todayPages;
+                            }
+                            await updateDoc(userRef, { totalPages: calculatedTotal });
+                            return;
+                        } catch (e) {
+                            console.warn("Migration note:", e);
+                        }
+                    }
+
                     onboardingSection.classList.add('hidden');
                     appSection.classList.remove('hidden');
                     renderUserDashboard();
@@ -928,6 +1282,7 @@
             userProfile = null;
             userGroupsList = [];
             selectedGroupId = null;
+            hasMigratedTotalPages = false;
 
             if (unsubscribeUser) unsubscribeUser();
             if (unsubscribeUserGroups) unsubscribeUserGroups();
@@ -994,6 +1349,7 @@
                 lastStreakDate: "",
                 todayDate: getTodayStr(),
                 todayPages: 0,
+                totalPages: 0,
                 groupIds: [],
                 createdAt: serverTimestamp()
             });
@@ -1030,6 +1386,15 @@
         const isGoalMetToday = todayPages >= dailyGoal;
         document.getElementById('personal-streak-box').classList.toggle('done', isGoalMetToday);
         document.getElementById('today-pages-box').classList.toggle('done', isGoalMetToday);
+
+        // تحديث بانر إجمالي الختمات والأجزاء
+        const totalPages = userProfile.totalPages || 0;
+        const currentCyclePages = totalPages % QURAN_TOTAL_PAGES;
+        const cyclePercent = Math.min(100, Math.round((currentCyclePages / QURAN_TOTAL_PAGES) * 100));
+
+        document.getElementById('user-khatma-label').textContent = formatQuranProgress(totalPages);
+        document.getElementById('user-total-pages-text').textContent = `${currentCyclePages} / ${QURAN_TOTAL_PAGES} صفحة (الإجمالي: ${totalPages})`;
+        document.getElementById('user-khatma-bar').style.width = `${totalPages > 0 && currentCyclePages === 0 ? 100 : cyclePercent}%`;
     }
 
     function renderGroupTabsAndView() {
@@ -1211,7 +1576,6 @@
         setTimeout(() => statusEl.classList.add('hidden'), 3000);
     });
 
-    // مغادرة الجروب الحالي فقط
     document.getElementById('leave-group-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         if (!confirm("هل أنت متأكد من مغادرة هذه المجموعة؟")) return;
@@ -1225,7 +1589,6 @@
         });
     });
 
-    // حذف الجروب نهائياً (متاح لمنشئ الجروب فقط)
     document.getElementById('delete-group-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
@@ -1244,7 +1607,6 @@
             const gId = selectedGroupId;
             const members = activeGroup.members || [];
 
-            // إزالة معرف الجروب من ملفات الأعضاء
             for (const memberUid of members) {
                 try {
                     await updateDoc(doc(db, "users", memberUid), {
@@ -1255,7 +1617,6 @@
                 }
             }
 
-            // حذف وثيقة الجروب نفسه من قاعدة البيانات
             await deleteDoc(doc(db, "groups", gId));
             selectedGroupId = null;
         } catch (err) {
@@ -1279,7 +1640,6 @@
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
             document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
 
-            // إظهار زرار حذف المجموعة لمنشئ الجروب فقط
             const deleteBtn = document.getElementById('delete-group-btn');
             if (groupData.createdBy === currentUser.uid) {
                 deleteBtn.classList.remove('hidden');
@@ -1301,22 +1661,28 @@
 
             if (memberUids.length === 0) {
                 document.getElementById('group-members-list').innerHTML = '';
+                document.getElementById('group-leaderboard-list').innerHTML = '';
                 return;
             }
 
             const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
             unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
                 const membersListEl = document.getElementById('group-members-list');
+                const leaderboardEl = document.getElementById('group-leaderboard-list');
                 membersListEl.innerHTML = '';
+                leaderboardEl.innerHTML = '';
 
                 const today = getTodayStr();
                 const yesterday = getYesterdayStr();
                 let allMembersDoneToday = true;
                 let memberCount = 0;
+                const membersArray = [];
 
                 mSnap.forEach((mDoc) => {
                     memberCount++;
                     const m = mDoc.data();
+                    membersArray.push({ id: mDoc.id, ...m });
+
                     const mTodayPages = (m.todayDate === today) ? (m.todayPages || 0) : 0;
                     const mGoal = m.dailyGoal || 2;
                     const mDoneToday = mTodayPages >= mGoal;
@@ -1350,6 +1716,42 @@
                         </div>
                     `;
                     membersListEl.appendChild(row);
+                });
+
+                // ترتيب الأعضاء تنازلياً حسب إجمالي الصفحات المقروءة للـ Leaderboard
+                membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
+
+                membersArray.forEach((m, idx) => {
+                    const rank = idx + 1;
+                    const totalP = m.totalPages || 0;
+                    const progressText = formatQuranProgress(totalP);
+                    const cyclePages = totalP % QURAN_TOTAL_PAGES;
+                    const cyclePct = totalP > 0 && cyclePages === 0 ? 100 : Math.min(100, Math.round((cyclePages / QURAN_TOTAL_PAGES) * 100));
+
+                    let rankDisplay = `#${rank}`;
+                    let rankClass = '';
+                    if (rank === 1) { rankDisplay = '🥇'; rankClass = 'rank-1'; }
+                    else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
+                    else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
+
+                    const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
+                    const lbRow = document.createElement('div');
+                    lbRow.className = `lb-row ${rankClass}`;
+                    lbRow.innerHTML = `
+                        <div class="lb-rank-badge">${rankDisplay}</div>
+                        <div class="lb-user-info">
+                            <img src="${avatar}" alt="${escapeHtml(m.name)}">
+                            <div class="lb-details">
+                                <div class="lb-name">${escapeHtml(m.name)}</div>
+                                <div class="lb-progress-text">${progressText}</div>
+                                <div class="lb-mini-bar">
+                                    <div class="lb-mini-fill" style="width: ${cyclePct}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lb-pages-pill">${totalP} ص</div>
+                    `;
+                    leaderboardEl.appendChild(lbRow);
                 });
 
                 let currentGroupStreak = groupData.groupStreak || 0;
@@ -1419,7 +1821,7 @@
                             <span class="achievement-name">${escapeHtml(data.name)}</span>
                             <span class="achievement-time">${timeString}</span>
                         </div>
-                        <div class="achievement-amount">📖 قرأ ${data.pages} صفحات</div>
+                        <div class="achievement-amount">📖 قرأ ${formatQuranProgress(data.pages)}</div>
                         ${data.note ? `<div class="achievement-note">"${escapeHtml(data.note)}"</div>` : ''}
                     </div>
                 `;
@@ -1466,11 +1868,14 @@
                 newLastStreakDate = today;
             }
 
+            const newTotalPages = (userProfile.totalPages || 0) + pagesAdded;
+
             await updateDoc(doc(db, "users", currentUser.uid), {
                 todayDate: today,
                 todayPages: newTodayPages,
                 personalStreak: newStreak,
-                lastStreakDate: newLastStreakDate
+                lastStreakDate: newLastStreakDate,
+                totalPages: increment(pagesAdded)
             });
 
             const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
@@ -1489,12 +1894,13 @@
             document.getElementById('pages-input').value = '';
             document.getElementById('note-input').value = '';
             
+            const progressMsg = formatQuranProgress(newTotalPages);
             formStatus.textContent = newTodayPages >= goal 
-                ? "عاش! تم تسجيل قراءتك وإتمام هدفك اليومي 🔥" 
-                : `تم تسجيل ${pagesAdded} صفحات! متبقي ${goal - newTodayPages} لإتمام هدف اليوم.`;
+                ? `عاش! أتممت هدف اليوم 🔥 إجمالي رصيدك الآن: ${progressMsg}` 
+                : `تم تسجيل ${formatQuranProgress(pagesAdded)}! إجمالي رصيدك الآن: ${progressMsg}`;
             formStatus.className = "status-msg status-success";
             formStatus.classList.remove('hidden');
-            setTimeout(() => formStatus.classList.add('hidden'), 4000);
+            setTimeout(() => formStatus.classList.add('hidden'), 4500);
 
         } catch (error) {
             formStatus.textContent = "خطأ في الحفظ: " + error.message;
@@ -1512,6 +1918,43 @@
         div.textContent = text;
         return div.innerHTML;
     }
+
+    // إشعار الأذكار المنبثق كل دقيقة (60 ثانية)
+    const azkarList = [
+        "لا إله إلا الله",
+        "اللهم صلِّ وسلم وبارك على سيدنا محمد",
+        "لا حول ولا قوة إلا بالله",
+        "سبحان الله وبحمده، سبحان الله العظيم",
+        "أستغفر الله العظيم وأتوب إليه",
+        "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر"
+    ];
+
+    let zikrIndex = 0;
+    let zikrHideTimeout = null;
+    const zikrToast = document.getElementById('zikr-toast');
+    const zikrTextEl = document.getElementById('zikr-text');
+
+    function showZikrToast() {
+        zikrTextEl.textContent = azkarList[zikrIndex];
+        zikrIndex = (zikrIndex + 1) % azkarList.length;
+
+        zikrToast.classList.add('show');
+
+        if (zikrHideTimeout) clearTimeout(zikrHideTimeout);
+        zikrHideTimeout = setTimeout(() => {
+            zikrToast.classList.remove('show');
+        }, 7000);
+    }
+
+    function hideZikrToast() {
+        zikrToast.classList.remove('show');
+        if (zikrHideTimeout) clearTimeout(zikrHideTimeout);
+    }
+
+    document.getElementById('zikr-close-btn').addEventListener('click', hideZikrToast);
+    document.getElementById('zikr-toast-body').addEventListener('click', hideZikrToast);
+
+    setInterval(showZikrToast, 60000);
 </script>
 
 <!-- تسجيل الـ Service Worker لتفعيل التثبيت كـ App -->

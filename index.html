@@ -154,6 +154,7 @@
             border-radius: 16px;
             margin-bottom: 16px;
             border: 1px solid var(--border-color);
+            gap: 8px;
         }
 
         .user-info {
@@ -182,6 +183,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .user-name-text {
@@ -198,7 +200,7 @@
             color: var(--text-muted);
             padding: 2px 7px;
             border-radius: 6px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
             flex-shrink: 0;
@@ -764,16 +766,19 @@
             height: 38px;
             border-radius: 50%;
             object-fit: cover;
+            flex-shrink: 0;
         }
 
         .achievement-content {
             flex: 1;
+            min-width: 0;
         }
 
         .achievement-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             margin-bottom: 4px;
         }
 
@@ -783,8 +788,16 @@
         }
 
         .achievement-time {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
+        }
+
+        .achievement-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .achievement-amount {
@@ -795,6 +808,28 @@
             display: inline-block;
             padding: 3px 10px;
             border-radius: 6px;
+        }
+
+        .btn-delete-reading {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete-reading:hover:not(:disabled) {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-delete-reading:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .achievement-note {
@@ -835,13 +870,23 @@
             font-size: 0.95rem;
         }
 
+        /* أزرار إدارة الجروب في الأسفل */
         .group-footer-actions {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-top: 12px;
-            padding-top: 10px;
+            padding-top: 12px;
             border-top: 1px dashed #e2e8f0;
+        }
+
+        .admin-controls-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .btn-leave-group {
@@ -857,19 +902,36 @@
             color: var(--danger);
         }
 
-        .btn-delete-group {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: var(--danger);
-            padding: 6px 12px;
+        .btn-reset-group {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #b45309;
+            padding: 6px 11px;
             border-radius: 8px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
         }
 
-        .btn-delete-group:hover {
+        .btn-reset-group:hover:not(:disabled) {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        .btn-delete-group {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete-group:hover:not(:disabled) {
             background: var(--danger);
             color: #ffffff;
         }
@@ -983,6 +1045,7 @@
                     <div class="user-name-row">
                         <span class="user-name-text" id="user-name"></span>
                         <button type="button" id="edit-name-btn" class="btn-edit-name" title="تعديل الاسم">تعديل ✏️</button>
+                        <button type="button" id="reset-personal-btn" class="btn-edit-name" style="color: #b45309; background: #fef3c7;" title="تصفير رصيدي الشخصي">تصفير رصيدي 🔄</button>
                     </div>
                     <span class="user-meta-text" id="user-meta"></span>
                 </div>
@@ -990,7 +1053,7 @@
             <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
 
-        <!-- 1. نموذج تسجيل القراءة اليومية (في المقدمة لسهولة الوصول) -->
+        <!-- 1. نموذج تسجيل القراءة اليومية -->
         <div class="card">
             <div class="section-title">
                 <span>📖 سجّل قراءتك الآن</span>
@@ -1152,9 +1215,13 @@
                     <div id="invite-status" class="status-msg hidden"></div>
                 </details>
 
+                <!-- أزرار التحكم أسفل الجروب (للمسؤول: تصفير السجل أو حذف المجموعة) -->
                 <div class="group-footer-actions">
                     <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
-                    <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة نهائياً</button>
+                    <div class="admin-controls-wrap">
+                        <button type="button" id="reset-group-history-btn" class="btn-reset-group hidden">🧹 تصفير سجل المجموعة</button>
+                        <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1329,15 +1396,18 @@
         return parts.join(" + ");
     }
 
+    function formatDateToStr(dateObj) {
+        return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
     function getTodayStr() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return formatDateToStr(new Date());
     }
 
     function getYesterdayStr() {
         const d = new Date();
         d.setDate(d.getDate() - 1);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return formatDateToStr(d);
     }
 
     let currentUser = null;
@@ -1366,7 +1436,6 @@
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
-                // إنشاء حساب تلقائي سلس للمستخدم الجديد باستخدام اسمه وصورته من جوجل بدون أي خطوات معقدة!
                 if (!docSnap.exists() || !docSnap.data().username) {
                     if (isCreatingDefaultProfile) return;
                     isCreatingDefaultProfile = true;
@@ -1402,10 +1471,8 @@
 
                 userProfile = docSnap.data();
 
-                // تنفيذ الانضمام التلقائي لو جاي من رابط دعوة
                 await processPendingInvite(user.uid);
 
-                // ترحيل تلقائي لإجمالي الصفحات للحسابات القديمة
                 if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
                     hasMigratedTotalPages = true;
                     try {
@@ -1414,7 +1481,7 @@
                         let calculatedTotal = 0;
                         achSnap.forEach(aDoc => {
                             const d = aDoc.data();
-                            const key = d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id;
+                            const key = d.batchId || (d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id);
                             if (!uniqueTimestamps.has(key)) {
                                 uniqueTimestamps.add(key);
                                 calculatedTotal += (d.pages || 0);
@@ -1479,7 +1546,7 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
-    // تعديل الاسم بسهولة بضغطة واحدة
+    // تعديل الاسم
     document.getElementById('edit-name-btn').addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
         const newName = prompt("اكتب الاسم اللي تحب يظهر لأصحابك:", userProfile.name);
@@ -1487,6 +1554,25 @@
             await updateDoc(doc(db, "users", currentUser.uid), {
                 name: newName.trim()
             });
+        }
+    });
+
+    // تصفير الرصيد الشخصي للمستخدم الحالي فقط
+    document.getElementById('reset-personal-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        if (!confirm("هل تريد تصفير رصيدك الشخصي (إجمالي الصفحات، ورد اليوم، والستريك) للبدء من الصفر؟\nملاحظة: هذا الإجراء يصفر بياناتك الشخصية فقط ولا يؤثر على باقي الأعضاء.")) return;
+
+        try {
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                todayDate: getTodayStr(),
+                todayPages: 0,
+                personalStreak: 0,
+                lastStreakDate: "",
+                totalPages: 0
+            });
+            alert("✅ تم تصفير رصيدك الشخصي بنجاح!");
+        } catch (err) {
+            alert("حدث خطأ: " + err.message);
         }
     });
 
@@ -1752,6 +1838,50 @@
         });
     });
 
+    // ميزة مشرف الجروب: تصفير سجل قراءات المجموعة وستريك المجموعة فقط
+    document.getElementById('reset-group-history-btn').addEventListener('click', async () => {
+        if (!selectedGroupId) return;
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup || activeGroup.createdBy !== currentUser.uid) {
+            alert("عذراً، مشرف المجموعة (المنشئ) فقط هو من يملك صلاحية تصفير سجل المجموعة.");
+            return;
+        }
+
+        if (!confirm(`هل أنت متأكد من مسح كل سجل قراءات مجموعة "${activeGroup.name}" وتصفير ستريك المجموعة؟\n(لن يتم المساس بالرصيد الشخصي لأي عضو).`)) return;
+
+        const resetBtn = document.getElementById('reset-group-history-btn');
+        resetBtn.disabled = true;
+        resetBtn.textContent = "جاري المسح...";
+
+        try {
+            const achQuery = query(collection(db, "achievements"), where("groupId", "==", selectedGroupId));
+            const achSnap = await getDocs(achQuery);
+
+            const deletePromises = [];
+            achSnap.forEach((docSnap) => {
+                deletePromises.push(deleteDoc(doc(db, "achievements", docSnap.id)));
+            });
+            await Promise.all(deletePromises);
+
+            await updateDoc(doc(db, "groups", selectedGroupId), {
+                groupStreak: 0,
+                lastGroupStreakDate: ""
+            });
+
+            const statusEl = document.getElementById('group-action-status');
+            statusEl.textContent = `🧹 تم مسح كل سجل القراءات في مجموعة "${activeGroup.name}" وتصفير ستريك المجموعة بنجاح!`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4500);
+        } catch (err) {
+            alert("تعذر مسح سجل المجموعة: " + err.message);
+        } finally {
+            resetBtn.disabled = false;
+            resetBtn.textContent = "🧹 تصفير سجل المجموعة";
+        }
+    });
+
+    // ميزة مشرف الجروب: حذف المجموعة بالكامل
     document.getElementById('delete-group-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
@@ -1786,9 +1916,91 @@
             alert("تعذر حذف المجموعة: " + err.message);
         } finally {
             deleteBtn.disabled = false;
-            deleteBtn.textContent = "🗑️ حذف المجموعة نهائياً";
+            deleteBtn.textContent = "🗑️ حذف المجموعة";
         }
     });
+
+    // دالة حذف قراءة مسجلة بالخطأ (تحذفها من كل الجروبات وتخصم صفحاتها من رصيد المستخدم)
+    async function deleteSingleReading(docId, readingData, btnElement) {
+        if (!currentUser || !userProfile || readingData.uid !== currentUser.uid) return;
+
+        const pagesToRemove = readingData.pages || 0;
+        if (!confirm(`هل تريد حذف هذه القراءة (${formatQuranProgress(pagesToRemove)})؟\nسيتم حذفها من كل مجموعاتك وخصمها من رصيدك.`)) {
+            return;
+        }
+
+        if (btnElement) {
+            btnElement.disabled = true;
+            btnElement.textContent = "جاري الحذف...";
+        }
+
+        try {
+            // 1. حذف مستند القراءة من كل المجموعات التي نُشرت فيها في نفس الدفعة
+            if (readingData.batchId) {
+                const batchQuery = query(
+                    collection(db, "achievements"),
+                    where("uid", "==", currentUser.uid),
+                    where("batchId", "==", readingData.batchId)
+                );
+                const batchSnap = await getDocs(batchQuery);
+                const delPromises = [];
+                batchSnap.forEach(d => delPromises.push(deleteDoc(doc(db, "achievements", d.id))));
+                await Promise.all(delPromises);
+            } else {
+                // توافق مع القراءات القديمة التي لا تملك batchId
+                await deleteDoc(doc(db, "achievements", docId));
+            }
+
+            // 2. خصم عدد الصفحات من إجمالي رصيد المستخدم ومن ورد اليوم إذا كانت القراءة اليوم
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            let readingDateStr = "";
+            if (readingData.createdAt && readingData.createdAt.toDate) {
+                readingDateStr = formatDateToStr(readingData.createdAt.toDate());
+            }
+
+            const currentTotal = userProfile.totalPages || 0;
+            const updatedTotal = Math.max(0, currentTotal - pagesToRemove);
+
+            const updates = {
+                totalPages: updatedTotal
+            };
+
+            if (readingDateStr === today && userProfile.todayDate === today) {
+                const currentToday = userProfile.todayPages || 0;
+                const updatedToday = Math.max(0, currentToday - pagesToRemove);
+                const goal = userProfile.dailyGoal || 2;
+                updates.todayPages = updatedToday;
+
+                // إذا كان المستخدم قد أتم هدف اليوم بسبب هذه القراءة ثم حذفها ونزل تحت الهدف، نرجع الستريك لحالته السابقة
+                if (updatedToday < goal && userProfile.lastStreakDate === today) {
+                    const currentStreak = userProfile.personalStreak || 0;
+                    if (currentStreak > 1) {
+                        updates.personalStreak = currentStreak - 1;
+                        updates.lastStreakDate = yesterday;
+                    } else {
+                        updates.personalStreak = 0;
+                        updates.lastStreakDate = "";
+                    }
+                }
+            }
+
+            await updateDoc(doc(db, "users", currentUser.uid), updates);
+
+            const formStatus = document.getElementById('form-status');
+            formStatus.textContent = `🗑️ تم حذف القراءة وخصم ${formatQuranProgress(pagesToRemove)} من رصيدك ومن المجموعات.`;
+            formStatus.className = "status-msg status-success";
+            formStatus.classList.remove('hidden');
+            setTimeout(() => formStatus.classList.add('hidden'), 4000);
+
+        } catch (err) {
+            alert("حدث خطأ أثناء حذف القراءة: " + err.message);
+            if (btnElement) {
+                btnElement.disabled = false;
+                btnElement.textContent = "🗑️ حذف";
+            }
+        }
+    }
 
     function listenToGroup(groupId) {
         if (unsubscribeGroup) unsubscribeGroup();
@@ -1804,10 +2016,13 @@
             document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
 
             const deleteBtn = document.getElementById('delete-group-btn');
+            const resetGroupBtn = document.getElementById('reset-group-history-btn');
             if (groupData.createdBy === currentUser.uid) {
                 deleteBtn.classList.remove('hidden');
+                resetGroupBtn.classList.remove('hidden');
             } else {
                 deleteBtn.classList.add('hidden');
+                resetGroupBtn.classList.add('hidden');
             }
 
             const codeBadge = document.getElementById('group-code-display');
@@ -1848,7 +2063,6 @@
                     if (mTodayPages < mGoal) allMembersDoneToday = false;
                 });
 
-                // ترتيب الأعضاء تنازلياً حسب إجمالي الصفحات المقروءة
                 membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
 
                 membersArray.forEach((m, idx) => {
@@ -1943,7 +2157,7 @@
             }
 
             const docsList = [];
-            snapshot.forEach(d => docsList.push(d.data()));
+            snapshot.forEach(d => docsList.push({ id: d.id, ...d.data() }));
             docsList.sort((a, b) => {
                 const tA = a.createdAt ? a.createdAt.toMillis() : Date.now();
                 const tB = b.createdAt ? b.createdAt.toMillis() : Date.now();
@@ -1959,6 +2173,7 @@
                     timeString = date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' - ' + date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
                 }
 
+                const isOwner = currentUser && data.uid === currentUser.uid;
                 const item = document.createElement('div');
                 item.className = 'achievement-item';
                 item.innerHTML = `
@@ -1968,10 +2183,19 @@
                             <span class="achievement-name">${escapeHtml(data.name)}</span>
                             <span class="achievement-time">${timeString}</span>
                         </div>
-                        <div class="achievement-amount">📖 قرأ ${formatQuranProgress(data.pages)}</div>
+                        <div class="achievement-bottom-row">
+                            <div class="achievement-amount">📖 قرأ ${formatQuranProgress(data.pages)}</div>
+                            ${isOwner ? `<button type="button" class="btn-delete-reading" title="حذف هذه القراءة وتصحيح الرصيد">🗑️ حذف</button>` : ''}
+                        </div>
                         ${data.note ? `<div class="achievement-note">"${escapeHtml(data.note)}"</div>` : ''}
                     </div>
                 `;
+
+                if (isOwner) {
+                    const delBtn = item.querySelector('.btn-delete-reading');
+                    delBtn.addEventListener('click', () => deleteSingleReading(data.id, data, delBtn));
+                }
+
                 listEl.appendChild(item);
             });
         }, (err) => {
@@ -2025,11 +2249,14 @@
                 totalPages: increment(pagesAdded)
             });
 
+            // معرف موحد للدفعة عشان لو المستخدم حذف القراءة تتحذف من كل الجروبات في نفس الوقت
+            const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
             const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
             for (const gId of targetGroups) {
                 await addDoc(collection(db, "achievements"), {
                     uid: currentUser.uid,
                     groupId: gId,
+                    batchId: batchId,
                     name: userProfile.name,
                     photoURL: userProfile.photoURL || '',
                     pages: pagesAdded,

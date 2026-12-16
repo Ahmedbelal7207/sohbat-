@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#0f5132">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -231,6 +231,200 @@
 
         .btn-logout:hover {
             background: #fef2f2;
+        }
+
+        /* زرار فتح المصحف التفاعلي */
+        .btn-open-quran {
+            width: 100%;
+            background: linear-gradient(135deg, #047857, #0f766e);
+            color: #ffffff;
+            border: none;
+            padding: 15px 18px;
+            border-radius: 16px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 16px -4px rgba(4, 120, 87, 0.35);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-open-quran:active {
+            transform: scale(0.98);
+        }
+
+        .quran-bookmark-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* نافذة المصحف التفاعلي (Modal) */
+        .quran-modal {
+            position: fixed;
+            inset: 0;
+            background: #fefce8;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+        }
+
+        .quran-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #fde68a;
+            margin-bottom: 10px;
+        }
+
+        .quran-header-center {
+            text-align: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .quran-surah-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #78350f;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .quran-page-meta {
+            font-size: 0.78rem;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        .jump-page-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .jump-page-wrap input {
+            width: 58px;
+            padding: 6px;
+            border-radius: 8px;
+            border: 1.5px solid #fcd34d;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+            background: #fff;
+            outline: none;
+        }
+
+        .btn-jump-go {
+            background: #d97706;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .quran-page-body {
+            flex: 1;
+            overflow-y: auto;
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: 16px;
+            padding: 18px 16px;
+            color: #1e293b;
+            direction: rtl;
+            text-align: justify;
+            line-height: 2.35;
+            font-size: 1.38rem;
+            box-shadow: inset 0 2px 8px rgba(180, 83, 9, 0.06);
+        }
+
+        .quran-ayah-text {
+            font-family: 'Amiri Quran', 'Cairo', serif;
+        }
+
+        .quran-surah-banner {
+            text-align: center;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #f59e0b;
+            color: #78350f;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin: 12px 0 8px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .quran-bismillah {
+            text-align: center;
+            font-family: 'Amiri Quran', 'Cairo', serif;
+            font-size: 1.35rem;
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+
+        .ayah-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #d97706;
+            border-radius: 50%;
+            font-size: 0.78rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            color: #92400e;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+
+        .quran-session-bar {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #065f46;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 6px 10px;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        .quran-modal-footer {
+            display: grid;
+            grid-template-columns: 0.85fr 1.8fr 0.85fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-mark-read {
+            background: linear-gradient(135deg, #15803d, #0f766e);
+            color: #ffffff;
+            border: none;
+            padding: 13px 10px;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+        }
+
+        .btn-mark-read:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
         }
 
         /* أزرار الاختيار السريع للصفحات */
@@ -1053,10 +1247,16 @@
             <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
 
+        <!-- زرار فتح المصحف التفاعلي المباشر -->
+        <button type="button" id="open-quran-btn" class="btn-open-quran">
+            <span>📖 فتح المصحف والقراءة المباشرة</span>
+            <span class="quran-bookmark-badge" id="quran-bookmark-badge">علامة: ص 1</span>
+        </button>
+
         <!-- 1. نموذج تسجيل القراءة اليومية -->
         <div class="card">
             <div class="section-title">
-                <span>📖 سجّل قراءتك الآن</span>
+                <span>✍️ سجّل قراءتك يدوياً</span>
             </div>
             
             <!-- أزرار سريعة بضغطة واحدة -->
@@ -1235,6 +1435,33 @@
                 <div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- نافذة المصحف التفاعلي -->
+<div id="quran-reader-modal" class="quran-modal hidden" role="dialog" aria-modal="true" aria-label="المصحف التفاعلي">
+    <div class="quran-modal-header">
+        <button type="button" id="close-quran-btn" class="btn-logout">إغلاق ✖</button>
+        <div class="quran-header-center">
+            <div class="quran-surah-title" id="reader-surah-title">المصحف الشريف</div>
+            <div class="quran-page-meta">صفحة <span id="reader-page-num">1</span> / 604</div>
+        </div>
+        <div class="jump-page-wrap">
+            <input type="number" id="jump-page-input" min="1" max="604" placeholder="ص">
+            <button type="button" id="jump-page-btn" class="btn-jump-go">انتقال</button>
+        </div>
+    </div>
+
+    <div id="quran-page-content" class="quran-page-body">
+        جاري تحميل الصفحة...
+    </div>
+
+    <div id="quran-session-bar" class="quran-session-bar hidden"></div>
+
+    <div class="quran-modal-footer">
+        <button type="button" id="prev-page-btn" class="btn-secondary">→ السابق</button>
+        <button type="button" id="mark-read-next-btn" class="btn-mark-read">✅ قرأتها ← التالية</button>
+        <button type="button" id="next-page-btn" class="btn-secondary">تصفح ←</button>
     </div>
 </div>
 
@@ -1423,6 +1650,12 @@
     let unsubscribeMembers = null;
     let unsubscribeFeed = null;
 
+    // متغيرات المصحف التفاعلي
+    let readerCurrentPage = 1;
+    let sessionReadPages = 0;
+    let sessionStartPage = null;
+    const quranPageCache = new Map();
+
     const loadingScreen = document.getElementById('loading-screen');
     const authSection = document.getElementById('auth-section');
     const appSection = document.getElementById('app-section');
@@ -1458,6 +1691,7 @@
                             todayDate: getTodayStr(),
                             todayPages: 0,
                             totalPages: 0,
+                            lastReadPage: 1,
                             groupIds: [],
                             createdAt: serverTimestamp()
                         }, { merge: true });
@@ -1560,15 +1794,17 @@
     // تصفير الرصيد الشخصي للمستخدم الحالي فقط
     document.getElementById('reset-personal-btn').addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
-        if (!confirm("هل تريد تصفير رصيدك الشخصي (إجمالي الصفحات، ورد اليوم، والستريك) للبدء من الصفر؟\nملاحظة: هذا الإجراء يصفر بياناتك الشخصية فقط ولا يؤثر على باقي الأعضاء.")) return;
+        if (!confirm("هل تريد تصفير رصيدك الشخصي (إجمالي الصفحات، ورد اليوم، والستريك، وعلامة المصحف) للبدء من الصفر؟\nملاحظة: هذا الإجراء يصفر بياناتك الشخصية فقط ولا يؤثر على باقي الأعضاء.")) return;
 
         try {
+            localStorage.setItem('sohbatQuranLastPage', '1');
             await updateDoc(doc(db, "users", currentUser.uid), {
                 todayDate: getTodayStr(),
                 todayPages: 0,
                 personalStreak: 0,
                 lastStreakDate: "",
-                totalPages: 0
+                totalPages: 0,
+                lastReadPage: 1
             });
             alert("✅ تم تصفير رصيدك الشخصي بنجاح!");
         } catch (err) {
@@ -1594,6 +1830,9 @@
         document.getElementById('user-meta').textContent = `المعرّف: @${userProfile.username}`;
         document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
 
+        const savedBookmark = userProfile.lastReadPage || parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+        document.getElementById('quran-bookmark-badge').textContent = `علامة: ص ${savedBookmark}`;
+
         const todayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
         const dailyGoal = userProfile.dailyGoal || 2;
         
@@ -1618,6 +1857,208 @@
         document.getElementById('user-total-pages-text').textContent = `${currentCyclePages} / ${QURAN_TOTAL_PAGES} صفحة (الإجمالي: ${totalPages})`;
         document.getElementById('user-khatma-bar').style.width = `${totalPages > 0 && currentCyclePages === 0 ? 100 : cyclePercent}%`;
     }
+
+    // =============================
+    // منطق المصحف التفاعلي المباشر
+    // =============================
+    const quranModal = document.getElementById('quran-reader-modal');
+    const quranPageContent = document.getElementById('quran-page-content');
+    const readerPageNumEl = document.getElementById('reader-page-num');
+    const readerSurahTitleEl = document.getElementById('reader-surah-title');
+    const sessionBarEl = document.getElementById('quran-session-bar');
+    const markReadNextBtn = document.getElementById('mark-read-next-btn');
+
+    function updateSessionBar() {
+        if (sessionReadPages > 0) {
+            sessionBarEl.textContent = `✨ قرأت في هذه الجلسة: ${formatQuranProgress(sessionReadPages)} (تُسجّل في الجروب عند الإغلاق)`;
+            sessionBarEl.classList.remove('hidden');
+        } else {
+            sessionBarEl.classList.add('hidden');
+        }
+    }
+
+    async function loadQuranPage(pageNum) {
+        const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+        readerCurrentPage = safePage;
+        readerPageNumEl.textContent = safePage;
+        document.getElementById('jump-page-input').value = '';
+        quranPageContent.scrollTop = 0;
+
+        if (quranPageCache.has(safePage)) {
+            renderQuranPageData(quranPageCache.get(safePage));
+            return;
+        }
+
+        quranPageContent.innerHTML = '<div class="loader">جاري تحميل الصفحة...</div>';
+        try {
+            const res = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
+            if (!res.ok) throw new Error('تعذر جلب الصفحة');
+            const json = await res.json();
+            if (json.code !== 200 || !json.data || !json.data.ayahs) {
+                throw new Error('بيانات الصفحة غير مكتملة');
+            }
+            quranPageCache.set(safePage, json.data.ayahs);
+            renderQuranPageData(json.data.ayahs);
+        } catch (err) {
+            quranPageContent.innerHTML = `<div class="status-msg status-error">تعذر تحميل الصفحة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</div>`;
+        }
+    }
+
+    function renderQuranPageData(ayahs) {
+        if (!ayahs || ayahs.length === 0) return;
+
+        const surahNames = [...new Set(ayahs.map(a => a.surah ? a.surah.name : ''))].filter(Boolean);
+        readerSurahTitleEl.textContent = surahNames.join(' • ') || 'المصحف الشريف';
+
+        let html = '';
+        let lastSurahNum = null;
+
+        ayahs.forEach(ayah => {
+            const sNum = ayah.surah ? ayah.surah.number : null;
+            let text = ayah.text || '';
+
+            if (ayah.numberInSurah === 1 && sNum !== lastSurahNum) {
+                html += `<div class="quran-surah-banner">${escapeHtml(ayah.surah.name)}</div>`;
+                if (sNum !== 1 && sNum !== 9) {
+                    const bismillah = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+                    if (text.startsWith(bismillah)) {
+                        text = text.replace(bismillah, '').trim();
+                    }
+                    html += `<div class="quran-bismillah">${bismillah}</div>`;
+                }
+            }
+            lastSurahNum = sNum;
+
+            html += `<span class="quran-ayah-text">${escapeHtml(text)}</span><span class="ayah-num">${ayah.numberInSurah}</span> `;
+        });
+
+        quranPageContent.innerHTML = html;
+    }
+
+    document.getElementById('open-quran-btn').addEventListener('click', () => {
+        const savedPage = (userProfile && userProfile.lastReadPage)
+            ? userProfile.lastReadPage
+            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
+        sessionReadPages = 0;
+        sessionStartPage = savedPage;
+        updateSessionBar();
+        quranModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        loadQuranPage(savedPage);
+    });
+
+    async function closeQuranModal() {
+        quranModal.classList.add('hidden');
+        document.body.style.overflow = '';
+
+        // حفظ العلامة الحالية لآخر صفحة وقف عندها
+        localStorage.setItem('sohbatQuranLastPage', String(readerCurrentPage));
+        if (currentUser && userProfile) {
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    lastReadPage: readerCurrentPage
+                });
+            } catch (e) {
+                console.warn("Bookmark save error:", e);
+            }
+        }
+
+        // إذا قرأ صفحات في الجلسة، نرسلها كإنجاز واحد للجروبات عشان السجل ميتزحمش
+        if (sessionReadPages > 0 && currentUser && userProfile) {
+            const pagesToLog = sessionReadPages;
+            const endPage = Math.max(1, readerCurrentPage - 1);
+            const noteStr = `من المصحف التفاعلي (صفحة ${sessionStartPage}${pagesToLog > 1 ? ` إلى ${endPage}` : ''})`;
+            sessionReadPages = 0;
+            updateSessionBar();
+
+            try {
+                const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                for (const gId of targetGroups) {
+                    await addDoc(collection(db, "achievements"), {
+                        uid: currentUser.uid,
+                        groupId: gId,
+                        batchId: batchId,
+                        name: userProfile.name,
+                        photoURL: userProfile.photoURL || '',
+                        pages: pagesToLog,
+                        note: noteStr,
+                        createdAt: serverTimestamp()
+                    });
+                }
+            } catch (err) {
+                console.error("Session log error:", err);
+            }
+        }
+    }
+
+    document.getElementById('close-quran-btn').addEventListener('click', closeQuranModal);
+
+    document.getElementById('prev-page-btn').addEventListener('click', () => {
+        if (readerCurrentPage > 1) loadQuranPage(readerCurrentPage - 1);
+    });
+
+    document.getElementById('next-page-btn').addEventListener('click', () => {
+        if (readerCurrentPage < QURAN_TOTAL_PAGES) loadQuranPage(readerCurrentPage + 1);
+    });
+
+    document.getElementById('jump-page-btn').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('jump-page-input').value, 10);
+        if (val >= 1 && val <= QURAN_TOTAL_PAGES) {
+            loadQuranPage(val);
+        }
+    });
+
+    // زرار "قرأتها ← التالية" يسجّل +1 صفحة في رصيدك الشخصي فوراً ويحفظ العلامة وينتقل للتالية
+    markReadNextBtn.addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+
+        markReadNextBtn.disabled = true;
+        const originalText = markReadNextBtn.textContent;
+        markReadNextBtn.textContent = "جاري الحفظ...";
+
+        const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
+
+        try {
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+
+            const prevTodayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
+            const newTodayPages = prevTodayPages + 1;
+            const goal = userProfile.dailyGoal || 2;
+
+            let newStreak = userProfile.personalStreak || 0;
+            if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) {
+                newStreak = 0;
+            }
+            let newLastStreakDate = userProfile.lastStreakDate || "";
+
+            if (newTodayPages >= goal && newLastStreakDate !== today) {
+                newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
+                newLastStreakDate = today;
+            }
+
+            localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                todayDate: today,
+                todayPages: newTodayPages,
+                personalStreak: newStreak,
+                lastStreakDate: newLastStreakDate,
+                totalPages: increment(1),
+                lastReadPage: nextPage
+            });
+
+            sessionReadPages += 1;
+            updateSessionBar();
+            await loadQuranPage(nextPage);
+        } catch (err) {
+            alert("حدث خطأ أثناء حفظ الصفحة: " + err.message);
+        } finally {
+            markReadNextBtn.disabled = false;
+            markReadNextBtn.textContent = originalText;
+        }
+    });
 
     function renderGroupTabsAndView() {
         const tabsEl = document.getElementById('user-groups-tabs');
@@ -1935,7 +2376,6 @@
         }
 
         try {
-            // 1. حذف مستند القراءة من كل المجموعات التي نُشرت فيها في نفس الدفعة
             if (readingData.batchId) {
                 const batchQuery = query(
                     collection(db, "achievements"),
@@ -1947,11 +2387,9 @@
                 batchSnap.forEach(d => delPromises.push(deleteDoc(doc(db, "achievements", d.id))));
                 await Promise.all(delPromises);
             } else {
-                // توافق مع القراءات القديمة التي لا تملك batchId
                 await deleteDoc(doc(db, "achievements", docId));
             }
 
-            // 2. خصم عدد الصفحات من إجمالي رصيد المستخدم ومن ورد اليوم إذا كانت القراءة اليوم
             const today = getTodayStr();
             const yesterday = getYesterdayStr();
             let readingDateStr = "";
@@ -1972,7 +2410,6 @@
                 const goal = userProfile.dailyGoal || 2;
                 updates.todayPages = updatedToday;
 
-                // إذا كان المستخدم قد أتم هدف اليوم بسبب هذه القراءة ثم حذفها ونزل تحت الهدف، نرجع الستريك لحالته السابقة
                 if (updatedToday < goal && userProfile.lastStreakDate === today) {
                     const currentStreak = userProfile.personalStreak || 0;
                     if (currentStreak > 1) {
@@ -2249,7 +2686,6 @@
                 totalPages: increment(pagesAdded)
             });
 
-            // معرف موحد للدفعة عشان لو المستخدم حذف القراءة تتحذف من كل الجروبات في نفس الوقت
             const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
             const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
             for (const gId of targetGroups) {

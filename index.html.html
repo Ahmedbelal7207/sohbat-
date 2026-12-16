@@ -422,14 +422,14 @@
         serverTimestamp 
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ⚠️ استبدل هذه البيانات ببيانات مشروعك من Firebase Console
     const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        storageBucket: "YOUR_PROJECT_ID.appspot.com",
-        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-        appId: "YOUR_APP_ID"
+        apiKey: "AIzaSyDjKq2ewjA3knxewN5A35Ax1h8-EAJpKdU",
+        authDomain: "sohbat-quran.firebaseapp.com",
+        projectId: "sohbat-quran",
+        storageBucket: "sohbat-quran.firebasestorage.app",
+        messagingSenderId: "703435696305",
+        appId: "1:703435696305:web:8a3a918686e66956fb5a90",
+        measurementId: "G-JFRSZFZXH7"
     };
 
     // تهيئة Firebase
@@ -520,7 +520,6 @@
         submitBtn.textContent = "جاري الحفظ...";
         formStatus.classList.add('hidden');
 
-        // مؤقت أمان لمدة 10 ثواني لمنع تعليق الزرار للأبد لو النت فصل أو القواعد مقفولة
         const timeoutPromise = new Promise((_, reject) => 
             setTimeout(() => reject(new Error("انتهت مهلة الاتصال، تأكد من الإنترنت أو صلاحيات Firestore Rules")), 10000)
         );
@@ -537,7 +536,6 @@
 
             await Promise.race([addPromise, timeoutPromise]);
 
-            // نجاح الحفظ
             amountInput.value = '';
             noteInput.value = '';
             showStatus("تم تسجيل إنجازك بنجاح! تقبل الله 🤲", "success");

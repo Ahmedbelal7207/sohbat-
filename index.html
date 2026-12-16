@@ -953,6 +953,30 @@
             color: var(--text-muted);
         }
 
+        /* زرار طرد / إزالة عضو للمشرف */
+        .btn-remove-member {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 2px;
+        }
+
+        .btn-remove-member:hover:not(:disabled) {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-remove-member:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         details.manual-invite-details {
             margin-bottom: 10px;
             background: #f8fafc;
@@ -1894,13 +1918,11 @@
         }
     });
 
-    // فتح اختيار الصورة من الموبايل أو الكمبيوتر
     document.getElementById('edit-avatar-btn').addEventListener('click', () => {
         if (!currentUser || !userProfile) return;
         document.getElementById('avatar-file-input').click();
     });
 
-    // ضغط الصورة وحفظها في قاعدة البيانات مباشرة
     document.getElementById('avatar-file-input').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file || !currentUser) return;
@@ -2422,6 +2444,44 @@
         });
     });
 
+    // ميزة المشرف: إزالة/حذف عضو من المجموعة
+    async function removeMemberFromGroup(groupId, memberUid, memberName, btnElement) {
+        if (!currentUser || !groupId || !memberUid) return;
+        if (!confirm(`هل أنت متأكد من إزالة "${memberName}" من المجموعة؟\n(لن يتم مسح رصيده الشخصي، لكنه لن يظهر في هذه المجموعة بعد الآن).`)) {
+            return;
+        }
+
+        if (btnElement) {
+            btnElement.disabled = true;
+            btnElement.textContent = "جاري...";
+        }
+
+        try {
+            await updateDoc(doc(db, "groups", groupId), {
+                members: arrayRemove(memberUid)
+            });
+            try {
+                await updateDoc(doc(db, "users", memberUid), {
+                    groupIds: arrayRemove(groupId)
+                });
+            } catch (e) {
+                console.warn("Could not remove groupId from user doc:", e);
+            }
+
+            const statusEl = document.getElementById('group-action-status');
+            statusEl.textContent = `✅ تم إزالة "${memberName}" من المجموعة بنجاح.`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 3500);
+        } catch (err) {
+            alert("حدث خطأ أثناء إزالة العضو: " + err.message);
+            if (btnElement) {
+                btnElement.disabled = false;
+                btnElement.textContent = "إزالة ✖";
+            }
+        }
+    }
+
     document.getElementById('reset-group-history-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
@@ -2592,9 +2652,10 @@
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
             document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
 
+            const isCurrentUserAdmin = groupData.createdBy === currentUser.uid;
             const deleteBtn = document.getElementById('delete-group-btn');
             const resetGroupBtn = document.getElementById('reset-group-history-btn');
-            if (groupData.createdBy === currentUser.uid) {
+            if (isCurrentUserAdmin) {
                 deleteBtn.classList.remove('hidden');
                 resetGroupBtn.classList.remove('hidden');
             } else {
@@ -2687,6 +2748,7 @@
                     }
 
                     const isCreator = m.id === groupData.createdBy;
+                    const canRemoveThisMember = isCurrentUserAdmin && !isCreator;
                     const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
                     const lbRow = document.createElement('div');
                     lbRow.className = `lb-row ${rankClass}`;
@@ -2710,8 +2772,15 @@
                                 ${mDoneToday ? 'أتم اليوم ✅' : `${mTodayPages}/${mGoal} ص ⏳`}
                             </span>
                             <span class="lb-sub-stat">🔥 ${mStreak} يوم • ${totalP} ص</span>
+                            ${canRemoveThisMember ? `<button type="button" class="btn-remove-member" title="إزالة هذا العضو من المجموعة">إزالة ✖</button>` : ''}
                         </div>
                     `;
+
+                    if (canRemoveThisMember) {
+                        const removeBtn = lbRow.querySelector('.btn-remove-member');
+                        removeBtn.addEventListener('click', () => removeMemberFromGroup(groupId, m.id, m.name, removeBtn));
+                    }
+
                     leaderboardEl.appendChild(lbRow);
                 });
 

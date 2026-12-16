@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>صحبة قرآن - متابعة الورد اليومي</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <meta name="theme-color" content="#0f5132">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -560,7 +563,7 @@
         <form id="onboarding-form">
             <div class="form-group">
                 <label for="ob-name">الاسم *</label>
-                <input type="text" id="ob-name" required placeholder="مثال: محمد علي ">
+                <input type="text" id="ob-name" required placeholder="مثال: محمد علي">
             </div>
 
             <div class="form-group">
@@ -1226,7 +1229,6 @@
             });
         }, (err) => {
             console.error("Feed Error:", err);
-            // في حال طلب Firebase إنشاء Index للاستعلام المركب
             document.getElementById('achievements-list').innerHTML = `<div class="status-msg status-error">ملاحظة: لو ظهرت رسالة Index في الـ Console اضغط على الرابط لإنشائه، أو تأكد من القواعد.</div>`;
         });
     }
@@ -1312,6 +1314,13 @@
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+</script>
+
+<!-- تسجيل الـ Service Worker لتفعيل التثبيت كـ App -->
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
     }
 </script>
 

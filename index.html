@@ -51,6 +51,7 @@
         .container {
             width: 100%;
             max-width: 540px;
+            transition: max-width 0.3s ease;
         }
 
         header {
@@ -83,7 +84,6 @@
             border: 1px solid var(--border-color);
         }
 
-        /* بانر الدعوة في شاشة تسجيل الدخول */
         .invite-welcome-badge {
             background: #ecfdf5;
             border: 1.5px solid #6ee7b7;
@@ -96,10 +96,11 @@
             line-height: 1.5;
         }
 
-        /* شاشة تسجيل الدخول */
         #auth-section {
             text-align: center;
             padding: 36px 20px;
+            max-width: 500px;
+            margin: 0 auto;
         }
 
         #auth-section h2 {
@@ -144,7 +145,15 @@
             height: 24px;
         }
 
-        /* شريط بيانات المستخدم */
+        .app-grid {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-col-side, .app-col-main {
+            width: 100%;
+        }
+
         .user-bar {
             display: flex;
             align-items: center;
@@ -155,22 +164,45 @@
             margin-bottom: 16px;
             border: 1px solid var(--border-color);
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             min-width: 0;
         }
 
-        .user-info img {
-            width: 44px;
-            height: 44px;
+        .avatar-wrapper {
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .avatar-wrapper img {
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary);
-            flex-shrink: 0;
+            display: block;
+        }
+
+        .avatar-edit-badge {
+            position: absolute;
+            bottom: -2px;
+            left: -2px;
+            background: var(--primary);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .user-details {
@@ -211,6 +243,14 @@
             color: var(--text-main);
         }
 
+        .user-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
         .user-meta-text {
             font-size: 0.78rem;
             color: var(--text-muted);
@@ -233,7 +273,6 @@
             background: #fef2f2;
         }
 
-        /* زرار فتح المصحف التفاعلي */
         .btn-open-quran {
             width: 100%;
             background: linear-gradient(135deg, #047857, #0f766e);
@@ -264,7 +303,6 @@
             font-weight: 700;
         }
 
-        /* نافذة المصحف التفاعلي (Modal) */
         .quran-modal {
             position: fixed;
             inset: 0;
@@ -273,6 +311,15 @@
             display: flex;
             flex-direction: column;
             padding: 12px;
+            align-items: center;
+        }
+
+        .quran-modal-inner {
+            width: 100%;
+            max-width: 820px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         .quran-modal-header {
@@ -341,12 +388,12 @@
             background: #fffbeb;
             border: 1.5px solid #fcd34d;
             border-radius: 16px;
-            padding: 18px 16px;
+            padding: 20px 18px;
             color: #1e293b;
             direction: rtl;
             text-align: justify;
-            line-height: 2.35;
-            font-size: 1.38rem;
+            line-height: 2.4;
+            font-size: 1.42rem;
             box-shadow: inset 0 2px 8px rgba(180, 83, 9, 0.06);
         }
 
@@ -427,7 +474,6 @@
             cursor: not-allowed;
         }
 
-        /* أزرار الاختيار السريع للصفحات */
         .quick-pages-row {
             display: flex;
             flex-wrap: wrap;
@@ -456,7 +502,6 @@
             border-color: var(--primary);
         }
 
-        /* النماذج */
         .form-group {
             margin-bottom: 14px;
         }
@@ -468,7 +513,7 @@
             font-size: 0.92rem;
         }
 
-        .form-group input, .form-group select {
+        .form-group input, .form-group select, .form-group textarea {
             width: 100%;
             padding: 12px 14px;
             border: 1.5px solid #cbd5e1;
@@ -477,9 +522,14 @@
             transition: border-color 0.2s;
             outline: none;
             background: #fff;
+            font-family: 'Cairo', sans-serif;
         }
 
-        .form-group input:focus, .form-group select:focus {
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             border-color: var(--primary);
         }
 
@@ -522,7 +572,6 @@
             background-color: #e2e8f0;
         }
 
-        /* كارت الستريك الفردي والختمات */
         .streak-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -638,7 +687,6 @@
             outline: none;
         }
 
-        /* قسم الجروب وتعدد الجروبات */
         .section-title {
             font-size: 1.12rem;
             font-weight: 800;
@@ -683,7 +731,6 @@
             margin-bottom: 12px;
         }
 
-        /* أزرار الشير والواتساب */
         .share-actions-grid {
             display: grid;
             grid-template-columns: 1.25fr 1fr;
@@ -759,7 +806,6 @@
             font-weight: 700;
         }
 
-        /* الليدربورد المدمجة مع متابعة الورد اليومي */
         .leaderboard-box {
             background: #f8fafc;
             border: 1.5px solid #e2e8f0;
@@ -907,7 +953,6 @@
             color: var(--text-muted);
         }
 
-        /* خيار إضافي للإضافة بالمعرف */
         details.manual-invite-details {
             margin-bottom: 10px;
             background: #f8fafc;
@@ -951,7 +996,6 @@
             cursor: pointer;
         }
 
-        /* قائمة الإنجازات */
         .achievement-item {
             display: flex;
             align-items: flex-start;
@@ -1072,7 +1116,6 @@
             font-size: 0.95rem;
         }
 
-        /* أزرار إدارة الجروب في الأسفل */
         .group-footer-actions {
             display: flex;
             align-items: center;
@@ -1138,12 +1181,11 @@
             color: #ffffff;
         }
 
-        /* إشعار الأذكار المنبثق (Toast) */
         .zikr-toast {
             position: fixed;
-            bottom: 20px;
+            top: 20px;
             left: 50%;
-            transform: translateX(-50%) translateY(130%);
+            transform: translateX(-50%) translateY(-140%);
             background: linear-gradient(135deg, #064e3b, #0f766e);
             color: #ffffff;
             padding: 14px 18px;
@@ -1208,6 +1250,25 @@
         .zikr-close:hover {
             background: rgba(255, 255, 255, 0.3);
         }
+
+        @media (min-width: 960px) {
+            body {
+                padding: 24px 28px 50px;
+            }
+            .container {
+                max-width: 1120px;
+            }
+            .app-grid {
+                display: grid;
+                grid-template-columns: 420px 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+            .app-col-side {
+                position: sticky;
+                top: 20px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1218,12 +1279,10 @@
         <p>﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾</p>
     </header>
 
-    <!-- شاشة التحميل -->
     <div id="loading-screen" class="card loader">
         جاري فتح التطبيق...
     </div>
 
-    <!-- شاشة تسجيل الدخول -->
     <div id="auth-section" class="card hidden">
         <div id="invite-login-notice" class="invite-welcome-badge hidden">
             🤝 تمت دعوتك للانضمام إلى مجموعة صحبة قرآن! اضغط على الزرار بالأسفل للدخول فوراً.
@@ -1237,243 +1296,252 @@
         <div id="auth-error" class="status-msg status-error hidden"></div>
     </div>
 
-    <!-- التطبيق الرئيسي -->
     <div id="app-section" class="hidden">
-        <!-- شريط المستخدم -->
         <div class="user-bar">
             <div class="user-info">
-                <img id="user-avatar" src="" alt="صورة المستخدم">
+                <div class="avatar-wrapper" id="edit-avatar-btn" title="تغيير الصورة الشخصية">
+                    <img id="user-avatar" src="" alt="صورة المستخدم">
+                    <span class="avatar-edit-badge">📷</span>
+                </div>
                 <div class="user-details">
                     <div class="user-name-row">
                         <span class="user-name-text" id="user-name"></span>
-                        <button type="button" id="edit-name-btn" class="btn-edit-name" title="تعديل الاسم">تعديل ✏️</button>
+                        <button type="button" id="edit-name-btn" class="btn-edit-name" title="تعديل الاسم">تعديل الاسم ✏️</button>
                         <button type="button" id="reset-personal-btn" class="btn-edit-name" style="color: #b45309; background: #fef3c7;" title="تصفير رصيدي الشخصي">تصفير رصيدي 🔄</button>
                     </div>
-                    <span class="user-meta-text" id="user-meta"></span>
+                    <div class="user-meta-row">
+                        <span class="user-meta-text" id="user-meta"></span>
+                        <button type="button" id="edit-username-btn" class="btn-edit-name" title="تعديل المعرّف">تعديل المعرّف @</button>
+                    </div>
                 </div>
             </div>
             <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
 
-        <!-- زرار فتح المصحف التفاعلي المباشر -->
-        <button type="button" id="open-quran-btn" class="btn-open-quran">
-            <span>📖 فتح المصحف والقراءة المباشرة</span>
-            <span class="quran-bookmark-badge" id="quran-bookmark-badge">علامة: ص 1</span>
-        </button>
+        <div class="app-grid">
+            <div class="app-col-side">
+                <button type="button" id="open-quran-btn" class="btn-open-quran">
+                    <span>📖 فتح المصحف والقراءة المباشرة</span>
+                    <span class="quran-bookmark-badge" id="quran-bookmark-badge">علامة: ص 1</span>
+                </button>
 
-        <!-- 1. نموذج تسجيل القراءة اليومية -->
-        <div class="card">
-            <div class="section-title">
-                <span>✍️ سجّل قراءتك يدوياً</span>
-            </div>
-            
-            <!-- أزرار سريعة بضغطة واحدة -->
-            <div class="quick-pages-row">
-                <button type="button" class="quick-page-chip" data-pages="1">+ 1 صفحة</button>
-                <button type="button" class="quick-page-chip" data-pages="2">+ صفحتين</button>
-                <button type="button" class="quick-page-chip" data-pages="4">+ 4 صفحات</button>
-                <button type="button" class="quick-page-chip" data-pages="10">+ 10 صفحات</button>
-                <button type="button" class="quick-page-chip" data-pages="20">+ جزء (20)</button>
-            </div>
-
-            <form id="achievement-form">
-                <div class="form-group">
-                    <label for="pages-input">عدد الصفحات التي قرأتها *</label>
-                    <input type="number" id="pages-input" min="1" max="604" required placeholder="اختر من الأزرار فوق أو اكتب العدد هنا">
-                </div>
-                <div class="form-group">
-                    <label for="note-input">اسم السورة أو ملاحظة (اختياري)</label>
-                    <input type="text" id="note-input" placeholder="مثال: سورة الكهف" autocomplete="off">
-                </div>
-                <button type="submit" id="submit-btn" class="btn-submit">حفظ القراءة ✨</button>
-                <div id="form-status" class="status-msg hidden"></div>
-            </form>
-        </div>
-
-        <!-- 2. كارت الستريك الفردي والختمات -->
-        <div class="card">
-            <div class="section-title">
-                <span>🔥 إنجازك الشخصي</span>
-            </div>
-            <div class="streak-grid">
-                <div class="streak-box" id="personal-streak-box">
-                    <div class="streak-number" id="personal-streak-count">0 يوم</div>
-                    <div class="streak-label">أيام متواصلة</div>
-                </div>
-                <div class="streak-box" id="today-pages-box">
-                    <div class="streak-number" id="today-pages-count">0 / 2</div>
-                    <div class="streak-label">ورد اليوم / هدفك</div>
-                </div>
-            </div>
-
-            <!-- شريط إجمالي الختمات والأجزاء -->
-            <div class="total-khatma-banner">
-                <div class="khatma-banner-top">
-                    <span class="khatma-title-tag">🏆 إجمالي رصيدك في الختمة</span>
-                    <span class="khatma-pages-small" id="user-total-pages-text">0 / 604 صفحة</span>
-                </div>
-                <div class="khatma-progress-value" id="user-khatma-label">0 صفحة</div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="user-khatma-bar" style="width: 0%;"></div>
-                </div>
-            </div>
-
-            <div class="goal-selector-row">
-                <label for="daily-goal-select">هدفك اليومي:</label>
-                <select id="daily-goal-select">
-                    <option value="2">صفحتين (2)</option>
-                    <option value="3">3 صفحات</option>
-                    <option value="4">4 صفحات</option>
-                    <option value="5">5 صفحات</option>
-                    <option value="6">6 صفحات</option>
-                    <option value="10">10 صفحات</option>
-                    <option value="20">جزء كامل (20 صفحة)</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- 3. قسم الجروبات والليدربورد -->
-        <div class="card" id="group-card">
-            <div class="section-title">
-                <span>🤝 مجموعات الصحبة</span>
-                <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود المجموعة"></span>
-            </div>
-
-            <!-- شريط التنقل بين الجروبات -->
-            <div id="user-groups-tabs" class="group-tabs hidden"></div>
-
-            <!-- أزرار إنشاء أو انضمام لجروب -->
-            <div class="group-actions-grid">
-                <button type="button" id="show-create-group-btn" class="btn-submit">➕ إنشاء مجموعة</button>
-                <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 دخول بكود</button>
-            </div>
-
-            <!-- فورم إنشاء جروب -->
-            <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <label>اسم المجموعة الجديدة</label>
-                    <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" id="confirm-create-group-btn" class="btn-submit">إنشاء الآن</button>
-                    <button type="button" id="cancel-create-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
-                </div>
-            </div>
-
-            <!-- فورم الانضمام لجروب -->
-            <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
-                <div class="form-group" style="margin-bottom: 10px;">
-                    <label>أدخل كود المجموعة</label>
-                    <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" id="confirm-join-group-btn" class="btn-submit">انضمام الآن</button>
-                    <button type="button" id="cancel-join-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
-                </div>
-            </div>
-            <div id="group-action-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
-
-            <!-- حالة: المستخدم ليس في أي جروب -->
-            <div id="no-group-view">
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
-                    أنشئ مجموعة وابعت رابطها لأصحابك على واتساب بضغطة واحدة عشان تتنافسوا على ختم القرآن!
-                </p>
-            </div>
-
-            <!-- حالة: عرض الجروب المختار حالياً -->
-            <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 10px;" id="active-group-title"></div>
-                
-                <!-- أزرار الدعوة السريعة -->
-                <div class="share-actions-grid">
-                    <button type="button" id="share-whatsapp-btn" class="btn-whatsapp">
-                        📲 دعوة عبر واتساب
-                    </button>
-                    <button type="button" id="copy-invite-link-btn" class="btn-copy-link">
-                        🔗 نسخ رابط الدعوة
-                    </button>
-                </div>
-                <div id="share-link-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
-
-                <!-- بانر ستريك الجروب -->
-                <div class="group-streak-banner" id="group-streak-banner">
-                    <div>
-                        <div style="font-weight: 800; font-size: 0.95rem;">🔥 ستريك المجموعة الجماعي</div>
-                        <div style="font-size: 0.82rem; color: var(--text-muted);" id="group-streak-sub">في انتظار إتمام جميع الأعضاء لورد اليوم</div>
+                <div class="card">
+                    <div class="section-title">
+                        <span>✍️ سجّل قراءتك يدوياً</span>
                     </div>
-                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--fire);" id="group-streak-count">0 يوم</div>
+                    
+                    <div class="quick-pages-row">
+                        <button type="button" class="quick-page-chip" data-pages="1">+ 1 صفحة</button>
+                        <button type="button" class="quick-page-chip" data-pages="2">+ صفحتين</button>
+                        <button type="button" class="quick-page-chip" data-pages="4">+ 4 صفحات</button>
+                        <button type="button" class="quick-page-chip" data-pages="10">+ 10 صفحات</button>
+                        <button type="button" class="quick-page-chip" data-pages="20">+ جزء (20)</button>
+                    </div>
+
+                    <form id="achievement-form">
+                        <div class="form-group">
+                            <label for="pages-input">عدد الصفحات التي قرأتها *</label>
+                            <input type="number" id="pages-input" min="1" max="604" required placeholder="اختر من الأزرار فوق أو اكتب العدد هنا">
+                        </div>
+                        <div class="form-group">
+                            <label for="note-input">اسم السورة أو ملاحظة (اختياري)</label>
+                            <input type="text" id="note-input" placeholder="مثال: سورة الكهف" autocomplete="off">
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-submit">حفظ القراءة ✨</button>
+                        <div id="form-status" class="status-msg hidden"></div>
+                    </form>
                 </div>
 
-                <!-- الليدربورد المدمجة (الترتيب + الختمات + حالة اليوم) -->
-                <div class="leaderboard-box">
-                    <div class="leaderboard-header">
-                        <span>🏆 ترتيب الأعضاء والختمات</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">المصحف = 604 ص</span>
+                <div class="card">
+                    <div class="section-title">
+                        <span>🔥 إنجازك الشخصي</span>
                     </div>
-                    <div id="group-leaderboard-list"></div>
-                </div>
-
-                <!-- خيار إضافي للإضافة بالمعرّف مطوي لتقليل الزحمة -->
-                <details class="manual-invite-details">
-                    <summary>إضافة صديق يدوياً بالمعرّف (Username)</summary>
-                    <div class="invite-box">
-                        <input type="text" id="invite-username-input" placeholder="اكتب معرّف صديقك هنا..." dir="ltr">
-                        <button type="button" id="invite-member-btn">إضافة ➕</button>
+                    <div class="streak-grid">
+                        <div class="streak-box" id="personal-streak-box">
+                            <div class="streak-number" id="personal-streak-count">0 يوم</div>
+                            <div class="streak-label">أيام متواصلة</div>
+                        </div>
+                        <div class="streak-box" id="today-pages-box">
+                            <div class="streak-number" id="today-pages-count">0 / 2</div>
+                            <div class="streak-label">ورد اليوم / هدفك</div>
+                        </div>
                     </div>
-                    <div id="invite-status" class="status-msg hidden"></div>
-                </details>
 
-                <!-- أزرار التحكم أسفل الجروب (للمسؤول: تصفير السجل أو حذف المجموعة) -->
-                <div class="group-footer-actions">
-                    <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
-                    <div class="admin-controls-wrap">
-                        <button type="button" id="reset-group-history-btn" class="btn-reset-group hidden">🧹 تصفير سجل المجموعة</button>
-                        <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة</button>
+                    <div class="total-khatma-banner">
+                        <div class="khatma-banner-top">
+                            <span class="khatma-title-tag">🏆 إجمالي رصيدك في الختمة</span>
+                            <span class="khatma-pages-small" id="user-total-pages-text">0 / 604 صفحة</span>
+                        </div>
+                        <div class="khatma-progress-value" id="user-khatma-label">0 صفحة</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="user-khatma-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="goal-selector-row">
+                        <label for="daily-goal-select">هدفك اليومي:</label>
+                        <select id="daily-goal-select">
+                            <option value="2">صفحتين (2)</option>
+                            <option value="3">3 صفحات</option>
+                            <option value="4">4 صفحات</option>
+                            <option value="5">5 صفحات</option>
+                            <option value="6">6 صفحات</option>
+                            <option value="10">10 صفحات</option>
+                            <option value="20">جزء كامل (20 صفحة)</option>
+                        </select>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- 4. سجل قراءات المجموعة -->
-        <div class="card" id="group-feed-card">
-            <div class="section-title">
-                <span id="feed-section-title">📜 أحدث قراءات المجموعة</span>
+                <!-- كارت المقترحات والملاحظات -->
+                <div class="card">
+                    <div class="section-title">
+                        <span>💡 اقترح فكرة أو ميزة</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
+                        عندك فكرة لتطوير التطبيق أو واجهتك مشكلة؟ اكتبها لنا هنا!
+                    </p>
+                    <form id="suggestion-form">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <textarea id="suggestion-input" rows="3" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea>
+                        </div>
+                        <button type="submit" id="suggestion-submit-btn" class="btn-submit">إرسال الاقتراح 📩</button>
+                        <div id="suggestion-status" class="status-msg hidden"></div>
+                    </form>
+                </div>
             </div>
-            <div id="achievements-list">
-                <div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>
+
+            <div class="app-col-main">
+                <div class="card" id="group-card">
+                    <div class="section-title">
+                        <span>🤝 مجموعات الصحبة</span>
+                        <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود المجموعة"></span>
+                    </div>
+
+                    <div id="user-groups-tabs" class="group-tabs hidden"></div>
+
+                    <div class="group-actions-grid">
+                        <button type="button" id="show-create-group-btn" class="btn-submit">➕ إنشاء مجموعة</button>
+                        <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 دخول بكود</button>
+                    </div>
+
+                    <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label>اسم المجموعة الجديدة</label>
+                            <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirm-create-group-btn" class="btn-submit">إنشاء الآن</button>
+                            <button type="button" id="cancel-create-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                        </div>
+                    </div>
+
+                    <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label>أدخل كود المجموعة</label>
+                            <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirm-join-group-btn" class="btn-submit">انضمام الآن</button>
+                            <button type="button" id="cancel-join-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                        </div>
+                    </div>
+                    <div id="group-action-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
+                    <div id="no-group-view">
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
+                            أنشئ مجموعة وابعت رابطها لأصحابك على واتساب بضغطة واحدة عشان تتنافسوا على ختم القرآن!
+                        </p>
+                    </div>
+
+                    <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                        <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 10px;" id="active-group-title"></div>
+                        
+                        <div class="share-actions-grid">
+                            <button type="button" id="share-whatsapp-btn" class="btn-whatsapp">
+                                📲 دعوة عبر واتساب
+                            </button>
+                            <button type="button" id="copy-invite-link-btn" class="btn-copy-link">
+                                🔗 نسخ رابط الدعوة
+                            </button>
+                        </div>
+                        <div id="share-link-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
+                        <div class="group-streak-banner" id="group-streak-banner">
+                            <div>
+                                <div style="font-weight: 800; font-size: 0.95rem;">🔥 ستريك المجموعة الجماعي</div>
+                                <div style="font-size: 0.82rem; color: var(--text-muted);" id="group-streak-sub">في انتظار إتمام جميع الأعضاء لورد اليوم</div>
+                            </div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--fire);" id="group-streak-count">0 يوم</div>
+                        </div>
+
+                        <div class="leaderboard-box">
+                            <div class="leaderboard-header">
+                                <span>🏆 ترتيب الأعضاء والختمات</span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">المصحف = 604 ص</span>
+                            </div>
+                            <div id="group-leaderboard-list"></div>
+                        </div>
+
+                        <details class="manual-invite-details">
+                            <summary>إضافة صديق يدوياً بالمعرّف (Username)</summary>
+                            <div class="invite-box">
+                                <input type="text" id="invite-username-input" placeholder="اكتب معرّف صديقك هنا..." dir="ltr">
+                                <button type="button" id="invite-member-btn">إضافة ➕</button>
+                            </div>
+                            <div id="invite-status" class="status-msg hidden"></div>
+                        </details>
+
+                        <div class="group-footer-actions">
+                            <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
+                            <div class="admin-controls-wrap">
+                                <button type="button" id="reset-group-history-btn" class="btn-reset-group hidden">🧹 تصفير سجل المجموعة</button>
+                                <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="group-feed-card">
+                    <div class="section-title">
+                        <span id="feed-section-title">📜 أحدث قراءات المجموعة</span>
+                    </div>
+                    <div id="achievements-list">
+                        <div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- نافذة المصحف التفاعلي -->
 <div id="quran-reader-modal" class="quran-modal hidden" role="dialog" aria-modal="true" aria-label="المصحف التفاعلي">
-    <div class="quran-modal-header">
-        <button type="button" id="close-quran-btn" class="btn-logout">إغلاق ✖</button>
-        <div class="quran-header-center">
-            <div class="quran-surah-title" id="reader-surah-title">المصحف الشريف</div>
-            <div class="quran-page-meta">صفحة <span id="reader-page-num">1</span> / 604</div>
+    <div class="quran-modal-inner">
+        <div class="quran-modal-header">
+            <button type="button" id="close-quran-btn" class="btn-logout">إغلاق ✖</button>
+            <div class="quran-header-center">
+                <div class="quran-surah-title" id="reader-surah-title">المصحف الشريف</div>
+                <div class="quran-page-meta">صفحة <span id="reader-page-num">1</span> / 604</div>
+            </div>
+            <div class="jump-page-wrap">
+                <input type="number" id="jump-page-input" min="1" max="604" placeholder="ص">
+                <button type="button" id="jump-page-btn" class="btn-jump-go">انتقال</button>
+            </div>
         </div>
-        <div class="jump-page-wrap">
-            <input type="number" id="jump-page-input" min="1" max="604" placeholder="ص">
-            <button type="button" id="jump-page-btn" class="btn-jump-go">انتقال</button>
+
+        <div id="quran-page-content" class="quran-page-body">
+            جاري تحميل الصفحة...
         </div>
-    </div>
 
-    <div id="quran-page-content" class="quran-page-body">
-        جاري تحميل الصفحة...
-    </div>
+        <div id="quran-session-bar" class="quran-session-bar hidden"></div>
 
-    <div id="quran-session-bar" class="quran-session-bar hidden"></div>
-
-    <div class="quran-modal-footer">
-        <button type="button" id="prev-page-btn" class="btn-secondary">→ السابق</button>
-        <button type="button" id="mark-read-next-btn" class="btn-mark-read">✅ قرأتها ← التالية</button>
-        <button type="button" id="next-page-btn" class="btn-secondary">تصفح ←</button>
+        <div class="quran-modal-footer">
+            <button type="button" id="prev-page-btn" class="btn-secondary">→ السابق</button>
+            <button type="button" id="mark-read-next-btn" class="btn-mark-read">✅ قرأتها ← التالية</button>
+            <button type="button" id="next-page-btn" class="btn-secondary">تصفح ←</button>
+        </div>
     </div>
 </div>
 
-<!-- إشعار الأذكار المنبثق كل دقيقة -->
 <div id="zikr-toast" class="zikr-toast" role="status" aria-live="polite">
     <div class="zikr-toast-body" id="zikr-toast-body" title="اضغط للإغلاق">
         <div>
@@ -1484,7 +1552,6 @@
     <button type="button" id="zikr-close-btn" class="zikr-close" aria-label="إغلاق">×</button>
 </div>
 
-<!-- Firebase SDKs -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { 
@@ -1533,7 +1600,6 @@
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    // التقاط كود الدعوة من الرابط (?join=QRN-1234)
     const urlParams = new URLSearchParams(window.location.search);
     const inviteCodeFromUrl = urlParams.get('join');
     if (inviteCodeFromUrl) {
@@ -1658,7 +1724,6 @@
     let unsubscribeMembers = null;
     let unsubscribeFeed = null;
 
-    // متغيرات المصحف التفاعلي
     let readerCurrentPage = 1;
     let sessionReadPages = 0;
     let sessionStartPage = null;
@@ -1788,7 +1853,6 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
-    // تعديل الاسم
     document.getElementById('edit-name-btn').addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
         const newName = prompt("اكتب الاسم اللي تحب يظهر لأصحابك:", userProfile.name);
@@ -1799,7 +1863,61 @@
         }
     });
 
-    // تصفير الرصيد الشخصي للمستخدم الحالي فقط
+    document.getElementById('edit-username-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        const rawInput = prompt(
+            "اكتب المعرّف الجديد (أحرف إنجليزية، أرقام، أو _ فقط بدون مسافات):",
+            userProfile.username
+        );
+        if (!rawInput) return;
+
+        const cleanUsername = rawInput.trim().toLowerCase().replace('@', '');
+        if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+            alert("المعرّف يجب أن يكون من 3 إلى 20 حرفاً (أحرف إنجليزية وأرقام و _ فقط).");
+            return;
+        }
+        if (cleanUsername === userProfile.username) return;
+
+        try {
+            const checkQ = query(collection(db, "users"), where("username", "==", cleanUsername));
+            const snap = await getDocs(checkQ);
+            if (!snap.empty) {
+                alert("هذا المعرّف مستخدم بالفعل، جرب معرّفاً آخر.");
+                return;
+            }
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                username: cleanUsername
+            });
+            alert(`✅ تم تغيير المعرّف إلى @${cleanUsername}`);
+        } catch (err) {
+            alert("حدث خطأ أثناء تغيير المعرّف: " + err.message);
+        }
+    });
+
+    document.getElementById('edit-avatar-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        const newUrl = prompt(
+            "الصق رابط الصورة الجديدة (URL مباشر يبدأ بـ https://):\nأو اتركه فارغاً للرجوع للصورة الافتراضية:",
+            userProfile.photoURL || ''
+        );
+        if (newUrl === null) return;
+
+        const trimmed = newUrl.trim();
+        if (trimmed && !/^https?:\/\/.+/i.test(trimmed)) {
+            alert("الرابط غير صالح! يجب أن يبدأ بـ https://");
+            return;
+        }
+
+        try {
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                photoURL: trimmed
+            });
+            alert("✅ تم تحديث صورتك الشخصية!");
+        } catch (err) {
+            alert("حدث خطأ أثناء تحديث الصورة: " + err.message);
+        }
+    });
+
     document.getElementById('reset-personal-btn').addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
         if (!confirm("هل تريد تصفير رصيدك الشخصي (إجمالي الصفحات، ورد اليوم، والستريك، وعلامة المصحف) للبدء من الصفر؟\nملاحظة: هذا الإجراء يصفر بياناتك الشخصية فقط ولا يؤثر على باقي الأعضاء.")) return;
@@ -1820,7 +1938,6 @@
         }
     });
 
-    // أزرار الاختيار السريع لعدد الصفحات
     document.querySelectorAll('.quick-page-chip').forEach(btn => {
         btn.addEventListener('click', () => {
             const val = parseInt(btn.getAttribute('data-pages'), 10);
@@ -1835,7 +1952,7 @@
         const yesterday = getYesterdayStr();
 
         document.getElementById('user-name').textContent = userProfile.name;
-        document.getElementById('user-meta').textContent = `المعرّف: @${userProfile.username}`;
+        document.getElementById('user-meta').textContent = `@${userProfile.username}`;
         document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
 
         const savedBookmark = userProfile.lastReadPage || parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
@@ -1866,9 +1983,6 @@
         document.getElementById('user-khatma-bar').style.width = `${totalPages > 0 && currentCyclePages === 0 ? 100 : cyclePercent}%`;
     }
 
-    // =============================
-    // منطق المصحف التفاعلي المباشر
-    // =============================
     const quranModal = document.getElementById('quran-reader-modal');
     const quranPageContent = document.getElementById('quran-page-content');
     const readerPageNumEl = document.getElementById('reader-page-num');
@@ -1959,7 +2073,6 @@
         quranModal.classList.add('hidden');
         document.body.style.overflow = '';
 
-        // حفظ العلامة الحالية لآخر صفحة وقف عندها
         localStorage.setItem('sohbatQuranLastPage', String(readerCurrentPage));
         if (currentUser && userProfile) {
             try {
@@ -1971,7 +2084,6 @@
             }
         }
 
-        // إذا قرأ صفحات في الجلسة، نرسلها كإنجاز واحد للجروبات عشان السجل ميتزحمش
         if (sessionReadPages > 0 && currentUser && userProfile) {
             const pagesToLog = sessionReadPages;
             const endPage = Math.max(1, readerCurrentPage - 1);
@@ -2017,7 +2129,6 @@
         }
     });
 
-    // زرار "قرأتها ← التالية" يسجّل +1 صفحة في رصيدك الشخصي فوراً ويحفظ العلامة وينتقل للتالية
     markReadNextBtn.addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
 
@@ -2287,7 +2398,6 @@
         });
     });
 
-    // ميزة مشرف الجروب: تصفير سجل قراءات المجموعة وستريك المجموعة فقط
     document.getElementById('reset-group-history-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
@@ -2330,7 +2440,6 @@
         }
     });
 
-    // ميزة مشرف الجروب: حذف المجموعة بالكامل
     document.getElementById('delete-group-btn').addEventListener('click', async () => {
         if (!selectedGroupId) return;
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
@@ -2369,7 +2478,6 @@
         }
     });
 
-    // دالة حذف قراءة مسجلة بالخطأ (تحذفها من كل الجروبات وتخصم صفحاتها من رصيد المستخدم)
     async function deleteSingleReading(docId, readingData, btnElement) {
         if (!currentUser || !userProfile || readingData.uid !== currentUser.uid) return;
 
@@ -2510,7 +2618,6 @@
 
                 membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
 
-                // حساب صفحات المركز الأول لعرض فرق الصفحات للمركز الثاني والثالث
                 const topPages = membersArray.length > 0 ? (membersArray[0].totalPages || 0) : 0;
 
                 membersArray.forEach((m, idx) => {
@@ -2535,7 +2642,6 @@
                     else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
                     else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
 
-                    // --- الرسالة التشجيعية حسب المركز ---
                     let motivationMsg = '';
                     if (rank === 1) {
                         motivationMsg = '🔥 عاش يا بطل! اقرأ كمان صفحتين عشان تفضل ثابت في الصدارة 👑';
@@ -2755,6 +2861,46 @@
         }
     });
 
+    // إرسال المقترحات وحفظها في Firebase Firestore
+    document.getElementById('suggestion-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser || !userProfile) return;
+
+        const inputEl = document.getElementById('suggestion-input');
+        const text = inputEl.value.trim();
+        const btn = document.getElementById('suggestion-submit-btn');
+        const statusEl = document.getElementById('suggestion-status');
+
+        if (!text) return;
+
+        btn.disabled = true;
+        btn.textContent = "جاري الإرسال...";
+        statusEl.classList.add('hidden');
+
+        try {
+            await addDoc(collection(db, "suggestions"), {
+                uid: currentUser.uid,
+                name: userProfile.name,
+                username: userProfile.username,
+                text: text,
+                createdAt: serverTimestamp()
+            });
+
+            inputEl.value = '';
+            statusEl.textContent = "شكراً لك! تم إرسال اقتراحك بنجاح 🤍";
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4000);
+        } catch (err) {
+            statusEl.textContent = "حدث خطأ أثناء الإرسال: " + err.message;
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "إرسال الاقتراح 📩";
+        }
+    });
+
     function escapeHtml(text) {
         if (!text) return '';
         const div = document.createElement('div');
@@ -2762,7 +2908,6 @@
         return div.innerHTML;
     }
 
-    // إشعار الأذكار المنبثق كل دقيقة (60 ثانية)
     const azkarList = [
         "لا حول ولا قوة إلا بالله العلي العظيم 🌿",
         "سبحان الله وبحمده، سبحان الله العظيم ✨",
@@ -2804,7 +2949,6 @@
     setInterval(showZikrToast, 60000);
 </script>
 
-<!-- تسجيل الـ Service Worker لتفعيل التثبيت كـ App -->
 <script>
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js');

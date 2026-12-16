@@ -3,245 +3,612 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صحبة قرآن | متابعة الورد اليومي</title>
+    <title>صحبة قرآن - متابعة الورد اليومي</title>
+    <!-- خط كايرو من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --primary: #0f766e;
-            --primary-dark: #115e59;
-            --accent: #d97706;
-            --bg: #f0fdf4;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
+            --primary-hover: #115e59;
+            --bg-color: #f0fdf4;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
         }
-        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body {
-            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
-            color: var(--text);
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 20px 15px;
-            min-height: 100vh;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
         }
-        .container { max-width: 650px; margin: 0 auto; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        /* الهيدر */
         header {
             text-align: center;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #0f766e, #047857);
             color: white;
-            padding: 25px 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
-            margin-bottom: 25px;
-        }
-        header h1 { margin: 0 0 8px; font-size: 1.8rem; }
-        header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
-        .card {
-            background: var(--card);
-            padding: 20px;
+            padding: 24px 20px;
             border-radius: 16px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 20px;
+            box-shadow: 0 10px 15px -3px rgba(15, 118, 110, 0.2);
         }
-        .form-group { margin-bottom: 14px; }
-        label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
-        input, select {
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* الكروت */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        /* شاشة تسجيل الدخول */
+        #auth-section {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        #auth-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        #auth-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .btn-google {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background-color: #ffffff;
+            color: #334155;
+            border: 2px solid #cbd5e1;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
             width: 100%;
-            padding: 12px;
+            max-width: 300px;
+        }
+
+        .btn-google:hover {
+            background-color: #f8fafc;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-google img {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* شريط بيانات المستخدم المسجل */
+        .user-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .user-info span {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #fef2f2;
+        }
+
+        /* نموذج الإدخال */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 10px;
             font-size: 1rem;
-            outline: none;
             transition: border-color 0.2s;
+            outline: none;
         }
-        input:focus, select:focus { border-color: var(--primary); }
-        button {
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-submit {
             width: 100%;
-            padding: 13px;
-            background: var(--primary);
+            background-color: var(--primary);
             color: white;
             border: none;
+            padding: 14px;
             border-radius: 10px;
             font-size: 1.05rem;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background-color 0.2s;
         }
-        button:hover { background: var(--primary-dark); }
-        button:disabled { background: #94a3b8; cursor: not-allowed; }
-        .section-title {
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* قائمة الإنجازات */
+        .feed-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
         }
-        .section-title h2 { margin: 0; font-size: 1.25rem; color: var(--primary-dark); }
-        .badge {
+
+        .feed-header h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .badge-count {
             background: #ccfbf1;
-            color: var(--primary-dark);
-            padding: 4px 12px;
+            color: var(--primary);
+            padding: 3px 10px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
         }
-        .feed-item {
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-right: 4px solid var(--primary);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .achievement-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px;
-            border-bottom: 1px solid #f1f5f9;
-            animation: fadeIn 0.3s ease;
+            margin-bottom: 4px;
         }
-        .feed-item:last-child { border-bottom: none; }
-        .user-info strong { display: block; font-size: 1.05rem; color: var(--text); }
-        .user-info span { font-size: 0.9rem; color: var(--muted); }
-        .wird-tag {
-            background: #fef3c7;
-            color: #b45309;
-            padding: 6px 12px;
-            border-radius: 10px;
+
+        .achievement-name {
             font-weight: 700;
-            font-size: 0.9rem;
-            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-main);
         }
-        .empty-state { text-align: center; color: var(--muted); padding: 20px 0; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .achievement-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .achievement-amount {
+            font-size: 0.95rem;
+            color: #0f766e;
+            font-weight: 600;
+            background: #ecfdf5;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        .achievement-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .status-success {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .loader {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 20px;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
-        <h1>🌿 صحبة قرآن</h1>
-        <p>﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾ — سجل وردك وشجع صحابك</p>
+        <h1>📖 صحبة قرآن</h1>
+        <p>﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾</p>
     </header>
 
-    <div class="card">
-        <form id="wirdForm">
-            <div class="form-group">
-                <label for="userName">الاسم</label>
-                <input type="text" id="userName" placeholder="اكتب اسمك (مثلاً: أحمد بلال)" required>
-            </div>
-            <div class="form-group">
-                <label for="wirdType">نوع الورد</label>
-                <select id="wirdType">
-                    <option value="قراءة قرآن">📖 قراءة قرآن</option>
-                    <option value="حفظ ومراجعة">🧠 حفظ ومراجعة</option>
-                    <option value="أذكار الصباح والمساء">📿 أذكار الصباح والمساء</option>
-                    <option value="تسبيح واستغفار">✨ تسبيح واستغفار</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="wirdAmount">القدر المنجز</label>
-                <input type="text" id="wirdAmount" placeholder="مثلاً: جزء عمّ / 5 صفحات / 100 استغفار" required>
-            </div>
-            <button type="submit" id="submitBtn">تسجيل الإنجاز ✅</button>
-        </form>
+    <!-- شاشة التحميل المبدئية -->
+    <div id="loading-screen" class="card loader">
+        جاري التحقق من الحساب...
     </div>
 
-    <div class="card">
-        <div class="section-title">
-            <h2>إنجازات الصحبة (مباشر)</h2>
-            <span class="badge" id="totalCount">0 إنجاز</span>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="auth-section" class="card hidden">
+        <h2>مرحباً بك في الصحبة</h2>
+        <p>سجّل دخولك بحساب جوجل لتوثيق وردك اليومي ومتابعة إنجازات أصدقائك</p>
+        <button id="google-login-btn" class="btn-google">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            الدخول بحساب Google
+        </button>
+        <div id="auth-error" class="status-msg status-error hidden"></div>
+    </div>
+
+    <!-- التطبيق الرئيسي (يظهر بعد تسجيل الدخول) -->
+    <div id="app-section" class="hidden">
+        <!-- بيانات المستخدم -->
+        <div class="user-bar">
+            <div class="user-info">
+                <img id="user-avatar" src="" alt="صورة المستخدم">
+                <span id="user-name"></span>
+            </div>
+            <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
-        <div id="feedList">
-            <div class="empty-state">جاري تحميل إنجازات الصحبة...</div>
+
+        <!-- نموذج تسجيل الإنجاز -->
+        <div class="card">
+            <form id="achievement-form">
+                <div class="form-group">
+                    <label for="amount-input">القدر المنجز اليوم (صفحات / أجزاء / سور) *</label>
+                    <input type="text" id="amount-input" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="note-input">خاطرة أو دعاء (اختياري)</label>
+                    <input type="text" id="note-input" autocomplete="off">
+                </div>
+                <button type="submit" id="submit-btn" class="btn-submit">تسجيل الإنجاز ✨</button>
+                <div id="form-status" class="status-msg hidden"></div>
+            </form>
+        </div>
+
+        <!-- قائمة الإنجازات -->
+        <div class="card">
+            <div class="feed-header">
+                <h3>إنجازات الصحبة</h3>
+                <span id="total-count" class="badge-count">0</span>
+            </div>
+            <div id="achievements-list">
+                <div class="loader">جاري تحميل الإنجازات...</div>
+            </div>
         </div>
     </div>
 </div>
 
+<!-- Firebase SDKs -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { 
+        getAuth, 
+        GoogleAuthProvider, 
+        signInWithPopup, 
+        signOut, 
+        onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { 
+        getFirestore, 
+        collection, 
+        addDoc, 
+        query, 
+        orderBy, 
+        limit, 
+        onSnapshot, 
+        serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // ⚠️ استبدل هذه البيانات ببيانات مشروعك من Firebase Console
     const firebaseConfig = {
-        apiKey: "AIzaSyDjKq2ewjA3knxewN5A35Ax1h8-EAJpKdU",
-        authDomain: "sohbat-quran.firebaseapp.com",
-        projectId: "sohbat-quran",
-        storageBucket: "sohbat-quran.firebasestorage.app",
-        messagingSenderId: "703435696305",
-        appId: "1:703435696305:web:8a3a918686e66956fb5a90",
-        measurementId: "G-JFRSZFZXH7"
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID"
     };
 
+    // تهيئة Firebase
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
-    const wirdCollection = collection(db, "wird_logs");
+    const provider = new GoogleAuthProvider();
 
-    const form = document.getElementById("wirdForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const feedList = document.getElementById("feedList");
-    const totalCount = document.getElementById("totalCount");
-    const userNameInput = document.getElementById("userName");
+    // عناصر الواجهة
+    const loadingScreen = document.getElementById('loading-screen');
+    const authSection = document.getElementById('auth-section');
+    const appSection = document.getElementById('app-section');
+    const googleLoginBtn = document.getElementById('google-login-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const authError = document.getElementById('auth-error');
+    
+    const userAvatar = document.getElementById('user-avatar');
+    const userName = document.getElementById('user-name');
+    
+    const achievementForm = document.getElementById('achievement-form');
+    const amountInput = document.getElementById('amount-input');
+    const noteInput = document.getElementById('note-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const formStatus = document.getElementById('form-status');
+    
+    const achievementsList = document.getElementById('achievements-list');
+    const totalCount = document.getElementById('total-count');
 
-    // حفظ الاسم تلقائياً في المتصفح لراحة المستخدم
-    if (localStorage.getItem("sohbat_name")) {
-        userNameInput.value = localStorage.getItem("sohbat_name");
-    }
+    let currentUser = null;
+    let unsubscribeFeed = null;
 
-    // إرسال البيانات إلى Firestore
-    form.addEventListener("submit", async (e) => {
+    // متابعة حالة تسجيل الدخول
+    onAuthStateChanged(auth, (user) => {
+        loadingScreen.classList.add('hidden');
+        if (user) {
+            currentUser = user;
+            userName.textContent = user.displayName || 'مستخدم';
+            userAvatar.src = user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName || 'U') + '&background=0f766e&color=fff';
+            
+            authSection.classList.add('hidden');
+            appSection.classList.remove('hidden');
+            startListeningToAchievements();
+        } else {
+            currentUser = null;
+            appSection.classList.add('hidden');
+            authSection.classList.remove('hidden');
+            if (unsubscribeFeed) {
+                unsubscribeFeed();
+                unsubscribeFeed = null;
+            }
+        }
+    });
+
+    // تسجيل الدخول بجوجل
+    googleLoginBtn.addEventListener('click', async () => {
+        authError.classList.add('hidden');
+        googleLoginBtn.disabled = true;
+        try {
+            await signInWithPopup(auth, provider);
+        } catch (error) {
+            console.error("Login Error:", error);
+            authError.textContent = "تعذر تسجيل الدخول: " + (error.code === 'auth/unauthorized-domain' ? 'الدومين غير مضاف في إعدادات Firebase' : error.message);
+            authError.classList.remove('hidden');
+        } finally {
+            googleLoginBtn.disabled = false;
+        }
+    });
+
+    // تسجيل الخروج
+    logoutBtn.addEventListener('click', async () => {
+        try {
+            await signOut(auth);
+        } catch (error) {
+            console.error("Logout Error:", error);
+        }
+    });
+
+    // إرسال إنجاز جديد (مع حل مشكلة التعليق)
+    achievementForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = userNameInput.value.trim();
-        const type = document.getElementById("wirdType").value;
-        const amount = document.getElementById("wirdAmount").value.trim();
+        if (!currentUser) return;
 
-        if (!name || !amount) return;
+        const amountText = amountInput.value.trim();
+        const noteText = noteInput.value.trim();
+        if (!amountText) return;
 
         submitBtn.disabled = true;
         submitBtn.textContent = "جاري الحفظ...";
+        formStatus.classList.add('hidden');
+
+        // مؤقت أمان لمدة 10 ثواني لمنع تعليق الزرار للأبد لو النت فصل أو القواعد مقفولة
+        const timeoutPromise = new Promise((_, reject) => 
+            setTimeout(() => reject(new Error("انتهت مهلة الاتصال، تأكد من الإنترنت أو صلاحيات Firestore Rules")), 10000)
+        );
 
         try {
-            localStorage.setItem("sohbat_name", name);
-            await addDoc(wirdCollection, {
-                name: name,
-                type: type,
-                amount: amount,
+            const addPromise = addDoc(collection(db, "achievements"), {
+                uid: currentUser.uid,
+                name: currentUser.displayName || 'مشارك',
+                photoURL: currentUser.photoURL || '',
+                amount: amountText,
+                note: noteText,
                 createdAt: serverTimestamp()
             });
-            document.getElementById("wirdAmount").value = "";
+
+            await Promise.race([addPromise, timeoutPromise]);
+
+            // نجاح الحفظ
+            amountInput.value = '';
+            noteInput.value = '';
+            showStatus("تم تسجيل إنجازك بنجاح! تقبل الله 🤲", "success");
         } catch (error) {
-            alert("حصل خطأ في الاتصال بقاعدة البيانات: " + error.message);
+            console.error("Save Error:", error);
+            showStatus("خطأ في الحفظ: " + error.message, "error");
         } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = "تسجيل الإنجاز ✅";
+            submitBtn.textContent = "تسجيل الإنجاز ✨";
         }
     });
 
-    // الاستماع اللحظي للتحديثات
-    const q = query(wirdCollection, orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-        totalCount.textContent = `${snapshot.size} إنجاز`;
-        if (snapshot.empty) {
-            feedList.innerHTML = `<div class="empty-state">مفيش إنجازات متسجلة لسه.. كن أول واحد يبدأ! 🌟</div>`;
-            return;
+    function showStatus(msg, type) {
+        formStatus.textContent = msg;
+        formStatus.className = `status-msg status-${type}`;
+        formStatus.classList.remove('hidden');
+        if (type === 'success') {
+            setTimeout(() => formStatus.classList.add('hidden'), 4000);
         }
+    }
 
-        feedList.innerHTML = "";
-        snapshot.forEach((doc) => {
-            const data = doc.data();
-            const timeStr = data.createdAt 
-                ? new Date(data.createdAt.toDate()).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-                : "الآن";
+    // الاستماع اللحظي للإنجازات
+    function startListeningToAchievements() {
+        const q = query(collection(db, "achievements"), orderBy("createdAt", "desc"), limit(50));
+        
+        unsubscribeFeed = onSnapshot(q, (snapshot) => {
+            totalCount.textContent = snapshot.size;
+            
+            if (snapshot.empty) {
+                achievementsList.innerHTML = '<div class="loader">لا توجد إنجازات مسجلة بعد. كن أول المبادرين!</div>';
+                return;
+            }
 
-            const item = document.createElement("div");
-            item.className = "feed-item";
-            item.innerHTML = `
-                <div class="user-info">
-                    <strong>${escapeHTML(data.name)}</strong>
-                    <span>${escapeHTML(data.type)} • ${timeStr}</span>
-                </div>
-                <div class="wird-tag">${escapeHTML(data.amount)}</div>
-            `;
-            feedList.appendChild(item);
+            achievementsList.innerHTML = '';
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const avatar = data.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name || 'U') + '&background=0f766e&color=fff';
+                
+                let timeString = 'الآن';
+                if (data.createdAt && data.createdAt.toDate) {
+                    const date = data.createdAt.toDate();
+                    timeString = date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' - ' + date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+                }
+
+                const item = document.createElement('div');
+                item.className = 'achievement-item';
+                item.innerHTML = `
+                    <img src="${avatar}" alt="${escapeHtml(data.name)}">
+                    <div class="achievement-content">
+                        <div class="achievement-top">
+                            <span class="achievement-name">${escapeHtml(data.name)}</span>
+                            <span class="achievement-time">${timeString}</span>
+                        </div>
+                        <div class="achievement-amount">📖 ${escapeHtml(data.amount)}</div>
+                        ${data.note ? `<div class="achievement-note">"${escapeHtml(data.note)}"</div>` : ''}
+                    </div>
+                `;
+                achievementsList.appendChild(item);
+            });
+        }, (error) => {
+            console.error("Snapshot Error:", error);
+            achievementsList.innerHTML = `<div class="status-msg status-error">تعذر تحميل القائمة: ${error.message}</div>`;
         });
-    }, (error) => {
-        feedList.innerHTML = `<div class="empty-state">تأكد من تفعيل Firestore في وضع Test Mode: ${error.message}</div>`;
-    });
+    }
 
-    function escapeHTML(str) {
-        return str.replace(/[&<>'"]/g, tag => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-        }[tag]));
+    // حماية النصوص من حقن الأكواد (XSS)
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 </script>
 

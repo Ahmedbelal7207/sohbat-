@@ -1191,7 +1191,6 @@
         const feedQuery = query(
             collection(db, "achievements"),
             where("groupId", "==", groupId),
-            orderBy("createdAt", "desc"),
             limit(30)
         );
 
@@ -1202,9 +1201,17 @@
                 return;
             }
 
+            // ترتيب القراءات من الأحدث للأقدم داخل المتصفح
+            const docsList = [];
+            snapshot.forEach(d => docsList.push(d.data()));
+            docsList.sort((a, b) => {
+                const tA = a.createdAt ? a.createdAt.toMillis() : Date.now();
+                const tB = b.createdAt ? b.createdAt.toMillis() : Date.now();
+                return tB - tA;
+            });
+
             listEl.innerHTML = '';
-            snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
+            docsList.forEach((data) => {
                 const avatar = data.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name)}&background=0f766e&color=fff`;
                 let timeString = 'الآن';
                 if (data.createdAt && data.createdAt.toDate) {
@@ -1229,7 +1236,7 @@
             });
         }, (err) => {
             console.error("Feed Error:", err);
-            document.getElementById('achievements-list').innerHTML = `<div class="status-msg status-error">ملاحظة: لو ظهرت رسالة Index في الـ Console اضغط على الرابط لإنشائه، أو تأكد من القواعد.</div>`;
+            document.getElementById('achievements-list').innerHTML = `<div class="status-msg status-error">حدث خطأ في تحميل القراءات: ${err.message}</div>`;
         });
     }
 

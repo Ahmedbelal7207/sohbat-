@@ -26,6 +26,8 @@
             --fire-bg: #fff7ed;
             --gold: #d97706;
             --gold-bg: #fefce8;
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1ebe5d;
         }
 
         * {
@@ -78,6 +80,18 @@
             margin-bottom: 18px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
             border: 1px solid var(--border-color);
+        }
+
+        /* بانر الدعوة في شاشة تسجيل الدخول */
+        .invite-welcome-badge {
+            background: #ecfdf5;
+            border: 1.5px solid #6ee7b7;
+            color: #065f46;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
         }
 
         /* شاشة تسجيل الدخول */
@@ -408,6 +422,56 @@
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             margin-bottom: 12px;
+        }
+
+        /* أزرار الشير والواتساب */
+        .share-actions-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background-color: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-copy-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: #ecfdf5;
+            color: var(--primary);
+            border: 1.5px solid #6ee7b7;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-copy-link:hover {
+            background-color: #d1fae5;
         }
 
         .group-streak-banner {
@@ -848,6 +912,9 @@
 
     <!-- شاشة تسجيل الدخول -->
     <div id="auth-section" class="card hidden">
+        <div id="invite-login-notice" class="invite-welcome-badge hidden">
+            🤝 تمت دعوتك للانضمام إلى مجموعة صحبة قرآن! سجّل دخولك الآن للدخول تلقائياً.
+        </div>
         <h2>مرحباً بك في الصحبة</h2>
         <p>سجّل دخولك بحساب جوجل (سيتم حفظ تسجيل دخولك تلقائياً)</p>
         <button id="google-login-btn" class="btn-google">
@@ -869,7 +936,7 @@
             </div>
 
             <div class="form-group">
-                <label for="ob-username">اسم المستخدم (Username) لدعوة الأصحاب *</label>
+                <label for="ob-username">اسم المستخدم (Username) *</label>
                 <input type="text" id="ob-username" required placeholder="مثال: mohamed_ali (حروف إنجليزية وأرقام فقط)" dir="ltr">
             </div>
 
@@ -1000,6 +1067,17 @@
             <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
                 <div style="font-weight: 800; font-size: 1rem; margin-bottom: 10px;" id="active-group-title"></div>
                 
+                <!-- أزرار الدعوة السريعة (واتساب + نسخ رابط الدعوة المباشر) -->
+                <div class="share-actions-grid">
+                    <button type="button" id="share-whatsapp-btn" class="btn-whatsapp">
+                        📲 دعوة عبر واتساب
+                    </button>
+                    <button type="button" id="copy-invite-link-btn" class="btn-copy-link">
+                        🔗 نسخ رابط الدعوة
+                    </button>
+                </div>
+                <div id="share-link-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
                 <!-- بانر ستريك الجروب -->
                 <div class="group-streak-banner" id="group-streak-banner">
                     <div>
@@ -1018,9 +1096,9 @@
                     <div id="group-leaderboard-list"></div>
                 </div>
 
-                <!-- دعوة صديق باليوزر نيم -->
+                <!-- دعوة صديق باليوزر نيم (خيار إضافي) -->
                 <div class="invite-box">
-                    <input type="text" id="invite-username-input" placeholder="اكتب Username صديقك لدعوته..." dir="ltr">
+                    <input type="text" id="invite-username-input" placeholder="أو اكتب Username صديقك لإضافته..." dir="ltr">
                     <button type="button" id="invite-member-btn">Invite ➕</button>
                 </div>
                 <div id="invite-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
@@ -1130,10 +1208,69 @@
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
+    // التقاط كود الدعوة من الرابط (?join=QRN-1234) وحفظه للانضمام التلقائي بعد الدخول
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteCodeFromUrl = urlParams.get('join');
+    if (inviteCodeFromUrl) {
+        const cleanCode = inviteCodeFromUrl.trim().toUpperCase();
+        localStorage.setItem('pendingGroupInviteCode', cleanCode);
+        document.getElementById('invite-login-notice').classList.remove('hidden');
+        // تنظيف الرابط من المتصفح بعد التقاط الكود
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    // دالة الانضمام التلقائي لو فيه كود دعوة محفوظ
+    async function processPendingInvite(uid) {
+        const pendingCode = localStorage.getItem('pendingGroupInviteCode');
+        if (!pendingCode || !uid) return;
+
+        // مسح الكود فوراً عشان ميتكررش
+        localStorage.removeItem('pendingGroupInviteCode');
+
+        try {
+            const q = query(collection(db, "groups"), where("code", "==", pendingCode));
+            const snap = await getDocs(q);
+            const statusEl = document.getElementById('group-action-status');
+
+            if (snap.empty) {
+                statusEl.textContent = "رابط الدعوة غير صالح أو تم حذف المجموعة.";
+                statusEl.className = "status-msg status-error";
+                statusEl.classList.remove('hidden');
+                setTimeout(() => statusEl.classList.add('hidden'), 4500);
+                return;
+            }
+
+            const groupDoc = snap.docs[0];
+            const groupData = groupDoc.data();
+
+            if (!groupData.members || !groupData.members.includes(uid)) {
+                await updateDoc(doc(db, "groups", groupDoc.id), {
+                    members: arrayUnion(uid)
+                });
+                await updateDoc(doc(db, "users", uid), {
+                    groupIds: arrayUnion(groupDoc.id)
+                });
+            }
+
+            selectedGroupId = groupDoc.id;
+            statusEl.textContent = `🎉 أهلاً بك! تم انضمامك تلقائياً لمجموعة "${groupData.name}"`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 5000);
+        } catch (err) {
+            console.error("Auto-join error:", err);
+        }
+    }
+
+    // بناء رابط الدعوة المباشر للجروب الحالي
+    function getGroupInviteLink(code) {
+        return `${window.location.origin}${window.location.pathname}?join=${encodeURIComponent(code)}`;
+    }
+
     const QURAN_TOTAL_PAGES = 604;
     const JUZ_PAGES = 20;
 
-    // صياغة الكلمات العربية للأرقام (ختمة / جزء / صفحة)
     function formatArabicCount(n, singular, dual, plural3to10, singular11plus) {
         if (n === 1) return singular;
         if (n === 2) return dual;
@@ -1141,7 +1278,6 @@
         return `${n} ${singular11plus}`;
     }
 
-    // تحويل إجمالي الصفحات إلى (ختمة + جزء + صفحة) بدقة المصحف (604 صفحة)
     function formatQuranProgress(totalPages) {
         const pages = Math.max(0, Math.floor(totalPages || 0));
         if (pages === 0) return "0 صفحة";
@@ -1149,7 +1285,6 @@
         const khatmas = Math.floor(pages / QURAN_TOTAL_PAGES);
         const remAfterKhatma = pages % QURAN_TOTAL_PAGES;
 
-        // كل جزء = 20 صفحة، والجزء الـ 30 يمتد من 580 إلى 603 (24 صفحة) ليكتمل المصحف عند 604
         let juz = Math.floor(remAfterKhatma / JUZ_PAGES);
         let remPages = remAfterKhatma % JUZ_PAGES;
 
@@ -1232,12 +1367,14 @@
                 } else {
                     userProfile = docSnap.data();
 
+                    // تنفيذ الانضمام التلقائي إذا كان المستخدم قادماً من رابط دعوة
+                    await processPendingInvite(user.uid);
+
                     // ترحيل تلقائي لإجمالي الصفحات للحسابات القديمة مرة واحدة
                     if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
                         hasMigratedTotalPages = true;
                         try {
                             const achSnap = await getDocs(query(collection(db, "achievements"), where("uid", "==", user.uid)));
-                            // لتفادي تكرار الجمع لو اتسجلت في أكتر من جروب، ناخد القيمة الأعلى أو نجمعها بذكاء
                             const uniqueTimestamps = new Set();
                             let calculatedTotal = 0;
                             achSnap.forEach(aDoc => {
@@ -1353,6 +1490,7 @@
                 groupIds: [],
                 createdAt: serverTimestamp()
             });
+            // بعد الحفظ، onSnapshot هيتفعل تلقائياً وينفذ processPendingInvite لو كان جاي من رابط دعوة!
         } catch (err) {
             obError.textContent = err.message;
             obError.classList.remove('hidden');
@@ -1387,7 +1525,6 @@
         document.getElementById('personal-streak-box').classList.toggle('done', isGoalMetToday);
         document.getElementById('today-pages-box').classList.toggle('done', isGoalMetToday);
 
-        // تحديث بانر إجمالي الختمات والأجزاء
         const totalPages = userProfile.totalPages || 0;
         const currentCyclePages = totalPages % QURAN_TOTAL_PAGES;
         const cyclePercent = Math.min(100, Math.round((currentCyclePages / QURAN_TOTAL_PAGES) * 100));
@@ -1442,6 +1579,34 @@
         inGroupView.classList.remove('hidden');
         listenToGroup(selectedGroupId);
     }
+
+    // أزرار مشاركة الواتساب ونسخ رابط الدعوة المباشر
+    document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup) return;
+
+        const inviteUrl = getGroupInviteLink(activeGroup.code);
+        const message = `📖 *صحبة قرآن*\nأدعوك للانضمام معي في مجموعة *"${activeGroup.name}"* لنتنافس في قراءة وختم القرآن الكريم يومياً ﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾\n\nاضغط على الرابط للدخول والانضمام تلقائياً:\n${inviteUrl}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    });
+
+    document.getElementById('copy-invite-link-btn').addEventListener('click', async () => {
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup) return;
+
+        const inviteUrl = getGroupInviteLink(activeGroup.code);
+        const statusEl = document.getElementById('share-link-status');
+        try {
+            await navigator.clipboard.writeText(inviteUrl);
+            statusEl.textContent = "✅ تم نسخ رابط الدعوة المباشر! ابعته لصاحبك وهينضم بمجرد ما يفتحه.";
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4000);
+        } catch (err) {
+            prompt("انسخ رابط الدعوة المباشر:", inviteUrl);
+        }
+    });
 
     document.getElementById('daily-goal-select').addEventListener('change', async (e) => {
         const newGoal = parseInt(e.target.value, 10);
@@ -1718,7 +1883,6 @@
                     membersListEl.appendChild(row);
                 });
 
-                // ترتيب الأعضاء تنازلياً حسب إجمالي الصفحات المقروءة للـ Leaderboard
                 membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
 
                 membersArray.forEach((m, idx) => {

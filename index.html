@@ -1303,6 +1303,7 @@
                     <img id="user-avatar" src="" alt="صورة المستخدم">
                     <span class="avatar-edit-badge">📷</span>
                 </div>
+                <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
                 <div class="user-details">
                     <div class="user-name-row">
                         <span class="user-name-text" id="user-name"></span>
@@ -1392,7 +1393,6 @@
                     </div>
                 </div>
 
-                <!-- كارت المقترحات والملاحظات -->
                 <div class="card">
                     <div class="section-title">
                         <span>💡 اقترح فكرة أو ميزة</span>
@@ -1894,28 +1894,52 @@
         }
     });
 
-    document.getElementById('edit-avatar-btn').addEventListener('click', async () => {
+    // فتح اختيار الصورة من الموبايل أو الكمبيوتر
+    document.getElementById('edit-avatar-btn').addEventListener('click', () => {
         if (!currentUser || !userProfile) return;
-        const newUrl = prompt(
-            "الصق رابط الصورة الجديدة (URL مباشر يبدأ بـ https://):\nأو اتركه فارغاً للرجوع للصورة الافتراضية:",
-            userProfile.photoURL || ''
-        );
-        if (newUrl === null) return;
+        document.getElementById('avatar-file-input').click();
+    });
 
-        const trimmed = newUrl.trim();
-        if (trimmed && !/^https?:\/\/.+/i.test(trimmed)) {
-            alert("الرابط غير صالح! يجب أن يبدأ بـ https://");
+    // ضغط الصورة وحفظها في قاعدة البيانات مباشرة
+    document.getElementById('avatar-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentUser) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert("من فضلك اختر ملف صورة صحيح (JPG, PNG, إلخ).");
             return;
         }
 
-        try {
-            await updateDoc(doc(db, "users", currentUser.uid), {
-                photoURL: trimmed
-            });
-            alert("✅ تم تحديث صورتك الشخصية!");
-        } catch (err) {
-            alert("حدث خطأ أثناء تحديث الصورة: " + err.message);
-        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const img = new Image();
+            img.onload = async () => {
+                const canvas = document.createElement('canvas');
+                const size = 200;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                const minSide = Math.min(img.width, img.height);
+                const startX = (img.width - minSide) / 2;
+                const startY = (img.height - minSide) / 2;
+                ctx.drawImage(img, startX, startY, minSide, minSide, 0, 0, size, size);
+
+                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+                try {
+                    await updateDoc(doc(db, "users", currentUser.uid), {
+                        photoURL: compressedDataUrl
+                    });
+                    alert("✅ تم تحديث صورتك الشخصية بنجاح!");
+                } catch (err) {
+                    alert("حدث خطأ أثناء حفظ الصورة: " + err.message);
+                }
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
     });
 
     document.getElementById('reset-personal-btn').addEventListener('click', async () => {
@@ -2861,7 +2885,6 @@
         }
     });
 
-    // إرسال المقترحات وحفظها في Firebase Firestore
     document.getElementById('suggestion-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentUser || !userProfile) return;

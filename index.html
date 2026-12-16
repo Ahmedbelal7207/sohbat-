@@ -35,6 +35,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -44,41 +45,41 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 20px 15px;
+            padding: 16px 14px 40px;
         }
 
         .container {
             width: 100%;
-            max-width: 550px;
+            max-width: 540px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             background: linear-gradient(135deg, #0f766e, #047857);
             color: white;
-            padding: 22px 20px;
-            border-radius: 16px;
-            box-shadow: 0 10px 15px -3px rgba(15, 118, 110, 0.2);
+            padding: 20px 18px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px -4px rgba(15, 118, 110, 0.25);
         }
 
         header h1 {
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             font-weight: 800;
             margin-bottom: 4px;
         }
 
         header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
+            font-size: 0.92rem;
+            opacity: 0.95;
         }
 
         .card {
             background: var(--card-bg);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
             border: 1px solid var(--border-color);
         }
 
@@ -87,22 +88,23 @@
             background: #ecfdf5;
             border: 1.5px solid #6ee7b7;
             color: #065f46;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 0.9rem;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.95rem;
             font-weight: 700;
             margin-bottom: 18px;
+            line-height: 1.5;
         }
 
         /* شاشة تسجيل الدخول */
         #auth-section {
             text-align: center;
-            padding: 35px 20px;
+            padding: 36px 20px;
         }
 
         #auth-section h2 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+            font-size: 1.35rem;
+            margin-bottom: 8px;
             color: var(--primary);
         }
 
@@ -118,16 +120,17 @@
             justify-content: center;
             gap: 12px;
             background-color: #ffffff;
-            color: #334155;
+            color: #1e293b;
             border: 2px solid #cbd5e1;
-            padding: 12px 24px;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
             cursor: pointer;
             transition: all 0.2s ease;
             width: 100%;
-            max-width: 300px;
+            max-width: 320px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
 
         .btn-google:hover {
@@ -137,8 +140,8 @@
         }
 
         .btn-google img {
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
         }
 
         /* شريط بيانات المستخدم */
@@ -147,9 +150,9 @@
             align-items: center;
             justify-content: space-between;
             background: #ffffff;
-            padding: 12px 16px;
-            border-radius: 14px;
-            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            margin-bottom: 16px;
             border: 1px solid var(--border-color);
         }
 
@@ -157,24 +160,53 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .user-info img {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary);
+            flex-shrink: 0;
         }
 
         .user-details {
             display: flex;
             flex-direction: column;
+            min-width: 0;
+        }
+
+        .user-name-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .user-name-text {
+            font-weight: 800;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-edit-name {
+            background: #f1f5f9;
+            border: none;
+            color: var(--text-muted);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.75rem;
             font-weight: 700;
-            font-size: 0.95rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-edit-name:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
         }
 
         .user-meta-text {
@@ -186,36 +218,66 @@
             background: transparent;
             color: var(--danger);
             border: 1px solid #fecaca;
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 7px 12px;
+            border-radius: 10px;
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
+            flex-shrink: 0;
         }
 
         .btn-logout:hover {
             background: #fef2f2;
         }
 
+        /* أزرار الاختيار السريع للصفحات */
+        .quick-pages-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quick-page-chip {
+            flex: 1;
+            min-width: 72px;
+            background: #f0fdfa;
+            color: var(--primary);
+            border: 1.5px solid #99f6e4;
+            padding: 9px 6px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.15s;
+        }
+
+        .quick-page-chip:hover, .quick-page-chip:active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
         /* النماذج */
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .form-group label {
             display: block;
             font-weight: 700;
             margin-bottom: 6px;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 0.95rem;
+            border-radius: 12px;
+            font-size: 1rem;
             transition: border-color 0.2s;
             outline: none;
             background: #fff;
@@ -230,10 +292,10 @@
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 700;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
             cursor: pointer;
             transition: background-color 0.2s;
         }
@@ -251,8 +313,8 @@
             background-color: #f1f5f9;
             color: var(--text-main);
             border: 1.5px solid #cbd5e1;
-            padding: 11px 14px;
-            border-radius: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
             font-size: 0.95rem;
             font-weight: 700;
             cursor: pointer;
@@ -268,15 +330,15 @@
         .streak-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 12px;
         }
 
         .streak-box {
             background: var(--fire-bg);
             border: 1.5px solid #fed7aa;
-            border-radius: 12px;
-            padding: 14px;
+            border-radius: 14px;
+            padding: 14px 10px;
             text-align: center;
         }
 
@@ -297,41 +359,41 @@
         }
 
         .streak-label {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
             margin-top: 4px;
         }
 
         .total-khatma-banner {
             background: linear-gradient(135deg, #fefce8, #fef3c7);
             border: 1.5px solid #fcd34d;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 12px 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .khatma-banner-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .khatma-title-tag {
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: #92400e;
         }
 
         .khatma-pages-small {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: #b45309;
         }
 
         .khatma-progress-value {
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             font-weight: 800;
             color: #78350f;
             margin-bottom: 8px;
@@ -358,22 +420,23 @@
             justify-content: space-between;
             background: #f8fafc;
             padding: 10px 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
             gap: 10px;
         }
 
         .goal-selector-row label {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--text-main);
         }
 
         .goal-selector-row select {
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
             font-weight: 700;
+            font-size: 0.9rem;
             color: var(--primary);
             background: white;
             outline: none;
@@ -381,7 +444,7 @@
 
         /* قسم الجروب وتعدد الجروبات */
         .section-title {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--primary);
             margin-bottom: 12px;
@@ -399,12 +462,12 @@
         }
 
         .group-tab-btn {
-            padding: 7px 14px;
+            padding: 8px 16px;
             border-radius: 20px;
             border: 1.5px solid #cbd5e1;
             background: #f8fafc;
             color: var(--text-main);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
@@ -427,7 +490,7 @@
         /* أزرار الشير والواتساب */
         .share-actions-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.25fr 1fr;
             gap: 8px;
             margin-bottom: 14px;
         }
@@ -440,18 +503,17 @@
             background-color: var(--whatsapp);
             color: #ffffff;
             border: none;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.9rem;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.94rem;
             font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
-            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.25);
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.25);
         }
 
         .btn-whatsapp:hover {
             background-color: var(--whatsapp-hover);
-            transform: translateY(-1px);
         }
 
         .btn-copy-link {
@@ -462,10 +524,10 @@
             background-color: #ecfdf5;
             color: var(--primary);
             border: 1.5px solid #6ee7b7;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: 700;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -477,7 +539,7 @@
         .group-streak-banner {
             background: linear-gradient(135deg, #fff7ed, #ffedd5);
             border: 1.5px solid #fdba74;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 14px;
             display: flex;
             align-items: center;
@@ -491,48 +553,23 @@
         }
 
         .group-code-badge {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             background: #f1f5f9;
-            padding: 4px 10px;
+            padding: 5px 11px;
             border-radius: 20px;
             color: var(--text-main);
             border: 1px solid #cbd5e1;
             cursor: pointer;
-        }
-
-        .invite-box {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .invite-box input {
-            flex: 1;
-            padding: 9px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            outline: none;
-        }
-
-        .invite-box button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0 16px;
-            border-radius: 8px;
             font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
         }
 
-        /* الليدربورد (Leaderboard) */
+        /* الليدربورد المدمجة مع متابعة الورد اليومي */
         .leaderboard-box {
             background: #f8fafc;
             border: 1.5px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .leaderboard-header {
@@ -540,7 +577,7 @@
             align-items: center;
             justify-content: space-between;
             margin-bottom: 10px;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             font-weight: 800;
             color: #0f766e;
         }
@@ -551,8 +588,8 @@
             justify-content: space-between;
             background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 12px;
+            border-radius: 12px;
+            padding: 11px 12px;
             margin-bottom: 8px;
             gap: 10px;
         }
@@ -577,7 +614,7 @@
         }
 
         .lb-rank-badge {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 800;
             min-width: 28px;
             text-align: center;
@@ -587,14 +624,14 @@
         .lb-user-info {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
             flex: 1;
             min-width: 0;
         }
 
         .lb-user-info img {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             object-fit: cover;
             flex-shrink: 0;
@@ -606,15 +643,15 @@
         }
 
         .lb-name {
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 800;
+            font-size: 0.94rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .lb-progress-text {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 800;
             color: var(--primary);
             margin-top: 2px;
@@ -635,52 +672,19 @@
             border-radius: 999px;
         }
 
-        .lb-pages-pill {
-            font-size: 0.75rem;
-            font-weight: 700;
-            background: #f1f5f9;
-            color: #475569;
-            padding: 4px 8px;
-            border-radius: 8px;
-            white-space: nowrap;
-        }
-
-        .member-row {
+        .lb-right-col {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 12px;
-            background: #f8fafc;
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border: 1px solid var(--border-color);
-        }
-
-        .member-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .member-left img {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .member-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            font-weight: 700;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
         }
 
         .status-pill {
             padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 0.78rem;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
         }
 
         .pill-done {
@@ -691,6 +695,56 @@
         .pill-pending {
             background: #fef3c7;
             color: #b45309;
+        }
+
+        .lb-sub-stat {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* خيار إضافي للإضافة بالمعرف */
+        details.manual-invite-details {
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        details.manual-invite-details summary {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .invite-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .invite-box input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .invite-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
         }
 
         /* قائمة الإنجازات */
@@ -725,11 +779,11 @@
 
         .achievement-name {
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.94rem;
         }
 
         .achievement-time {
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
         }
 
@@ -744,7 +798,7 @@
         }
 
         .achievement-note {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
             margin-top: 5px;
         }
@@ -755,11 +809,11 @@
 
         .status-msg {
             margin-top: 10px;
-            padding: 9px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.88rem;
             text-align: center;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .status-error {
@@ -794,7 +848,7 @@
             background: transparent;
             border: none;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             text-decoration: underline;
             cursor: pointer;
         }
@@ -807,9 +861,9 @@
             background: #fef2f2;
             border: 1px solid #fecaca;
             color: var(--danger);
-            padding: 5px 12px;
+            padding: 6px 12px;
             border-radius: 8px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
@@ -823,7 +877,7 @@
         /* إشعار الأذكار المنبثق (Toast) */
         .zikr-toast {
             position: fixed;
-            bottom: 22px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%) translateY(130%);
             background: linear-gradient(135deg, #064e3b, #0f766e);
@@ -858,13 +912,8 @@
             cursor: pointer;
         }
 
-        .zikr-icon {
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-
         .zikr-tag {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             color: #fde68a;
             font-weight: 700;
             display: block;
@@ -872,7 +921,7 @@
         }
 
         .zikr-text {
-            font-size: 0.98rem;
+            font-size: 1rem;
             font-weight: 800;
             line-height: 1.45;
         }
@@ -881,10 +930,10 @@
             background: rgba(255, 255, 255, 0.16);
             border: none;
             color: #ffffff;
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            font-size: 1rem;
+            font-size: 1.1rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -907,56 +956,21 @@
 
     <!-- شاشة التحميل -->
     <div id="loading-screen" class="card loader">
-        جاري التحقق من الحساب...
+        جاري فتح التطبيق...
     </div>
 
     <!-- شاشة تسجيل الدخول -->
     <div id="auth-section" class="card hidden">
         <div id="invite-login-notice" class="invite-welcome-badge hidden">
-            🤝 تمت دعوتك للانضمام إلى مجموعة صحبة قرآن! سجّل دخولك الآن للدخول تلقائياً.
+            🤝 تمت دعوتك للانضمام إلى مجموعة صحبة قرآن! اضغط على الزرار بالأسفل للدخول فوراً.
         </div>
-        <h2>مرحباً بك في الصحبة</h2>
-        <p>سجّل دخولك بحساب جوجل (سيتم حفظ تسجيل دخولك تلقائياً)</p>
+        <h2>أهلاً بك في صحبة قرآن</h2>
+        <p>سجّل دخولك بضغطة واحدة بحساب جوجل</p>
         <button id="google-login-btn" class="btn-google">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
             الدخول بحساب Google
         </button>
         <div id="auth-error" class="status-msg status-error hidden"></div>
-    </div>
-
-    <!-- شاشة إكمال البيانات لأول مرة (Onboarding) -->
-    <div id="onboarding-section" class="card hidden">
-        <h2 style="color: var(--primary); margin-bottom: 6px;">أهلاً بك! أكمل بياناتك</h2>
-        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">تظهر هذه البيانات لأعضاء مجموعاتك فقط</p>
-        
-        <form id="onboarding-form">
-            <div class="form-group">
-                <label for="ob-name">الاسم *</label>
-                <input type="text" id="ob-name" required placeholder="مثال: محمد علي">
-            </div>
-
-            <div class="form-group">
-                <label for="ob-username">اسم المستخدم (Username) *</label>
-                <input type="text" id="ob-username" required placeholder="مثال: mohamed_ali (حروف إنجليزية وأرقام فقط)" dir="ltr">
-            </div>
-
-            <div class="form-group">
-                <label for="ob-dob">تاريخ الميلاد (لحساب العمر تلقائياً) *</label>
-                <input type="date" id="ob-dob" required>
-            </div>
-
-            <div class="form-group">
-                <label for="ob-gender">النوع *</label>
-                <select id="ob-gender" required>
-                    <option value="">اختر النوع...</option>
-                    <option value="ذكر">ذكر</option>
-                    <option value="أنثى">أنثى</option>
-                </select>
-            </div>
-
-            <button type="submit" id="ob-submit-btn" class="btn-submit">حفظ ودخول التطبيق 🚀</button>
-            <div id="ob-error" class="status-msg status-error hidden"></div>
-        </form>
     </div>
 
     <!-- التطبيق الرئيسي -->
@@ -966,26 +980,58 @@
             <div class="user-info">
                 <img id="user-avatar" src="" alt="صورة المستخدم">
                 <div class="user-details">
-                    <span class="user-name-text" id="user-name"></span>
+                    <div class="user-name-row">
+                        <span class="user-name-text" id="user-name"></span>
+                        <button type="button" id="edit-name-btn" class="btn-edit-name" title="تعديل الاسم">تعديل ✏️</button>
+                    </div>
                     <span class="user-meta-text" id="user-meta"></span>
                 </div>
             </div>
             <button id="logout-btn" class="btn-logout">خروج</button>
         </div>
 
-        <!-- كارت الستريك الفردي والختمات والهدف اليومي -->
+        <!-- 1. نموذج تسجيل القراءة اليومية (في المقدمة لسهولة الوصول) -->
         <div class="card">
             <div class="section-title">
-                <span>🔥 إنجازك الفردي</span>
+                <span>📖 سجّل قراءتك الآن</span>
+            </div>
+            
+            <!-- أزرار سريعة بضغطة واحدة -->
+            <div class="quick-pages-row">
+                <button type="button" class="quick-page-chip" data-pages="1">+ 1 صفحة</button>
+                <button type="button" class="quick-page-chip" data-pages="2">+ صفحتين</button>
+                <button type="button" class="quick-page-chip" data-pages="4">+ 4 صفحات</button>
+                <button type="button" class="quick-page-chip" data-pages="10">+ 10 صفحات</button>
+                <button type="button" class="quick-page-chip" data-pages="20">+ جزء (20)</button>
+            </div>
+
+            <form id="achievement-form">
+                <div class="form-group">
+                    <label for="pages-input">عدد الصفحات التي قرأتها *</label>
+                    <input type="number" id="pages-input" min="1" max="604" required placeholder="اختر من الأزرار فوق أو اكتب العدد هنا">
+                </div>
+                <div class="form-group">
+                    <label for="note-input">اسم السورة أو ملاحظة (اختياري)</label>
+                    <input type="text" id="note-input" placeholder="مثال: سورة الكهف" autocomplete="off">
+                </div>
+                <button type="submit" id="submit-btn" class="btn-submit">حفظ القراءة ✨</button>
+                <div id="form-status" class="status-msg hidden"></div>
+            </form>
+        </div>
+
+        <!-- 2. كارت الستريك الفردي والختمات -->
+        <div class="card">
+            <div class="section-title">
+                <span>🔥 إنجازك الشخصي</span>
             </div>
             <div class="streak-grid">
                 <div class="streak-box" id="personal-streak-box">
                     <div class="streak-number" id="personal-streak-count">0 يوم</div>
-                    <div class="streak-label">الستريك الفردي المتواصل</div>
+                    <div class="streak-label">أيام متواصلة</div>
                 </div>
                 <div class="streak-box" id="today-pages-box">
                     <div class="streak-number" id="today-pages-count">0 / 2</div>
-                    <div class="streak-label">صفحات اليوم / الهدف</div>
+                    <div class="streak-label">ورد اليوم / هدفك</div>
                 </div>
             </div>
 
@@ -1002,7 +1048,7 @@
             </div>
 
             <div class="goal-selector-row">
-                <label for="daily-goal-select">الهدف اليومي لاحتساب الستريك:</label>
+                <label for="daily-goal-select">هدفك اليومي:</label>
                 <select id="daily-goal-select">
                     <option value="2">صفحتين (2)</option>
                     <option value="3">3 صفحات</option>
@@ -1015,36 +1061,36 @@
             </div>
         </div>
 
-        <!-- قسم الجروبات (الصحبة) -->
+        <!-- 3. قسم الجروبات والليدربورد -->
         <div class="card" id="group-card">
             <div class="section-title">
                 <span>🤝 مجموعات الصحبة</span>
-                <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود الجروب"></span>
+                <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود المجموعة"></span>
             </div>
 
-            <!-- شريط التنقل بين الجروبات المشترك فيها المستخدم -->
+            <!-- شريط التنقل بين الجروبات -->
             <div id="user-groups-tabs" class="group-tabs hidden"></div>
 
             <!-- أزرار إنشاء أو انضمام لجروب -->
             <div class="group-actions-grid">
-                <button type="button" id="show-create-group-btn" class="btn-submit">➕ Create Group</button>
-                <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 Join Group</button>
+                <button type="button" id="show-create-group-btn" class="btn-submit">➕ إنشاء مجموعة</button>
+                <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 دخول بكود</button>
             </div>
 
             <!-- فورم إنشاء جروب -->
-            <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
                 <div class="form-group" style="margin-bottom: 10px;">
                     <label>اسم المجموعة الجديدة</label>
                     <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
                 </div>
                 <div style="display: flex; gap: 8px;">
-                    <button type="button" id="confirm-create-group-btn" class="btn-submit">تأكيد الإنشاء</button>
+                    <button type="button" id="confirm-create-group-btn" class="btn-submit">إنشاء الآن</button>
                     <button type="button" id="cancel-create-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
                 </div>
             </div>
 
             <!-- فورم الانضمام لجروب -->
-            <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0;">
+            <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
                 <div class="form-group" style="margin-bottom: 10px;">
                     <label>أدخل كود المجموعة</label>
                     <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
@@ -1058,16 +1104,16 @@
 
             <!-- حالة: المستخدم ليس في أي جروب -->
             <div id="no-group-view">
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;">
-                    انضم لمجموعة أو أكثر مع أصحابك؛ وتنافسوا في الليدربورد على من يختم القرآن أسرع!
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
+                    أنشئ مجموعة وابعت رابطها لأصحابك على واتساب بضغطة واحدة عشان تتنافسوا على ختم القرآن!
                 </p>
             </div>
 
             <!-- حالة: عرض الجروب المختار حالياً -->
             <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <div style="font-weight: 800; font-size: 1rem; margin-bottom: 10px;" id="active-group-title"></div>
+                <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 10px;" id="active-group-title"></div>
                 
-                <!-- أزرار الدعوة السريعة (واتساب + نسخ رابط الدعوة المباشر) -->
+                <!-- أزرار الدعوة السريعة -->
                 <div class="share-actions-grid">
                     <button type="button" id="share-whatsapp-btn" class="btn-whatsapp">
                         📲 دعوة عبر واتساب
@@ -1082,60 +1128,38 @@
                 <div class="group-streak-banner" id="group-streak-banner">
                     <div>
                         <div style="font-weight: 800; font-size: 0.95rem;">🔥 ستريك المجموعة الجماعي</div>
-                        <div style="font-size: 0.8rem; color: var(--text-muted);" id="group-streak-sub">في انتظار إتمام جميع الأعضاء لورد اليوم</div>
+                        <div style="font-size: 0.82rem; color: var(--text-muted);" id="group-streak-sub">في انتظار إتمام جميع الأعضاء لورد اليوم</div>
                     </div>
                     <div style="font-size: 1.5rem; font-weight: 800; color: var(--fire);" id="group-streak-count">0 يوم</div>
                 </div>
 
-                <!-- الليدربورد التنافسية للمجموعة -->
+                <!-- الليدربورد المدمجة (الترتيب + الختمات + حالة اليوم) -->
                 <div class="leaderboard-box">
                     <div class="leaderboard-header">
-                        <span>🏆 ترتيب المتنافسين (الختمات والأجزاء)</span>
-                        <span style="font-size: 0.74rem; color: var(--text-muted);">المصحف = 604 صفحة</span>
+                        <span>🏆 ترتيب الأعضاء والختمات</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">المصحف = 604 ص</span>
                     </div>
                     <div id="group-leaderboard-list"></div>
                 </div>
 
-                <!-- دعوة صديق باليوزر نيم (خيار إضافي) -->
-                <div class="invite-box">
-                    <input type="text" id="invite-username-input" placeholder="أو اكتب Username صديقك لإضافته..." dir="ltr">
-                    <button type="button" id="invite-member-btn">Invite ➕</button>
-                </div>
-                <div id="invite-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
-
-                <!-- قائمة أعضاء الجروب وحالتهم اليوم -->
-                <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; color: var(--text-muted);">
-                    متابعة الورد اليومي للأعضاء:
-                </div>
-                <div id="group-members-list"></div>
+                <!-- خيار إضافي للإضافة بالمعرّف مطوي لتقليل الزحمة -->
+                <details class="manual-invite-details">
+                    <summary>إضافة صديق يدوياً بالمعرّف (Username)</summary>
+                    <div class="invite-box">
+                        <input type="text" id="invite-username-input" placeholder="اكتب معرّف صديقك هنا..." dir="ltr">
+                        <button type="button" id="invite-member-btn">إضافة ➕</button>
+                    </div>
+                    <div id="invite-status" class="status-msg hidden"></div>
+                </details>
 
                 <div class="group-footer-actions">
-                    <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة هذه المجموعة</button>
+                    <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
                     <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة نهائياً</button>
                 </div>
             </div>
         </div>
 
-        <!-- نموذج تسجيل القراءة اليومية -->
-        <div class="card">
-            <div class="section-title">
-                <span>📖 تسجيل ورد اليوم</span>
-            </div>
-            <form id="achievement-form">
-                <div class="form-group">
-                    <label for="pages-input">عدد الصفحات التي قرأتها الآن *</label>
-                    <input type="number" id="pages-input" min="1" max="604" required placeholder="مثال: 2">
-                </div>
-                <div class="form-group">
-                    <label for="note-input">ملاحظة أو اسم السورة (اختياري)</label>
-                    <input type="text" id="note-input" placeholder="مثال: سورة الكهف" autocomplete="off">
-                </div>
-                <button type="submit" id="submit-btn" class="btn-submit">تسجيل القراءة ✨</button>
-                <div id="form-status" class="status-msg hidden"></div>
-            </form>
-        </div>
-
-        <!-- سجل إنجازات أعضاء المجموعة المختارة حالياً -->
+        <!-- 4. سجل قراءات المجموعة -->
         <div class="card" id="group-feed-card">
             <div class="section-title">
                 <span id="feed-section-title">📜 أحدث قراءات المجموعة</span>
@@ -1150,10 +1174,9 @@
 <!-- إشعار الأذكار المنبثق كل دقيقة -->
 <div id="zikr-toast" class="zikr-toast" role="status" aria-live="polite">
     <div class="zikr-toast-body" id="zikr-toast-body" title="اضغط للإغلاق">
-        <span class="zikr-icon">🌿</span>
         <div>
             <span class="zikr-tag">اذكر الله يذكرك</span>
-            <div class="zikr-text" id="zikr-text">لا إله إلا الله</div>
+            <div class="zikr-text" id="zikr-text">لا حول ولا قوة إلا بالله العلي العظيم 🌿</div>
         </div>
     </div>
     <button type="button" id="zikr-close-btn" class="zikr-close" aria-label="إغلاق">×</button>
@@ -1208,24 +1231,21 @@
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    // التقاط كود الدعوة من الرابط (?join=QRN-1234) وحفظه للانضمام التلقائي بعد الدخول
+    // التقاط كود الدعوة من الرابط (?join=QRN-1234)
     const urlParams = new URLSearchParams(window.location.search);
     const inviteCodeFromUrl = urlParams.get('join');
     if (inviteCodeFromUrl) {
         const cleanCode = inviteCodeFromUrl.trim().toUpperCase();
         localStorage.setItem('pendingGroupInviteCode', cleanCode);
         document.getElementById('invite-login-notice').classList.remove('hidden');
-        // تنظيف الرابط من المتصفح بعد التقاط الكود
         const cleanUrl = window.location.origin + window.location.pathname;
         window.history.replaceState({}, document.title, cleanUrl);
     }
 
-    // دالة الانضمام التلقائي لو فيه كود دعوة محفوظ
     async function processPendingInvite(uid) {
         const pendingCode = localStorage.getItem('pendingGroupInviteCode');
         if (!pendingCode || !uid) return;
 
-        // مسح الكود فوراً عشان ميتكررش
         localStorage.removeItem('pendingGroupInviteCode');
 
         try {
@@ -1263,7 +1283,6 @@
         }
     }
 
-    // بناء رابط الدعوة المباشر للجروب الحالي
     function getGroupInviteLink(code) {
         return `${window.location.origin}${window.location.pathname}?join=${encodeURIComponent(code)}`;
     }
@@ -1321,24 +1340,12 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function calculateAge(dobString) {
-        if (!dobString) return '';
-        const dob = new Date(dobString);
-        const today = new Date();
-        let age = today.getFullYear() - dob.getFullYear();
-        const m = today.getMonth() - dob.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
-            age--;
-        }
-        return age;
-    }
-
-    // حالة التطبيق
     let currentUser = null;
     let userProfile = null;
     let userGroupsList = [];
     let selectedGroupId = null;
     let hasMigratedTotalPages = false;
+    let isCreatingDefaultProfile = false;
 
     let unsubscribeUser = null;
     let unsubscribeUserGroups = null;
@@ -1348,7 +1355,6 @@
 
     const loadingScreen = document.getElementById('loading-screen');
     const authSection = document.getElementById('auth-section');
-    const onboardingSection = document.getElementById('onboarding-section');
     const appSection = document.getElementById('app-section');
 
     onAuthStateChanged(auth, async (user) => {
@@ -1360,51 +1366,77 @@
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
+                // إنشاء حساب تلقائي سلس للمستخدم الجديد باستخدام اسمه وصورته من جوجل بدون أي خطوات معقدة!
                 if (!docSnap.exists() || !docSnap.data().username) {
-                    document.getElementById('ob-name').value = user.displayName || '';
-                    onboardingSection.classList.remove('hidden');
-                    appSection.classList.add('hidden');
-                } else {
-                    userProfile = docSnap.data();
+                    if (isCreatingDefaultProfile) return;
+                    isCreatingDefaultProfile = true;
 
-                    // تنفيذ الانضمام التلقائي إذا كان المستخدم قادماً من رابط دعوة
-                    await processPendingInvite(user.uid);
+                    try {
+                        const emailPrefix = (user.email ? user.email.split('@')[0] : 'reader')
+                            .toLowerCase()
+                            .replace(/[^a-z0-9_]/g, '');
+                        const autoUsername = (emailPrefix.length >= 3 ? emailPrefix : 'quran') + '_' + Math.floor(100 + Math.random() * 900);
+                        const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'قارئ القرآن');
 
-                    // ترحيل تلقائي لإجمالي الصفحات للحسابات القديمة مرة واحدة
-                    if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
-                        hasMigratedTotalPages = true;
-                        try {
-                            const achSnap = await getDocs(query(collection(db, "achievements"), where("uid", "==", user.uid)));
-                            const uniqueTimestamps = new Set();
-                            let calculatedTotal = 0;
-                            achSnap.forEach(aDoc => {
-                                const d = aDoc.data();
-                                const key = d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id;
-                                if (!uniqueTimestamps.has(key)) {
-                                    uniqueTimestamps.add(key);
-                                    calculatedTotal += (d.pages || 0);
-                                }
-                            });
-                            if (calculatedTotal === 0 && (userProfile.todayPages || 0) > 0) {
-                                calculatedTotal = userProfile.todayPages;
-                            }
-                            await updateDoc(userRef, { totalPages: calculatedTotal });
-                            return;
-                        } catch (e) {
-                            console.warn("Migration note:", e);
-                        }
+                        await setDoc(userRef, {
+                            uid: user.uid,
+                            name: defaultName,
+                            username: autoUsername,
+                            photoURL: user.photoURL || '',
+                            dailyGoal: 2,
+                            personalStreak: 0,
+                            lastStreakDate: "",
+                            todayDate: getTodayStr(),
+                            todayPages: 0,
+                            totalPages: 0,
+                            groupIds: [],
+                            createdAt: serverTimestamp()
+                        }, { merge: true });
+                    } catch (e) {
+                        console.error("Auto-profile error:", e);
+                    } finally {
+                        isCreatingDefaultProfile = false;
                     }
-
-                    onboardingSection.classList.add('hidden');
-                    appSection.classList.remove('hidden');
-                    renderUserDashboard();
+                    return;
                 }
+
+                userProfile = docSnap.data();
+
+                // تنفيذ الانضمام التلقائي لو جاي من رابط دعوة
+                await processPendingInvite(user.uid);
+
+                // ترحيل تلقائي لإجمالي الصفحات للحسابات القديمة
+                if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
+                    hasMigratedTotalPages = true;
+                    try {
+                        const achSnap = await getDocs(query(collection(db, "achievements"), where("uid", "==", user.uid)));
+                        const uniqueTimestamps = new Set();
+                        let calculatedTotal = 0;
+                        achSnap.forEach(aDoc => {
+                            const d = aDoc.data();
+                            const key = d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id;
+                            if (!uniqueTimestamps.has(key)) {
+                                uniqueTimestamps.add(key);
+                                calculatedTotal += (d.pages || 0);
+                            }
+                        });
+                        if (calculatedTotal === 0 && (userProfile.todayPages || 0) > 0) {
+                            calculatedTotal = userProfile.todayPages;
+                        }
+                        await updateDoc(userRef, { totalPages: calculatedTotal });
+                        return;
+                    } catch (e) {
+                        console.warn("Migration note:", e);
+                    }
+                }
+
+                appSection.classList.remove('hidden');
+                renderUserDashboard();
             }, (err) => {
                 loadingScreen.classList.add('hidden');
                 alert("تنبيه من قاعدة البيانات: " + err.message);
             });
 
-            // الاستماع لكل الجروبات اللي المستخدم عضو فيها
             const myGroupsQuery = query(collection(db, "groups"), where("members", "array-contains", user.uid));
             unsubscribeUserGroups = onSnapshot(myGroupsQuery, (snap) => {
                 userGroupsList = [];
@@ -1420,6 +1452,7 @@
             userGroupsList = [];
             selectedGroupId = null;
             hasMigratedTotalPages = false;
+            isCreatingDefaultProfile = false;
 
             if (unsubscribeUser) unsubscribeUser();
             if (unsubscribeUserGroups) unsubscribeUserGroups();
@@ -1428,7 +1461,6 @@
             if (unsubscribeFeed) unsubscribeFeed();
 
             loadingScreen.classList.add('hidden');
-            onboardingSection.classList.add('hidden');
             appSection.classList.add('hidden');
             authSection.classList.remove('hidden');
         }
@@ -1447,66 +1479,33 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
-    document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const obError = document.getElementById('ob-error');
-        const obBtn = document.getElementById('ob-submit-btn');
-        obError.classList.add('hidden');
-
-        const name = document.getElementById('ob-name').value.trim();
-        const rawUsername = document.getElementById('ob-username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
-        const dob = document.getElementById('ob-dob').value;
-        const gender = document.getElementById('ob-gender').value;
-
-        if (rawUsername.length < 3) {
-            obError.textContent = "اسم المستخدم يجب أن يكون 3 حروف إنجليزية أو أرقام على الأقل.";
-            obError.classList.remove('hidden');
-            return;
-        }
-
-        obBtn.disabled = true;
-        obBtn.textContent = "جاري التحقق والحفظ...";
-
-        try {
-            const q = query(collection(db, "users"), where("username", "==", rawUsername));
-            const snap = await getDocs(q);
-            if (!snap.empty) {
-                throw new Error("اسم المستخدم (Username) مستخدم بالفعل، اختر اسماً آخر.");
-            }
-
-            await setDoc(doc(db, "users", currentUser.uid), {
-                uid: currentUser.uid,
-                name: name,
-                username: rawUsername,
-                dob: dob,
-                gender: gender,
-                photoURL: currentUser.photoURL || '',
-                dailyGoal: 2,
-                personalStreak: 0,
-                lastStreakDate: "",
-                todayDate: getTodayStr(),
-                todayPages: 0,
-                totalPages: 0,
-                groupIds: [],
-                createdAt: serverTimestamp()
+    // تعديل الاسم بسهولة بضغطة واحدة
+    document.getElementById('edit-name-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        const newName = prompt("اكتب الاسم اللي تحب يظهر لأصحابك:", userProfile.name);
+        if (newName && newName.trim().length >= 2) {
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                name: newName.trim()
             });
-            // بعد الحفظ، onSnapshot هيتفعل تلقائياً وينفذ processPendingInvite لو كان جاي من رابط دعوة!
-        } catch (err) {
-            obError.textContent = err.message;
-            obError.classList.remove('hidden');
-        } finally {
-            obBtn.disabled = false;
-            obBtn.textContent = "حفظ ودخول التطبيق 🚀";
         }
+    });
+
+    // أزرار الاختيار السريع لعدد الصفحات
+    document.querySelectorAll('.quick-page-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const val = parseInt(btn.getAttribute('data-pages'), 10);
+            const pagesInput = document.getElementById('pages-input');
+            const currentVal = parseInt(pagesInput.value, 10) || 0;
+            pagesInput.value = currentVal + val;
+        });
     });
 
     function renderUserDashboard() {
         const today = getTodayStr();
         const yesterday = getYesterdayStr();
 
-        const age = calculateAge(userProfile.dob);
-        document.getElementById('user-name').textContent = `${userProfile.name} (@${userProfile.username})`;
-        document.getElementById('user-meta').textContent = `${userProfile.gender} • ${age} سنة`;
+        document.getElementById('user-name').textContent = userProfile.name;
+        document.getElementById('user-meta').textContent = `المعرّف: @${userProfile.username}`;
         document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
 
         const todayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
@@ -1580,7 +1579,6 @@
         listenToGroup(selectedGroupId);
     }
 
-    // أزرار مشاركة الواتساب ونسخ رابط الدعوة المباشر
     document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
         const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
         if (!activeGroup) return;
@@ -1599,7 +1597,7 @@
         const statusEl = document.getElementById('share-link-status');
         try {
             await navigator.clipboard.writeText(inviteUrl);
-            statusEl.textContent = "✅ تم نسخ رابط الدعوة المباشر! ابعته لصاحبك وهينضم بمجرد ما يفتحه.";
+            statusEl.textContent = "✅ تم نسخ رابط الدعوة! ابعته لصاحبك وهينضم بمجرد ما يفتحه.";
             statusEl.className = "status-msg status-success";
             statusEl.classList.remove('hidden');
             setTimeout(() => statusEl.classList.add('hidden'), 4000);
@@ -1710,7 +1708,7 @@
         const q = query(collection(db, "users"), where("username", "==", targetUsername));
         const snap = await getDocs(q);
         if (snap.empty) {
-            statusEl.textContent = "لم يتم العثور على مستخدم بهذا الـ Username";
+            statusEl.textContent = "لم يتم العثور على مستخدم بهذا المعرّف";
             statusEl.className = "status-msg status-error";
             statusEl.classList.remove('hidden');
             return;
@@ -1825,16 +1823,13 @@
             if (unsubscribeMembers) unsubscribeMembers();
 
             if (memberUids.length === 0) {
-                document.getElementById('group-members-list').innerHTML = '';
                 document.getElementById('group-leaderboard-list').innerHTML = '';
                 return;
             }
 
             const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
             unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
-                const membersListEl = document.getElementById('group-members-list');
                 const leaderboardEl = document.getElementById('group-leaderboard-list');
-                membersListEl.innerHTML = '';
                 leaderboardEl.innerHTML = '';
 
                 const today = getTodayStr();
@@ -1850,39 +1845,10 @@
 
                     const mTodayPages = (m.todayDate === today) ? (m.todayPages || 0) : 0;
                     const mGoal = m.dailyGoal || 2;
-                    const mDoneToday = mTodayPages >= mGoal;
-
-                    if (!mDoneToday) allMembersDoneToday = false;
-
-                    let mStreak = m.personalStreak || 0;
-                    if (m.lastStreakDate !== today && m.lastStreakDate !== yesterday) {
-                        mStreak = 0;
-                    }
-
-                    const isCreator = mDoc.id === groupData.createdBy;
-                    const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
-                    const row = document.createElement('div');
-                    row.className = 'member-row';
-                    row.innerHTML = `
-                        <div class="member-left">
-                            <img src="${avatar}" alt="${escapeHtml(m.name)}">
-                            <div>
-                                <div style="font-weight:700; font-size:0.9rem;">
-                                    ${escapeHtml(m.name)} ${isCreator ? '<span style="font-size:0.72rem; color:var(--primary);">(المنشئ)</span>' : ''}
-                                </div>
-                                <div style="font-size:0.75rem; color:var(--text-muted);">@${escapeHtml(m.username)} • ${mTodayPages}/${mGoal} صفحة</div>
-                            </div>
-                        </div>
-                        <div class="member-right">
-                            <span>🔥 ${mStreak}</span>
-                            <span class="status-pill ${mDoneToday ? 'pill-done' : 'pill-pending'}">
-                                ${mDoneToday ? 'أتم اليوم ✅' : 'لم يتم ⏳'}
-                            </span>
-                        </div>
-                    `;
-                    membersListEl.appendChild(row);
+                    if (mTodayPages < mGoal) allMembersDoneToday = false;
                 });
 
+                // ترتيب الأعضاء تنازلياً حسب إجمالي الصفحات المقروءة
                 membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
 
                 membersArray.forEach((m, idx) => {
@@ -1892,12 +1858,22 @@
                     const cyclePages = totalP % QURAN_TOTAL_PAGES;
                     const cyclePct = totalP > 0 && cyclePages === 0 ? 100 : Math.min(100, Math.round((cyclePages / QURAN_TOTAL_PAGES) * 100));
 
+                    const mTodayPages = (m.todayDate === today) ? (m.todayPages || 0) : 0;
+                    const mGoal = m.dailyGoal || 2;
+                    const mDoneToday = mTodayPages >= mGoal;
+
+                    let mStreak = m.personalStreak || 0;
+                    if (m.lastStreakDate !== today && m.lastStreakDate !== yesterday) {
+                        mStreak = 0;
+                    }
+
                     let rankDisplay = `#${rank}`;
                     let rankClass = '';
                     if (rank === 1) { rankDisplay = '🥇'; rankClass = 'rank-1'; }
                     else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
                     else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
 
+                    const isCreator = m.id === groupData.createdBy;
                     const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
                     const lbRow = document.createElement('div');
                     lbRow.className = `lb-row ${rankClass}`;
@@ -1906,14 +1882,21 @@
                         <div class="lb-user-info">
                             <img src="${avatar}" alt="${escapeHtml(m.name)}">
                             <div class="lb-details">
-                                <div class="lb-name">${escapeHtml(m.name)}</div>
+                                <div class="lb-name">
+                                    ${escapeHtml(m.name)} ${isCreator ? '<span style="font-size:0.72rem; color:var(--primary);">(المشرف)</span>' : ''}
+                                </div>
                                 <div class="lb-progress-text">${progressText}</div>
                                 <div class="lb-mini-bar">
                                     <div class="lb-mini-fill" style="width: ${cyclePct}%;"></div>
                                 </div>
                             </div>
                         </div>
-                        <div class="lb-pages-pill">${totalP} ص</div>
+                        <div class="lb-right-col">
+                            <span class="status-pill ${mDoneToday ? 'pill-done' : 'pill-pending'}">
+                                ${mDoneToday ? 'أتم اليوم ✅' : `${mTodayPages}/${mGoal} ص ⏳`}
+                            </span>
+                            <span class="lb-sub-stat">🔥 ${mStreak} يوم • ${totalP} ص</span>
+                        </div>
                     `;
                     leaderboardEl.appendChild(lbRow);
                 });
@@ -2009,7 +1992,7 @@
         if (!pagesAdded || pagesAdded < 1) return;
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "جاري التسجيل...";
+        submitBtn.textContent = "جاري الحفظ...";
         formStatus.classList.add('hidden');
 
         try {
@@ -2060,8 +2043,8 @@
             
             const progressMsg = formatQuranProgress(newTotalPages);
             formStatus.textContent = newTodayPages >= goal 
-                ? `عاش! أتممت هدف اليوم 🔥 إجمالي رصيدك الآن: ${progressMsg}` 
-                : `تم تسجيل ${formatQuranProgress(pagesAdded)}! إجمالي رصيدك الآن: ${progressMsg}`;
+                ? `تقبل الله! أتممت ورد اليوم 🔥 رصيدك الآن: ${progressMsg}` 
+                : `تم حفظ ${formatQuranProgress(pagesAdded)}! رصيدك الآن: ${progressMsg}`;
             formStatus.className = "status-msg status-success";
             formStatus.classList.remove('hidden');
             setTimeout(() => formStatus.classList.add('hidden'), 4500);
@@ -2072,7 +2055,7 @@
             formStatus.classList.remove('hidden');
         } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = "تسجيل القراءة ✨";
+            submitBtn.textContent = "حفظ القراءة ✨";
         }
     });
 
@@ -2085,12 +2068,16 @@
 
     // إشعار الأذكار المنبثق كل دقيقة (60 ثانية)
     const azkarList = [
-        "لا إله إلا الله",
-        "اللهم صلِّ وسلم وبارك على سيدنا محمد",
-        "لا حول ولا قوة إلا بالله",
-        "سبحان الله وبحمده، سبحان الله العظيم",
-        "أستغفر الله العظيم وأتوب إليه",
-        "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر"
+        "لا حول ولا قوة إلا بالله العلي العظيم 🌿",
+        "سبحان الله وبحمده، سبحان الله العظيم ✨",
+        "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه 💧",
+        "لا إله إلا أنت سبحانك إني كنت من الظالمين 🌙",
+        "اللهم صلِّ وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين 🕌",
+        "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر 🌸",
+        "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير ☀️",
+        "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم 🍃",
+        "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين 🤲",
+        "اللهم إنك عفو تحب العفو فاعفُ عني 🤍"
     ];
 
     let zikrIndex = 0;

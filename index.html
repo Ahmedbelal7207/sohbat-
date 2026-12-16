@@ -547,15 +547,43 @@
             font-size: 0.95rem;
         }
 
+        .group-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
         .btn-leave-group {
             background: transparent;
             border: none;
-            color: var(--danger);
-            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
             text-decoration: underline;
             cursor: pointer;
-            margin-top: 8px;
-            display: inline-block;
+        }
+
+        .btn-leave-group:hover {
+            color: var(--danger);
+        }
+
+        .btn-delete-group {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete-group:hover {
+            background: var(--danger);
+            color: #ffffff;
         }
     </style>
 </head>
@@ -671,7 +699,7 @@
             <!-- شريط التنقل بين الجروبات المشترك فيها المستخدم -->
             <div id="user-groups-tabs" class="group-tabs hidden"></div>
 
-            <!-- أزرار إنشاء أو انضمام لجروب (متاحة دائماً لإضافة جروبات جديدة) -->
+            <!-- أزرار إنشاء أو انضمام لجروب -->
             <div class="group-actions-grid">
                 <button type="button" id="show-create-group-btn" class="btn-submit">➕ Create Group</button>
                 <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 Join Group</button>
@@ -735,7 +763,10 @@
                 </div>
                 <div id="group-members-list"></div>
 
-                <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة هذه المجموعة</button>
+                <div class="group-footer-actions">
+                    <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة هذه المجموعة</button>
+                    <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة نهائياً</button>
+                </div>
             </div>
         </div>
 
@@ -788,6 +819,7 @@
         getDoc,
         setDoc,
         updateDoc,
+        deleteDoc,
         collection, 
         addDoc, 
         query, 
@@ -1000,7 +1032,6 @@
         document.getElementById('today-pages-box').classList.toggle('done', isGoalMetToday);
     }
 
-    // عرض شريط التبويبات بين الجروبات وتحديث الجروب المختار
     function renderGroupTabsAndView() {
         const tabsEl = document.getElementById('user-groups-tabs');
         const noGroupView = document.getElementById('no-group-view');
@@ -1022,7 +1053,6 @@
             return;
         }
 
-        // التأكد إن الجروب المختار حالياً موجود في قائمة جروبات المستخدم
         if (!selectedGroupId || !userGroupsList.some(g => g.id === selectedGroupId)) {
             selectedGroupId = userGroupsList[0].id;
         }
@@ -1071,7 +1101,6 @@
         document.getElementById('join-group-box').classList.add('hidden');
     });
 
-    // إنشاء جروب جديد (متاح في أي وقت)
     document.getElementById('confirm-create-group-btn').addEventListener('click', async () => {
         const nameInput = document.getElementById('new-group-name');
         const groupName = nameInput.value.trim();
@@ -1097,7 +1126,6 @@
         selectedGroupId = groupRef.id;
     });
 
-    // الانضمام لجروب بالكود (متاح في أي وقت)
     document.getElementById('confirm-join-group-btn').addEventListener('click', async () => {
         const codeInput = document.getElementById('join-group-code');
         const code = codeInput.value.trim().toUpperCase();
@@ -1141,7 +1169,6 @@
         setTimeout(() => statusEl.classList.add('hidden'), 3000);
     });
 
-    // دعوة صديق بالـ Username (يسمح بدعوته حتى لو مشترك في جروبات تانية)
     document.getElementById('invite-member-btn').addEventListener('click', async () => {
         const input = document.getElementById('invite-username-input');
         const statusEl = document.getElementById('invite-status');
@@ -1198,7 +1225,47 @@
         });
     });
 
-    // الاستماع لبيانات الجروب المختار وأعضائه وحساب ستريك الجروب
+    // حذف الجروب نهائياً (متاح لمنشئ الجروب فقط)
+    document.getElementById('delete-group-btn').addEventListener('click', async () => {
+        if (!selectedGroupId) return;
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup || activeGroup.createdBy !== currentUser.uid) {
+            alert("عذراً، منشئ المجموعة فقط هو من يملك صلاحية حذفها.");
+            return;
+        }
+
+        if (!confirm(`تحذير: هل أنت متأكد من حذف مجموعة "${activeGroup.name}" نهائياً لجميع الأعضاء؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
+
+        const deleteBtn = document.getElementById('delete-group-btn');
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "جاري الحذف...";
+
+        try {
+            const gId = selectedGroupId;
+            const members = activeGroup.members || [];
+
+            // إزالة معرف الجروب من ملفات الأعضاء
+            for (const memberUid of members) {
+                try {
+                    await updateDoc(doc(db, "users", memberUid), {
+                        groupIds: arrayRemove(gId)
+                    });
+                } catch (e) {
+                    console.warn("Could not update member doc:", memberUid, e);
+                }
+            }
+
+            // حذف وثيقة الجروب نفسه من قاعدة البيانات
+            await deleteDoc(doc(db, "groups", gId));
+            selectedGroupId = null;
+        } catch (err) {
+            alert("تعذر حذف المجموعة: " + err.message);
+        } finally {
+            deleteBtn.disabled = false;
+            deleteBtn.textContent = "🗑️ حذف المجموعة نهائياً";
+        }
+    });
+
     function listenToGroup(groupId) {
         if (unsubscribeGroup) unsubscribeGroup();
         if (unsubscribeMembers) unsubscribeMembers();
@@ -1211,6 +1278,14 @@
 
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
             document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
+
+            // إظهار زرار حذف المجموعة لمنشئ الجروب فقط
+            const deleteBtn = document.getElementById('delete-group-btn');
+            if (groupData.createdBy === currentUser.uid) {
+                deleteBtn.classList.remove('hidden');
+            } else {
+                deleteBtn.classList.add('hidden');
+            }
 
             const codeBadge = document.getElementById('group-code-display');
             codeBadge.textContent = `الكود: ${groupData.code} 📋`;
@@ -1229,7 +1304,6 @@
                 return;
             }
 
-            // جلب بيانات أعضاء هذا الجروب عبر مصفوفة members
             const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
             unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
                 const membersListEl = document.getElementById('group-members-list');
@@ -1254,6 +1328,7 @@
                         mStreak = 0;
                     }
 
+                    const isCreator = mDoc.id === groupData.createdBy;
                     const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
                     const row = document.createElement('div');
                     row.className = 'member-row';
@@ -1261,7 +1336,9 @@
                         <div class="member-left">
                             <img src="${avatar}" alt="${escapeHtml(m.name)}">
                             <div>
-                                <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(m.name)}</div>
+                                <div style="font-weight:700; font-size:0.9rem;">
+                                    ${escapeHtml(m.name)} ${isCreator ? '<span style="font-size:0.72rem; color:var(--primary);">(المنشئ)</span>' : ''}
+                                </div>
                                 <div style="font-size:0.75rem; color:var(--text-muted);">@${escapeHtml(m.username)} • ${mTodayPages}/${mGoal} صفحة</div>
                             </div>
                         </div>
@@ -1303,7 +1380,6 @@
             });
         });
 
-        // الاستماع لسجل قراءات أعضاء هذا الجروب (يدعم السجلات القديمة والجديدة)
         const feedQuery = query(
             collection(db, "achievements"),
             where("groupId", "==", groupId),
@@ -1355,7 +1431,6 @@
         });
     }
 
-    // تسجيل القراءة ونشرها في كل الجروبات المشترك بها المستخدم
     document.getElementById('achievement-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentUser || !userProfile) return;
@@ -1391,7 +1466,6 @@
                 newLastStreakDate = today;
             }
 
-            // 1. تحديث بيانات المستخدم والستريك الفردي
             await updateDoc(doc(db, "users", currentUser.uid), {
                 todayDate: today,
                 todayPages: newTodayPages,
@@ -1399,7 +1473,6 @@
                 lastStreakDate: newLastStreakDate
             });
 
-            // 2. إضافة سجل القراءة في كل الجروبات المنضم ليها المستخدم
             const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
             for (const gId of targetGroups) {
                 await addDoc(collection(db, "achievements"), {

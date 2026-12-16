@@ -868,6 +868,14 @@
             border-radius: 999px;
         }
 
+        .lb-motivation {
+            font-size: 0.74rem;
+            color: #0f766e;
+            font-weight: 700;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+
         .lb-right-col {
             display: flex;
             flex-direction: column;
@@ -2502,6 +2510,9 @@
 
                 membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
 
+                // حساب صفحات المركز الأول لعرض فرق الصفحات للمركز الثاني والثالث
+                const topPages = membersArray.length > 0 ? (membersArray[0].totalPages || 0) : 0;
+
                 membersArray.forEach((m, idx) => {
                     const rank = idx + 1;
                     const totalP = m.totalPages || 0;
@@ -2524,6 +2535,27 @@
                     else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
                     else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
 
+                    // --- الرسالة التشجيعية حسب المركز ---
+                    let motivationMsg = '';
+                    if (rank === 1) {
+                        motivationMsg = '🔥 عاش يا بطل! اقرأ كمان صفحتين عشان تفضل ثابت في الصدارة 👑';
+                    } else if (rank === 2 || rank === 3) {
+                        const diff = topPages - totalP;
+                        if (diff === 0) {
+                            motivationMsg = '⚡ متعادل مع المركز الأول! صفحة واحدة وتاخد الصدارة!';
+                        } else {
+                            const pagesWord = formatArabicCount(diff, 'صفحة', 'صفحتين', 'صفحات', 'صفحة');
+                            motivationMsg = `💪 هانت! فاضلك ${pagesWord} وتبقى أنت اللي في الصدارة!`;
+                        }
+                    } else {
+                        const niceMsgs = [
+                            '🌟 عاش استمر، خطوة بخطوة هتوصل!',
+                            '✨ كل صفحة بتفرق، كمل وربنا يباركلك!',
+                            '🚀 بداية قوية، شد حيلك واستمر!'
+                        ];
+                        motivationMsg = niceMsgs[idx % niceMsgs.length];
+                    }
+
                     const isCreator = m.id === groupData.createdBy;
                     const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
                     const lbRow = document.createElement('div');
@@ -2540,6 +2572,7 @@
                                 <div class="lb-mini-bar">
                                     <div class="lb-mini-fill" style="width: ${cyclePct}%;"></div>
                                 </div>
+                                <div class="lb-motivation">${motivationMsg}</div>
                             </div>
                         </div>
                         <div class="lb-right-col">

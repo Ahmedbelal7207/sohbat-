@@ -295,22 +295,9 @@
         }
         .btn-jump-go { background: #d97706; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
         .quran-page-body {
-            flex: 1; overflow-y: auto; background: #fffbeb; border: 1.5px solid #fcd34d;
-            border-radius: 16px; padding: 20px 18px; color: #1e293b; direction: rtl;
-            text-align: justify; line-height: 2.4; font-size: 1.42rem;
+            flex: 1; overflow-y: auto; background: #ffffff; border: 1.5px solid #fcd34d;
+            border-radius: 16px; padding: 6px; color: #1e293b;
             box-shadow: inset 0 2px 8px rgba(180, 83, 9, 0.06);
-        }
-        .quran-ayah-text { font-family: 'Amiri Quran', 'Cairo', serif; }
-        .quran-surah-banner {
-            text-align: center; background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1px solid #f59e0b;
-            color: #78350f; font-weight: 800; font-size: 1.15rem; padding: 8px 12px; border-radius: 12px;
-            margin: 12px 0 8px; font-family: 'Cairo', sans-serif;
-        }
-        .quran-bismillah { text-align: center; font-family: 'Amiri Quran', 'Cairo', serif; font-size: 1.35rem; color: #065f46; margin-bottom: 10px; }
-        .ayah-num {
-            display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
-            border: 1.5px solid #d97706; border-radius: 50%; font-size: 0.78rem; font-family: 'Cairo', sans-serif;
-            font-weight: 800; color: #92400e; margin: 0 5px; vertical-align: middle;
         }
         .quran-session-bar {
             text-align: center; font-size: 0.82rem; font-weight: 700; color: #065f46;
@@ -1026,7 +1013,6 @@
     let sessionReadPages = 0;
     let sessionStartPage = null;
     let isKahfMode = false;
-    const quranPageCache = new Map();
 
     const SURAHS_START_PAGES = [
         [1,"الفاتحة",1],[2,"البقرة",2],[3,"آل عمران",50],[4,"النساء",77],[5,"المائدة",106],
@@ -1461,6 +1447,17 @@
         document.getElementById('jump-page-input').value = '';
         quranPageContent.scrollTop = 0;
 
+        // تحديث اسم السورة في الهيدر
+        let currentSurahName = "المصحف الشريف";
+        for (let i = SURAHS_START_PAGES.length - 1; i >= 0; i--) {
+            if (safePage >= SURAHS_START_PAGES[i][2]) {
+                currentSurahName = `سورة ${SURAHS_START_PAGES[i][1]}`;
+                break;
+            }
+        }
+        readerSurahTitleEl.textContent = currentSurahName;
+
+        // زرار بونص الكهف
         if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getTodayStr()) {
             markReadNextBtn.textContent = "✅ أتممت سورة الكهف! استلم +12 نقطة بونص 🎉";
             markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
@@ -1469,49 +1466,24 @@
             markReadNextBtn.style.background = "";
         }
 
-        if (quranPageCache.has(safePage)) {
-            renderQuranPageData(quranPageCache.get(safePage));
-            return;
-        }
+        const paddedPage = String(safePage).padStart(3, '0');
+        // المصدر الأساسي: مصحف المدينة (جامعة الملك سعود)
+        const primaryUrl = `https://quran.ksu.edu.sa/png_big/${safePage}.png`;
+        // المصدر البديل في حالة تعذر الأول
+        const fallbackUrl = `https://android.quran.com/data/width_1024/page${paddedPage}.png`;
 
-        quranPageContent.innerHTML = '<div class="loader">جاري تحميل الصفحة...</div>';
-        try {
-            const res = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
-            if (!res.ok) throw new Error('تعذر جلب الصفحة');
-            const json = await res.json();
-            if (json.code !== 200 || !json.data || !json.data.ayahs) throw new Error('بيانات الصفحة غير مكتملة');
-            quranPageCache.set(safePage, json.data.ayahs);
-            renderQuranPageData(json.data.ayahs);
-        } catch (err) {
-            quranPageContent.innerHTML = `<div class="status-msg status-error">تعذر تحميل الصفحة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</div>`;
-        }
-    }
-
-    function renderQuranPageData(ayahs) {
-        if (!ayahs || ayahs.length === 0) return;
-        const surahNames = [...new Set(ayahs.map(a => a.surah ? a.surah.name : ''))].filter(Boolean);
-        readerSurahTitleEl.textContent = surahNames.join(' • ') || 'المصحف الشريف';
-
-        let html = '';
-        let lastSurahNum = null;
-
-        ayahs.forEach(ayah => {
-            const sNum = ayah.surah ? ayah.surah.number : null;
-            let text = ayah.text || '';
-
-            if (ayah.numberInSurah === 1 && sNum !== lastSurahNum) {
-                html += `<div class="quran-surah-banner">${escapeHtml(ayah.surah.name)}</div>`;
-                if (sNum !== 1 && sNum !== 9) {
-                    const bismillah = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
-                    if (text.startsWith(bismillah)) text = text.replace(bismillah, '').trim();
-                    html += `<div class="quran-bismillah">${bismillah}</div>`;
-                }
-            }
-            lastSurahNum = sNum;
-            html += `<span class="quran-ayah-text">${escapeHtml(text)}</span><span class="ayah-num">${ayah.numberInSurah}</span> `;
-        });
-
-        quranPageContent.innerHTML = html;
+        quranPageContent.style.padding = "6px";
+        quranPageContent.style.background = "#ffffff";
+        quranPageContent.innerHTML = `
+            <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                <img src="${primaryUrl}"
+                     data-fallback-tried="0"
+                     alt="صفحة ${safePage} من المصحف الشريف"
+                     style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
+                     loading="eager"
+                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت.</div>';}">
+            </div>
+        `;
     }
 
     async function closeQuranModal() {

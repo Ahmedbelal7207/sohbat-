@@ -1466,19 +1466,22 @@
             markReadNextBtn.style.background = "";
         }
 
-        // تنسيق رقم الصفحة ليصبح 3 أرقام (مثال: 001 أو 015 أو 293)
         const paddedPage = String(safePage).padStart(3, '0');
-        const imgUrl = `https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/easyquran.com/hafs-tajweed/${paddedPage}.jpg`;
+        // المصدر الأساسي: مصحف المدينة (جامعة الملك سعود)
+        const primaryUrl = `https://quran.ksu.edu.sa/png_big/${safePage}.png`;
+        // المصدر البديل في حالة تعذر الأول
+        const fallbackUrl = `https://android.quran.com/data/width_1024/page${paddedPage}.png`;
 
         quranPageContent.style.padding = "6px";
         quranPageContent.style.background = "#ffffff";
         quranPageContent.innerHTML = `
             <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
-                <img src="${imgUrl}" 
-                     alt="صفحة ${safePage} من المصحف الشريف" 
+                <img src="${primaryUrl}"
+                     data-fallback-tried="0"
+                     alt="صفحة ${safePage} من المصحف الشريف"
                      style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
                      loading="eager"
-                     onerror="this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت.</div>'">
+                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت.</div>';}">
             </div>
         `;
     }

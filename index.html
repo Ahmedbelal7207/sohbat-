@@ -288,7 +288,7 @@
         .btn-open-quran {
             width: 100%; background: linear-gradient(135deg, #047857, #0f766e); color: #ffffff;
             border: none; padding: 15px 18px; border-radius: 16px; font-size: 1.08rem; font-weight: 800;
-            cursor: pointer; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
             box-shadow: 0 6px 16px -4px rgba(4, 120, 87, 0.35); transition: transform 0.15s ease;
         }
         .btn-open-quran:active { transform: scale(0.98); }
@@ -614,6 +614,16 @@
                     <span>📖 فتح المصحف والقراءة المباشرة</span>
                     <span class="quran-bookmark-badge" id="quran-bookmark-badge">علامة: ص 1</span>
                 </button>
+
+                <button type="button" id="download-quran-offline-btn" class="btn-secondary" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    📥 تحميل المصحف أوفلاين (حوالي 80 ميجا)
+                </button>
+                <div id="offline-download-progress" class="hidden" style="margin-bottom: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px;">
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-align: center;" id="offline-progress-text">جاري تجهيز التحميل...</div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="offline-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
 
                 <div class="card">
                     <div class="section-title"><span>✍️ سجّل قراءتك يدوياً</span></div>
@@ -1216,6 +1226,107 @@
         sessionStorage.setItem('dismissedKahfPopup_' + getKahfCycleId(), '1');
     });
 
+    // --- ميزة المزامنة التلقائية أوفلاين ---
+    function queueOfflineReading(pages, note) {
+        const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
+        queue.push({ pages, note, date: getTodayStr(), time: Date.now() });
+        localStorage.setItem('offlineReadingsQueue', JSON.stringify(queue));
+    }
+
+    async function syncOfflineReadings() {
+        if (!navigator.onLine || !currentUser || !userProfile) return;
+        const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
+        if (queue.length === 0) return;
+
+        localStorage.setItem('offlineReadingsQueue', '[]');
+        let totalSynced = 0;
+
+        for (const item of queue) {
+            totalSynced += item.pages;
+            try {
+                const batchId = `${currentUser.uid}_offline_${item.time}`;
+                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                for (const gId of targetGroups) {
+                    await addDoc(collection(db, "achievements"), {
+                        uid: currentUser.uid,
+                        groupId: gId,
+                        batchId: batchId,
+                        type: "reading",
+                        name: userProfile.name,
+                        photoURL: userProfile.photoURL || '',
+                        pages: item.pages,
+                        note: item.note || 'قراءة أوفلاين (تمت المزامنة)',
+                        createdAt: serverTimestamp()
+                    });
+                }
+            } catch (e) {}
+        }
+
+        if (totalSynced > 0) {
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                totalPages: increment(totalSynced),
+                todayDate: getTodayStr(),
+                todayPages: increment(totalSynced)
+            });
+            alert(`✅ رجع النت! تمت مزامنة ${totalSynced} صفحة قرأتها أوفلاين وإضافتها لليدر بورد 🎉`);
+        }
+    }
+
+    window.addEventListener('online', syncOfflineReadings);
+
+    // --- ميزة تحميل المصحف أوفلاين ---
+    const QURAN_CACHE_NAME = 'sohbat-quran-pages-v1';
+    const dlBtn = document.getElementById('download-quran-offline-btn');
+    const dlBox = document.getElementById('offline-download-progress');
+    const dlText = document.getElementById('offline-progress-text');
+    const dlBar = document.getElementById('offline-progress-bar');
+
+    if (dlBtn) {
+        dlBtn.addEventListener('click', async () => {
+            if (!('caches' in window)) {
+                alert('متصفحك لا يدعم الحفظ أوفلاين.');
+                return;
+            }
+            if (!navigator.onLine) {
+                alert('لازم تكون متصل بالنت الأول عشان تنزل المصحف.');
+                return;
+            }
+
+            dlBtn.disabled = true;
+            dlBox.classList.remove('hidden');
+            const cache = await caches.open(QURAN_CACHE_NAME);
+            let done = 0;
+            const total = 604;
+            const batchSize = 6;
+
+            for (let i = 1; i <= total; i += batchSize) {
+                const batch = [];
+                for (let j = i; j < i + batchSize && j <= total; j++) {
+                    const url = `https://quran.ksu.edu.sa/png_big/${j}.png`;
+                    batch.push(
+                        cache.match(url).then(async (existing) => {
+                            if (!existing) {
+                                try {
+                                    const res = await fetch(url);
+                                    if (res.ok) await cache.put(url, res);
+                                } catch (e) {}
+                            }
+                            done++;
+                        })
+                    );
+                }
+                await Promise.all(batch);
+                const pct = Math.round((done / total) * 100);
+                dlText.textContent = `جاري التحميل: ${done} / ${total} صفحة (${pct}%)`;
+                dlBar.style.width = `${pct}%`;
+            }
+
+            dlText.textContent = '✅ تم تحميل المصحف بالكامل! شغال معاك أوفلاين الآن.';
+            dlBtn.textContent = '✅ المصحف جاهز أوفلاين';
+            dlBtn.disabled = false;
+        });
+    }
+
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUser = user;
@@ -1291,6 +1402,7 @@
                 appSection.classList.remove('hidden');
                 renderUserDashboard();
                 updateFridayKahfUI();
+                syncOfflineReadings();
             }, (err) => {
                 loadingScreen.classList.add('hidden');
                 alert("تنبيه من قاعدة البيانات: " + err.message);
@@ -1592,7 +1704,7 @@
                      alt="صفحة ${safePage} من المصحف الشريف"
                      style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
                      loading="eager"
-                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت.</div>';}">
+                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت أو قم بتحميل المصحف أوفلاين.</div>';}">
             </div>
         `;
     }
@@ -1605,7 +1717,7 @@
 
         if (!wasKahfMode) {
             localStorage.setItem('sohbatQuranLastPage', String(readerCurrentPage));
-            if (currentUser && userProfile) {
+            if (currentUser && userProfile && navigator.onLine) {
                 try {
                     await updateDoc(doc(db, "users", currentUser.uid), { lastReadPage: readerCurrentPage });
                 } catch (e) { console.warn("Bookmark save error:", e); }
@@ -1621,23 +1733,30 @@
             sessionReadPages = 0;
             updateSessionBar();
 
-            try {
-                const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
-                for (const gId of targetGroups) {
-                    await addDoc(collection(db, "achievements"), {
-                        uid: currentUser.uid,
-                        groupId: gId,
-                        batchId: batchId,
-                        type: "reading",
-                        name: userProfile.name,
-                        photoURL: userProfile.photoURL || '',
-                        pages: pagesToLog,
-                        note: noteStr,
-                        createdAt: serverTimestamp()
-                    });
+            if (!navigator.onLine) {
+                queueOfflineReading(pagesToLog, noteStr);
+            } else {
+                try {
+                    const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+                    const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                    for (const gId of targetGroups) {
+                        await addDoc(collection(db, "achievements"), {
+                            uid: currentUser.uid,
+                            groupId: gId,
+                            batchId: batchId,
+                            type: "reading",
+                            name: userProfile.name,
+                            photoURL: userProfile.photoURL || '',
+                            pages: pagesToLog,
+                            note: noteStr,
+                            createdAt: serverTimestamp()
+                        });
+                    }
+                } catch (err) {
+                    console.error("Session log error:", err);
+                    queueOfflineReading(pagesToLog, noteStr);
                 }
-            } catch (err) { console.error("Session log error:", err); }
+            }
         } else {
             updateSessionBar();
         }
@@ -1661,11 +1780,20 @@
     markReadNextBtn.addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
 
+        const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
+
+        if (!navigator.onLine) {
+            sessionReadPages += 1;
+            if (!isKahfMode) localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+            updateSessionBar();
+            await loadQuranPage(nextPage);
+            return;
+        }
+
         markReadNextBtn.disabled = true;
         const originalText = markReadNextBtn.textContent;
         markReadNextBtn.textContent = "جاري الحفظ...";
 
-        const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
         const today = getTodayStr();
         const yesterday = getYesterdayStr();
         const kahfCycleId = getKahfCycleId();
@@ -2331,6 +2459,17 @@
         const submitBtn = document.getElementById('submit-btn');
         const formStatus = document.getElementById('form-status');
         if (!pagesAdded || pagesAdded < 1) return;
+
+        if (!navigator.onLine) {
+            queueOfflineReading(pagesAdded, noteText);
+            document.getElementById('pages-input').value = '';
+            document.getElementById('note-input').value = '';
+            formStatus.textContent = `📥 تم حفظ ${pagesAdded} صفحة أوفلاين! هتتضاف لليدر بورد أول ما النت يرجع.`;
+            formStatus.className = "status-msg status-success";
+            formStatus.classList.remove('hidden');
+            setTimeout(() => formStatus.classList.add('hidden'), 4500);
+            return;
+        }
 
         submitBtn.disabled = true;
         submitBtn.textContent = "جاري الحفظ...";

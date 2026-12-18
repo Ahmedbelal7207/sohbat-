@@ -2184,41 +2184,75 @@
                 let streakBrokenByNames = groupData.streakBrokenBy || [];
                 let streakBrokenByUids = groupData.streakBrokenByUids || [];
 
-                const wasStreakBroken = groupData.lastGroupStreakDate !== today && groupData.lastGroupStreakDate !== yesterday && groupData.lastGroupStreakDate !== "";
-                if (wasStreakBroken) {
-                    const slackers = membersArray.filter(m => !((m.lastStreakDate === yesterday) || (m.lastStreakDate === today)));
+                // 1. نعرف هل الستريك الجماعي اتكسر (آخر مرة المجموعة كلها خلصت كانت قبل إمبارح)
+                const wasStreakBroken = groupData.lastGroupStreakDate !== today &&
+                                        groupData.lastGroupStreakDate !== yesterday &&
+                                        groupData.lastGroupStreakDate !== "";
+
+                // 2. نطلع كل الأعضاء اللي مخلصوش ورد إمبارح ولا النهارده
+                const slackers = membersArray.filter(m =>
+                    m.lastStreakDate !== yesterday && m.lastStreakDate !== today
+                );
+
+                if (wasStreakBroken && slackers.length > 0) {
                     currentGroupStreak = 0;
                     streakBrokenByNames = slackers.map(s => s.name);
                     streakBrokenByUids = slackers.map(s => s.id);
-                    if (groupData.groupStreak !== 0 || (groupData.streakBrokenBy || []).length === 0) {
-                        await updateDoc(groupRef, { groupStreak: 0, streakBrokenBy: streakBrokenByNames, streakBrokenByUids });
+
+                    // تحديث Firebase مرة واحدة فقط لتجنب التكرار (Infinite Loop)
+                    const prevUidsStr = (groupData.streakBrokenByUids || []).slice().sort().join(',');
+                    const newUidsStr = streakBrokenByUids.slice().sort().join(',');
+                    if (groupData.groupStreak !== 0 || prevUidsStr !== newUidsStr) {
+                        await updateDoc(groupRef, {
+                            groupStreak: 0,
+                            streakBrokenBy: streakBrokenByNames,
+                            streakBrokenByUids: streakBrokenByUids
+                        });
                     }
                 }
 
+                // 3. لو كل الأعضاء خلصوا ورد النهارده
                 if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
                     currentGroupStreak = (groupData.lastGroupStreakDate === yesterday) ? (currentGroupStreak + 1) : 1;
                     streakBrokenByNames = [];
                     streakBrokenByUids = [];
-                    await updateDoc(groupRef, { groupStreak: currentGroupStreak, lastGroupStreakDate: today, streakBrokenBy: [], streakBrokenByUids: [] });
+                    await updateDoc(groupRef, {
+                        groupStreak: currentGroupStreak,
+                        lastGroupStreakDate: today,
+                        streakBrokenBy: [],
+                        streakBrokenByUids: []
+                    });
                 }
 
+                // 4. تحديث شكل كارت الستريك الجماعي والرسالة
                 const banner = document.getElementById('group-streak-banner');
                 const subText = document.getElementById('group-streak-sub');
-                document.getElementById('group-streak-count').textContent = `${currentGroupStreak} يوم`;
+                const countEl = document.getElementById('group-streak-count');
+                countEl.textContent = `${currentGroupStreak} يوم`;
 
                 if (allMembersDoneToday && memberCount > 0) {
                     banner.classList.add('active-today');
-                    banner.style.background = ''; banner.style.borderColor = '';
-                    subText.innerHTML = "عاش! جميع أعضاء المجموعة أتموا ورد اليوم 🎉";
+                    banner.style.background = '';
+                    banner.style.borderColor = '';
+                    countEl.style.color = '';
+                    subText.innerHTML = "عاش يا أبطال! جميع أعضاء المجموعة أتموا ورد اليوم 🎉";
                 } else if (currentGroupStreak === 0 && streakBrokenByNames.length > 0) {
                     banner.classList.remove('active-today');
-                    banner.style.background = '#fef2f2'; banner.style.borderColor = '#f87171';
-                    subText.innerHTML = streakBrokenByUids.includes(currentUser.uid)
-                        ? `<strong style="color:#b91c1c;">🚨 الستريك باظ بسببك!</strong> شد حيلك النهارده وصالح الجروب بقراءة وردك 😅`
-                        : `<strong style="color:#b91c1c;">🚨 الستريك باظ بسبب ${streakBrokenByNames.map(n => `<strong>${escapeHtml(n)}</strong>`).join(' و ')}!</strong> هتسكتوا له ولا إيه؟ 😂`;
+                    banner.style.background = '#fef2f2';
+                    banner.style.borderColor = '#ef4444';
+                    countEl.style.color = '#b91c1c';
+
+                    const namesHtml = streakBrokenByNames.map(n => `<strong>${escapeHtml(n)}</strong>`).join(' و ');
+                    if (streakBrokenByUids.includes(currentUser.uid)) {
+                        subText.innerHTML = `<span style="color:#b91c1c; font-weight:800;">🚨 بسببك الستريك اتصفّر وكلنا هنعيد من الأول!</span> شد حيلك النهارده وصالح الجروب بقراءة وردك 😅`;
+                    } else {
+                        subText.innerHTML = `<span style="color:#b91c1c; font-weight:800;">🚨 بسبب ${namesHtml} الستريك اتصفّر وكلنا هنعيد من الأول!</span> هتسكتوا له ولا إيه؟ 😂`;
+                    }
                 } else {
                     banner.classList.remove('active-today');
-                    banner.style.background = ''; banner.style.borderColor = '';
+                    banner.style.background = '';
+                    banner.style.borderColor = '';
+                    countEl.style.color = '';
                     subText.textContent = "في انتظار إتمام باقي الأعضاء لورد اليوم لاستمرار الستريك";
                 }
             });

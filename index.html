@@ -2043,9 +2043,10 @@
                     const bonusPts = m.bonusPoints || 0;
                     const totalPts = m.totalPoints;
 
+                    const formattedProgress = formatQuranProgress(totalP);
                     const breakdownText = bonusPts > 0
-                        ? `قرأ ${totalP} صفحة + ${bonusPts} نقطة بونص`
-                        : `قرأ ${totalP} صفحة`;
+                        ? `قرأ ${formattedProgress} + ${bonusPts} نقطة بونص`
+                        : `قرأ ${formattedProgress}`;
 
                     const cyclePages = totalP % QURAN_TOTAL_PAGES;
                     const cyclePct = totalP > 0 && cyclePages === 0 ? 100 : Math.min(100, Math.round((cyclePages / QURAN_TOTAL_PAGES) * 100));
@@ -2064,8 +2065,11 @@
                     else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
 
                     let motivationMsg = '';
+                    const isLastPlace = membersArray.length > 1 && rank === membersArray.length;
                     if (rank === 1) {
                         motivationMsg = '🔥 عاش يا بطل! مستمر في الصدارة بنقطك 👑';
+                    } else if (isLastPlace) {
+                        motivationMsg = 'هتفضل ساكت على مركزك ده كتير؟ خش اقرأ بسرعة علشان تطلع فوق! 🚀';
                     } else {
                         const diff = topPoints - totalPts;
                         if (diff === 0) motivationMsg = '⚡ متعادل مع المركز الأول! نقطة واحدة وتاخد الصدارة!';

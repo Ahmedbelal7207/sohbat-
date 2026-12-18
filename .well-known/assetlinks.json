@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.sohbat_quraan.twa",
+        "sha256_cert_fingerprints": ["85:FC:B4:AD:13:70:A4:58:CE:45:C1:CC:EB:1B:66:0A:FE:A9:54:99:8B:55:64:F0:D6:A3:8C:3C:F0:BB:4C:F7"]
+      }
+    }]

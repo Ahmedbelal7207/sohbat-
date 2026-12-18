@@ -757,4 +757,2628 @@
             width: 100%;
             height: 8px;
             background: rgba(180, 83, 9, 0.15);
- 
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #0f766e);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .goal-selector-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            gap: 10px;
+        }
+
+        .goal-selector-row label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .goal-selector-row select {
+            padding: 7px 10px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary);
+            background: white;
+            outline: none;
+        }
+
+        .section-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .group-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .group-tab-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .group-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .group-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .share-actions-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background-color: var(--whatsapp);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        .btn-copy-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: #ecfdf5;
+            color: var(--primary);
+            border: 1.5px solid #6ee7b7;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-copy-link:hover {
+            background-color: #d1fae5;
+        }
+
+        .group-streak-banner {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1.5px solid #fdba74;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .group-streak-banner.active-today {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border-color: #6ee7b7;
+        }
+
+        #group-streak-count {
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--fire);
+        }
+
+        .group-code-badge {
+            font-size: 0.8rem;
+            background: #f1f5f9;
+            padding: 5px 11px;
+            border-radius: 20px;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .leaderboard-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0f766e;
+        }
+
+        .lb-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .lb-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .lb-row.rank-1 {
+            background: linear-gradient(135deg, #fefce8, #ffffff);
+            border-color: #facc15;
+        }
+
+        .lb-row.rank-2 {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            border-color: #cbd5e1;
+        }
+
+        .lb-row.rank-3 {
+            background: linear-gradient(135deg, #fff7ed, #ffffff);
+            border-color: #fdba74;
+        }
+
+        .lb-rank-badge {
+            font-size: 1.25rem;
+            font-weight: 800;
+            min-width: 26px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .lb-user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .lb-user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .lb-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lb-name {
+            font-weight: 800;
+            font-size: 0.96rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lb-progress-text {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .lb-mini-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .lb-mini-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+        }
+
+        .lb-motivation {
+            font-size: 0.78rem;
+            color: #0f766e;
+            font-weight: 700;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        .lb-right-col {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            width: 100%;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        @media (min-width: 600px) {
+            .lb-right-col {
+                flex-direction: column;
+                align-items: flex-end;
+                width: auto;
+                padding-top: 0;
+                border-top: none;
+                gap: 4px;
+            }
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pill-done {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pill-pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .lb-sub-stat {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .btn-remove-member {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-remove-member:hover:not(:disabled) {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-remove-member:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        details.manual-invite-details {
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        details.manual-invite-details summary {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .invite-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .invite-box input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .invite-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .achievement-item img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .achievement-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .achievement-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .achievement-name {
+            font-weight: 700;
+            font-size: 0.94rem;
+        }
+
+        .achievement-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .achievement-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .achievement-amount {
+            font-size: 0.9rem;
+            color: #0f766e;
+            font-weight: 700;
+            background: #ecfdf5;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .btn-delete-reading {
+            background: #fef2f2;
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            padding: 3px 9px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete-reading:hover:not(:disabled) {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-delete-reading:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .achievement-note {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .status-success {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        .loader {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 20px;
+            font-size: 0.95rem;
+        }
+
+        .group-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .admin-controls-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-leave-group {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .btn-leave-group:hover {
+            color: var(--danger);
+        }
+
+        .btn-reset-group {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #b45309;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reset-group:hover:not(:disabled) {
+            background: #f59e0b;
+            color: #ffffff;
+        }
+
+        .btn-delete-group {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-delete-group:hover:not(:disabled) {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .zikr-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-140%);
+            background: linear-gradient(135deg, #064e3b, #0f766e);
+            color: #ffffff;
+            padding: 14px 18px;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(6, 78, 59, 0.38);
+            border: 1.5px solid #fbbf24;
+            z-index: 9999;
+            width: 92%;
+            max-width: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+
+        .zikr-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .zikr-toast-body {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .zikr-tag {
+            font-size: 0.74rem;
+            color: #fde68a;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .zikr-text {
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.45;
+        }
+
+        .zikr-close {
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .zikr-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (min-width: 960px) {
+            body {
+                padding: 24px 28px 50px;
+            }
+            .container {
+                max-width: 1120px;
+            }
+            .app-grid {
+                display: grid;
+                grid-template-columns: 420px 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+            .app-col-side {
+                position: sticky;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📖 صحبة قرآن</h1>
+        <p>﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾</p>
+    </header>
+
+    <div id="loading-screen" class="card loader">
+        جاري فتح التطبيق...
+    </div>
+
+    <div id="auth-section" class="card hidden">
+        <div id="invite-login-notice" class="invite-welcome-badge hidden">
+            🤝 تمت دعوتك للانضمام إلى مجموعة صحبة قرآن! اضغط على الزرار بالأسفل للدخول فوراً.
+        </div>
+        <h2>أهلاً بك في صحبة قرآن</h2>
+        <p>سجّل دخولك بضغطة واحدة بحساب جوجل</p>
+        <button id="google-login-btn" class="btn-google">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            الدخول بحساب Google
+        </button>
+        <div id="auth-error" class="status-msg status-error hidden"></div>
+    </div>
+
+    <div id="app-section" class="hidden">
+        <!-- بانر يوم الجمعة وسورة الكهف -->
+        <div id="kahf-friday-banner" class="kahf-friday-banner hidden">
+            <div class="kahf-banner-text">
+                <h3 id="kahf-banner-title">🕌 جمعة مباركة! تحدي سورة الكهف</h3>
+                <p id="kahf-banner-sub">اقرأ سورة الكهف اليوم (12 ص) واحصل على بونص الضعف (+12 ص إضافية = 24 ص)!</p>
+            </div>
+            <button type="button" id="kahf-banner-btn" class="btn-kahf-open">اقرأ الآن 📖</button>
+        </div>
+
+        <div class="user-bar">
+            <div class="user-info">
+                <div class="avatar-wrapper" id="edit-avatar-btn" title="تغيير الصورة الشخصية">
+                    <img id="user-avatar" src="" alt="صورة المستخدم">
+                    <span class="avatar-edit-badge">📷</span>
+                </div>
+                <input type="file" id="avatar-file-input" accept="image/*" class="hidden">
+                <div class="user-details">
+                    <div class="user-name-row">
+                        <span class="user-name-text" id="user-name"></span>
+                        <button type="button" id="edit-name-btn" class="btn-edit-name" title="تعديل الاسم">تعديل الاسم ✏️</button>
+                        <button type="button" id="reset-personal-btn" class="btn-edit-name" style="color: #b45309; background: #fef3c7;" title="تصفير رصيدي الشخصي">تصفير رصيدي 🔄</button>
+                    </div>
+                    <div class="user-meta-row">
+                        <span class="user-meta-text" id="user-meta"></span>
+                        <button type="button" id="edit-username-btn" class="btn-edit-name" title="تعديل المعرّف">تعديل المعرّف @</button>
+                    </div>
+                </div>
+            </div>
+            <button id="logout-btn" class="btn-logout">خروج</button>
+        </div>
+
+        <div class="app-grid">
+            <div class="app-col-side">
+                <button type="button" id="open-quran-btn" class="btn-open-quran">
+                    <span>📖 فتح المصحف والقراءة المباشرة</span>
+                    <span class="quran-bookmark-badge" id="quran-bookmark-badge">علامة: ص 1</span>
+                </button>
+
+                <div class="card">
+                    <div class="section-title">
+                        <span>✍️ سجّل قراءتك يدوياً</span>
+                    </div>
+                    
+                    <div class="quick-pages-row">
+                        <button type="button" class="quick-page-chip" data-pages="1">+ 1 صفحة</button>
+                        <button type="button" class="quick-page-chip" data-pages="2">+ صفحتين</button>
+                        <button type="button" class="quick-page-chip" data-pages="4">+ 4 صفحات</button>
+                        <button type="button" class="quick-page-chip" data-pages="10">+ 10 صفحات</button>
+                        <button type="button" class="quick-page-chip" data-pages="20">+ جزء (20)</button>
+                    </div>
+
+                    <form id="achievement-form">
+                        <div class="form-group">
+                            <label for="pages-input">عدد الصفحات التي قرأتها *</label>
+                            <input type="number" id="pages-input" min="1" max="604" required placeholder="اختر من الأزرار فوق أو اكتب العدد هنا">
+                        </div>
+                        <div class="form-group">
+                            <label for="note-input">اسم السورة أو ملاحظة (اختياري)</label>
+                            <input type="text" id="note-input" placeholder="مثال: سورة الكهف" autocomplete="off">
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-submit">حفظ القراءة ✨</button>
+                        <div id="form-status" class="status-msg hidden"></div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <span>🔥 إنجازك الشخصي</span>
+                    </div>
+                    <div class="streak-grid">
+                        <div class="streak-box" id="personal-streak-box">
+                            <div class="streak-number" id="personal-streak-count">0 يوم</div>
+                            <div class="streak-label">أيام متواصلة</div>
+                        </div>
+                        <div class="streak-box" id="today-pages-box">
+                            <div class="streak-number" id="today-pages-count">0 / 2</div>
+                            <div class="streak-label">ورد اليوم / هدفك</div>
+                        </div>
+                    </div>
+
+                    <div class="total-khatma-banner">
+                        <div class="khatma-banner-top">
+                            <span class="khatma-title-tag">🏆 إجمالي رصيدك في الختمة</span>
+                            <span class="khatma-pages-small" id="user-total-pages-text">0 / 604 صفحة</span>
+                        </div>
+                        <div class="khatma-progress-value" id="user-khatma-label">0 صفحة</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="user-khatma-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="goal-selector-row">
+                        <label for="daily-goal-select">هدفك اليومي:</label>
+                        <select id="daily-goal-select">
+                            <option value="2">صفحتين (2)</option>
+                            <option value="3">3 صفحات</option>
+                            <option value="4">4 صفحات</option>
+                            <option value="5">5 صفحات</option>
+                            <option value="6">6 صفحات</option>
+                            <option value="10">10 صفحات</option>
+                            <option value="20">جزء كامل (20 صفحة)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <span>💡 اقترح فكرة أو ميزة</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">
+                        عندك فكرة لتطوير التطبيق أو واجهتك مشكلة؟ اكتبها لنا هنا!
+                    </p>
+                    <form id="suggestion-form">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <textarea id="suggestion-input" rows="3" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea>
+                        </div>
+                        <button type="submit" id="suggestion-submit-btn" class="btn-submit">إرسال الاقتراح 📩</button>
+                        <div id="suggestion-status" class="status-msg hidden"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="app-col-main">
+                <div class="card" id="group-card">
+                    <div class="section-title">
+                        <span>🤝 مجموعات الصحبة</span>
+                        <span id="group-code-display" class="group-code-badge hidden" title="اضغط لنسخ كود المجموعة"></span>
+                    </div>
+
+                    <div id="user-groups-tabs" class="group-tabs hidden"></div>
+
+                    <div class="group-actions-grid">
+                        <button type="button" id="show-create-group-btn" class="btn-submit">➕ إنشاء مجموعة</button>
+                        <button type="button" id="show-join-group-btn" class="btn-secondary">🔗 دخول بكود</button>
+                    </div>
+
+                    <div id="create-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label>اسم المجموعة الجديدة</label>
+                            <input type="text" id="new-group-name" placeholder="مثال: صحبة الفجر">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirm-create-group-btn" class="btn-submit">إنشاء الآن</button>
+                            <button type="button" id="cancel-create-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                        </div>
+                    </div>
+
+                    <div id="join-group-box" class="hidden" style="margin-bottom: 14px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label>أدخل كود المجموعة</label>
+                            <input type="text" id="join-group-code" placeholder="مثال: QRN-1234" dir="ltr">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" id="confirm-join-group-btn" class="btn-submit">انضمام الآن</button>
+                            <button type="button" id="cancel-join-group-btn" class="btn-secondary" style="width: auto;">إلغاء</button>
+                        </div>
+                    </div>
+                    <div id="group-action-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
+                    <div id="no-group-view">
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
+                            أنشئ مجموعة وابعت رابطها لأصحابك على واتساب بضغطة واحدة عشان تتنافسوا على ختم القرآن!
+                        </p>
+                    </div>
+
+                    <div id="in-group-view" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                        <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 10px;" id="active-group-title"></div>
+                        
+                        <div class="share-actions-grid">
+                            <button type="button" id="share-whatsapp-btn" class="btn-whatsapp">
+                                📲 دعوة عبر واتساب
+                            </button>
+                            <button type="button" id="copy-invite-link-btn" class="btn-copy-link">
+                                🔗 نسخ رابط الدعوة
+                            </button>
+                        </div>
+                        <div id="share-link-status" class="status-msg hidden" style="margin-bottom: 12px;"></div>
+
+                        <div class="group-streak-banner" id="group-streak-banner">
+                            <div style="min-width: 0;">
+                                <div style="font-weight: 800; font-size: 0.95rem;">🔥 ستريك المجموعة الجماعي</div>
+                                <div style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px; line-height: 1.45;" id="group-streak-sub">في انتظار إتمام جميع الأعضاء لورد اليوم</div>
+                            </div>
+                            <div id="group-streak-count">0 يوم</div>
+                        </div>
+
+                        <div class="leaderboard-box">
+                            <div class="leaderboard-header">
+                                <span>🏆 ترتيب الأعضاء والختمات</span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">المصحف = 604 ص</span>
+                            </div>
+                            <div id="group-leaderboard-list"></div>
+                        </div>
+
+                        <details class="manual-invite-details">
+                            <summary>إضافة صديق يدوياً بالمعرّف (Username)</summary>
+                            <div class="invite-box">
+                                <input type="text" id="invite-username-input" placeholder="اكتب معرّف صديقك هنا..." dir="ltr">
+                                <button type="button" id="invite-member-btn">إضافة ➕</button>
+                            </div>
+                            <div id="invite-status" class="status-msg hidden"></div>
+                        </details>
+
+                        <div class="group-footer-actions">
+                            <button type="button" id="leave-group-btn" class="btn-leave-group">مغادرة المجموعة</button>
+                            <div class="admin-controls-wrap">
+                                <button type="button" id="reset-group-history-btn" class="btn-reset-group hidden">🧹 تصفير سجل المجموعة</button>
+                                <button type="button" id="delete-group-btn" class="btn-delete-group hidden">🗑️ حذف المجموعة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" id="group-feed-card">
+                    <div class="section-title">
+                        <span id="feed-section-title">📜 أحدث قراءات المجموعة</span>
+                    </div>
+                    <div id="achievements-list">
+                        <div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- النافذة المنبثقة ليوم الجمعة (سورة الكهف) -->
+<div id="kahf-popup-modal" class="kahf-popup-overlay hidden" role="dialog" aria-modal="true">
+    <div class="kahf-popup-card">
+        <div class="kahf-popup-icon">🕌</div>
+        <h2>جمعة مباركة يا بطل!</h2>
+        <p>لو قرأت <strong>سورة الكهف</strong> النهارده (12 صفحة، من ص 293 إلى 304) هتاخد <strong>بونص ضعف عدد الصفحات</strong> (+12 ص إضافية = 24 صفحة في رصيدك!)</p>
+        <div class="kahf-popup-actions">
+            <button type="button" id="popup-open-kahf-btn" class="btn-submit" style="background: #d97706;">📖 افتح سورة الكهف الآن</button>
+            <button type="button" id="popup-close-kahf-btn" class="btn-secondary">لاحقاً</button>
+        </div>
+    </div>
+</div>
+
+<div id="quran-reader-modal" class="quran-modal hidden" role="dialog" aria-modal="true" aria-label="المصحف التفاعلي">
+    <div class="quran-modal-inner">
+        <div class="quran-modal-header">
+            <button type="button" id="close-quran-btn" class="btn-logout">إغلاق ✖</button>
+            <div class="quran-header-center">
+                <div class="quran-surah-title" id="reader-surah-title">المصحف الشريف</div>
+                <div class="quran-page-meta">صفحة <span id="reader-page-num">1</span> / 604</div>
+            </div>
+            <div class="jump-page-wrap">
+                <input type="number" id="jump-page-input" min="1" max="604" placeholder="ص">
+                <button type="button" id="jump-page-btn" class="btn-jump-go">انتقال</button>
+            </div>
+        </div>
+
+        <div id="quran-page-content" class="quran-page-body">
+            جاري تحميل الصفحة...
+        </div>
+
+        <div id="quran-session-bar" class="quran-session-bar hidden"></div>
+
+        <div class="quran-modal-footer">
+            <button type="button" id="prev-page-btn" class="btn-secondary">→ السابق</button>
+            <button type="button" id="mark-read-next-btn" class="btn-mark-read">✅ قرأتها ← التالية</button>
+            <button type="button" id="next-page-btn" class="btn-secondary">تصفح ←</button>
+        </div>
+    </div>
+</div>
+
+<div id="zikr-toast" class="zikr-toast" role="status" aria-live="polite">
+    <div class="zikr-toast-body" id="zikr-toast-body" title="اضغط للإغلاق">
+        <div>
+            <span class="zikr-tag" id="zikr-tag">اذكر الله يذكرك</span>
+            <div class="zikr-text" id="zikr-text">لا حول ولا قوة إلا بالله العلي العظيم 🌿</div>
+        </div>
+    </div>
+    <button type="button" id="zikr-close-btn" class="zikr-close" aria-label="إغلاق">×</button>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+        getAuth, 
+        GoogleAuthProvider, 
+        signInWithPopup, 
+        signOut, 
+        onAuthStateChanged,
+        setPersistence,
+        browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { 
+        getFirestore, 
+        doc,
+        getDoc,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        collection, 
+        addDoc, 
+        query, 
+        where,
+        getDocs,
+        limit, 
+        onSnapshot, 
+        serverTimestamp,
+        arrayUnion,
+        arrayRemove,
+        increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDjKq2ewjA3knxewN5A35Ax1h8-EAJpKdU",
+        authDomain: "sohbat-quran.firebaseapp.com",
+        projectId: "sohbat-quran",
+        storageBucket: "sohbat-quran.firebasestorage.app",
+        messagingSenderId: "703435696305",
+        appId: "1:703435696305:web:8a3a918686e66956fb5a90",
+        measurementId: "G-JFRSZFZXH7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    setPersistence(auth, browserLocalPersistence).catch(console.error);
+
+    // ثوابت سورة الكهف ليوم الجمعة
+    const KAHF_START_PAGE = 293;
+    const KAHF_END_PAGE = 304;
+    const KAHF_BONUS_PAGES = 12;
+
+    function isTodayFriday() {
+        return new Date().getDay() === 5;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteCodeFromUrl = urlParams.get('join');
+    if (inviteCodeFromUrl) {
+        const cleanCode = inviteCodeFromUrl.trim().toUpperCase();
+        localStorage.setItem('pendingGroupInviteCode', cleanCode);
+        document.getElementById('invite-login-notice').classList.remove('hidden');
+        const cleanUrl = window.location.origin + window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    async function processPendingInvite(uid) {
+        const pendingCode = localStorage.getItem('pendingGroupInviteCode');
+        if (!pendingCode || !uid) return;
+
+        localStorage.removeItem('pendingGroupInviteCode');
+
+        try {
+            const q = query(collection(db, "groups"), where("code", "==", pendingCode));
+            const snap = await getDocs(q);
+            const statusEl = document.getElementById('group-action-status');
+
+            if (snap.empty) {
+                statusEl.textContent = "رابط الدعوة غير صالح أو تم حذف المجموعة.";
+                statusEl.className = "status-msg status-error";
+                statusEl.classList.remove('hidden');
+                setTimeout(() => statusEl.classList.add('hidden'), 4500);
+                return;
+            }
+
+            const groupDoc = snap.docs[0];
+            const groupData = groupDoc.data();
+
+            if (!groupData.members || !groupData.members.includes(uid)) {
+                await updateDoc(doc(db, "groups", groupDoc.id), {
+                    members: arrayUnion(uid)
+                });
+                await updateDoc(doc(db, "users", uid), {
+                    groupIds: arrayUnion(groupDoc.id)
+                });
+            }
+
+            selectedGroupId = groupDoc.id;
+            statusEl.textContent = `🎉 أهلاً بك! تم انضمامك تلقائياً لمجموعة "${groupData.name}"`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 5000);
+        } catch (err) {
+            console.error("Auto-join error:", err);
+        }
+    }
+
+    function getGroupInviteLink(code) {
+        return `${window.location.origin}${window.location.pathname}?join=${encodeURIComponent(code)}`;
+    }
+
+    const QURAN_TOTAL_PAGES = 604;
+    const JUZ_PAGES = 20;
+
+    function formatArabicCount(n, singular, dual, plural3to10, singular11plus) {
+        if (n === 1) return singular;
+        if (n === 2) return dual;
+        if (n >= 3 && n <= 10) return `${n} ${plural3to10}`;
+        return `${n} ${singular11plus}`;
+    }
+
+    function formatQuranProgress(totalPages) {
+        const pages = Math.max(0, Math.floor(totalPages || 0));
+        if (pages === 0) return "0 صفحة";
+
+        const khatmas = Math.floor(pages / QURAN_TOTAL_PAGES);
+        const remAfterKhatma = pages % QURAN_TOTAL_PAGES;
+
+        let juz = Math.floor(remAfterKhatma / JUZ_PAGES);
+        let remPages = remAfterKhatma % JUZ_PAGES;
+
+        if (juz >= 30) {
+            juz = 29;
+            remPages = remAfterKhatma - (29 * JUZ_PAGES);
+        }
+
+        const parts = [];
+        if (khatmas > 0) {
+            parts.push(formatArabicCount(khatmas, "ختمة", "ختمتان", "ختمات", "ختمة"));
+        }
+        if (juz > 0) {
+            parts.push(formatArabicCount(juz, "جزء", "جزآن", "أجزاء", "جزءاً"));
+        }
+        if (remPages > 0) {
+            parts.push(formatArabicCount(remPages, "صفحة", "صفحتان", "صفحات", "صفحة"));
+        }
+
+        if (khatmas > 0 && parts.length === 1) {
+            return parts[0] + " كاملة 🏆";
+        }
+        return parts.join(" + ");
+    }
+
+    function formatDateToStr(dateObj) {
+        return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTodayStr() {
+        return formatDateToStr(new Date());
+    }
+
+    function getYesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return formatDateToStr(d);
+    }
+
+    let currentUser = null;
+    let userProfile = null;
+    let userGroupsList = [];
+    let selectedGroupId = null;
+    let hasMigratedTotalPages = false;
+    let isCreatingDefaultProfile = false;
+    let hasShownKahfPopupThisSession = false;
+
+    let unsubscribeUser = null;
+    let unsubscribeUserGroups = null;
+    let unsubscribeGroup = null;
+    let unsubscribeMembers = null;
+    let unsubscribeFeed = null;
+
+    let readerCurrentPage = 1;
+    let sessionReadPages = 0;
+    let sessionStartPage = null;
+    const quranPageCache = new Map();
+
+    const loadingScreen = document.getElementById('loading-screen');
+    const authSection = document.getElementById('auth-section');
+    const appSection = document.getElementById('app-section');
+
+    function updateFridayKahfUI() {
+        const banner = document.getElementById('kahf-friday-banner');
+        const titleEl = document.getElementById('kahf-banner-title');
+        const subEl = document.getElementById('kahf-banner-sub');
+        const btnEl = document.getElementById('kahf-banner-btn');
+        const popup = document.getElementById('kahf-popup-modal');
+
+        if (!isTodayFriday() || !userProfile) {
+            banner.classList.add('hidden');
+            popup.classList.add('hidden');
+            return;
+        }
+
+        const today = getTodayStr();
+        const gotBonusToday = userProfile.lastKahfBonusDate === today;
+
+        banner.classList.remove('hidden');
+
+        if (gotBonusToday) {
+            banner.classList.add('done');
+            titleEl.textContent = "✅ تقبل الله! أتممت سورة الكهف اليوم";
+            subEl.textContent = "تم إضافة بونص الضعف (+12 صفحة إضافية) إلى رصيدك في المسابقة 🎉";
+            btnEl.style.display = "none";
+            popup.classList.add('hidden');
+        } else {
+            banner.classList.remove('done');
+            titleEl.textContent = "🕌 جمعة مباركة! تحدي سورة الكهف";
+            subEl.textContent = "اقرأ سورة الكهف اليوم (12 ص) واحصل على بونص الضعف (+12 ص إضافية = 24 ص)!";
+            btnEl.style.display = "inline-block";
+
+            if (!hasShownKahfPopupThisSession && !sessionStorage.getItem('dismissedKahfPopup_' + today)) {
+                hasShownKahfPopupThisSession = true;
+                popup.classList.remove('hidden');
+            }
+        }
+    }
+
+    function openSurahKahfReader() {
+        document.getElementById('kahf-popup-modal').classList.add('hidden');
+        sessionReadPages = 0;
+        sessionStartPage = KAHF_START_PAGE;
+        updateSessionBar();
+        quranModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        loadQuranPage(KAHF_START_PAGE);
+    }
+
+    document.getElementById('kahf-banner-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSurahKahfReader();
+    });
+    document.getElementById('kahf-friday-banner').addEventListener('click', () => {
+        if (userProfile && userProfile.lastKahfBonusDate !== getTodayStr()) {
+            openSurahKahfReader();
+        }
+    });
+    document.getElementById('popup-open-kahf-btn').addEventListener('click', openSurahKahfReader);
+    document.getElementById('popup-close-kahf-btn').addEventListener('click', () => {
+        document.getElementById('kahf-popup-modal').classList.add('hidden');
+        sessionStorage.setItem('dismissedKahfPopup_' + getTodayStr(), '1');
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            currentUser = user;
+            const userRef = doc(db, "users", user.uid);
+            
+            unsubscribeUser = onSnapshot(userRef, async (docSnap) => {
+                loadingScreen.classList.add('hidden');
+                authSection.classList.add('hidden');
+
+                if (!docSnap.exists() || !docSnap.data().username) {
+                    if (isCreatingDefaultProfile) return;
+                    isCreatingDefaultProfile = true;
+
+                    try {
+                        const emailPrefix = (user.email ? user.email.split('@')[0] : 'reader')
+                            .toLowerCase()
+                            .replace(/[^a-z0-9_]/g, '');
+                        const autoUsername = (emailPrefix.length >= 3 ? emailPrefix : 'quran') + '_' + Math.floor(100 + Math.random() * 900);
+                        const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'قارئ القرآن');
+
+                        await setDoc(userRef, {
+                            uid: user.uid,
+                            name: defaultName,
+                            username: autoUsername,
+                            photoURL: user.photoURL || '',
+                            dailyGoal: 2,
+                            personalStreak: 0,
+                            lastStreakDate: "",
+                            lastKahfBonusDate: "",
+                            todayDate: getTodayStr(),
+                            todayPages: 0,
+                            totalPages: 0,
+                            lastReadPage: 1,
+                            groupIds: [],
+                            createdAt: serverTimestamp()
+                        }, { merge: true });
+                    } catch (e) {
+                        console.error("Auto-profile error:", e);
+                    } finally {
+                        isCreatingDefaultProfile = false;
+                    }
+                    return;
+                }
+
+                userProfile = docSnap.data();
+
+                await processPendingInvite(user.uid);
+
+                if (typeof userProfile.totalPages !== 'number' && !hasMigratedTotalPages) {
+                    hasMigratedTotalPages = true;
+                    try {
+                        const achSnap = await getDocs(query(collection(db, "achievements"), where("uid", "==", user.uid)));
+                        const uniqueTimestamps = new Set();
+                        let calculatedTotal = 0;
+                        achSnap.forEach(aDoc => {
+                            const d = aDoc.data();
+                            const key = d.batchId || (d.createdAt ? `${d.createdAt.seconds}_${d.pages}` : aDoc.id);
+                            if (!uniqueTimestamps.has(key)) {
+                                uniqueTimestamps.add(key);
+                                calculatedTotal += (d.pages || 0);
+                            }
+                        });
+                        if (calculatedTotal === 0 && (userProfile.todayPages || 0) > 0) {
+                            calculatedTotal = userProfile.todayPages;
+                        }
+                        await updateDoc(userRef, { totalPages: calculatedTotal });
+                        return;
+                    } catch (e) {
+                        console.warn("Migration note:", e);
+                    }
+                }
+
+                appSection.classList.remove('hidden');
+                renderUserDashboard();
+                updateFridayKahfUI();
+            }, (err) => {
+                loadingScreen.classList.add('hidden');
+                alert("تنبيه من قاعدة البيانات: " + err.message);
+            });
+
+            const myGroupsQuery = query(collection(db, "groups"), where("members", "array-contains", user.uid));
+            unsubscribeUserGroups = onSnapshot(myGroupsQuery, (snap) => {
+                userGroupsList = [];
+                snap.forEach(d => {
+                    userGroupsList.push({ id: d.id, ...d.data() });
+                });
+                renderGroupTabsAndView();
+            });
+
+        } else {
+            currentUser = null;
+            userProfile = null;
+            userGroupsList = [];
+            selectedGroupId = null;
+            hasMigratedTotalPages = false;
+            isCreatingDefaultProfile = false;
+
+            if (unsubscribeUser) unsubscribeUser();
+            if (unsubscribeUserGroups) unsubscribeUserGroups();
+            if (unsubscribeGroup) unsubscribeGroup();
+            if (unsubscribeMembers) unsubscribeMembers();
+            if (unsubscribeFeed) unsubscribeFeed();
+
+            loadingScreen.classList.add('hidden');
+            appSection.classList.add('hidden');
+            authSection.classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('google-login-btn').addEventListener('click', async () => {
+        const authError = document.getElementById('auth-error');
+        authError.classList.add('hidden');
+        try {
+            await signInWithPopup(auth, provider);
+        } catch (error) {
+            authError.textContent = "تعذر تسجيل الدخول: " + error.message;
+            authError.classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+
+    document.getElementById('edit-name-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        const newName = prompt("اكتب الاسم اللي تحب يظهر لأصحابك:", userProfile.name);
+        if (newName && newName.trim().length >= 2) {
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                name: newName.trim()
+            });
+        }
+    });
+
+    document.getElementById('edit-username-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        const rawInput = prompt(
+            "اكتب المعرّف الجديد (أحرف إنجليزية، أرقام، أو _ فقط بدون مسافات):",
+            userProfile.username
+        );
+        if (!rawInput) return;
+
+        const cleanUsername = rawInput.trim().toLowerCase().replace('@', '');
+        if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+            alert("المعرّف يجب أن يكون من 3 إلى 20 حرفاً (أحرف إنجليزية وأرقام و _ فقط).");
+            return;
+        }
+        if (cleanUsername === userProfile.username) return;
+
+        try {
+            const checkQ = query(collection(db, "users"), where("username", "==", cleanUsername));
+            const snap = await getDocs(checkQ);
+            if (!snap.empty) {
+                alert("هذا المعرّف مستخدم بالفعل، جرب معرّفاً آخر.");
+                return;
+            }
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                username: cleanUsername
+            });
+            alert(`✅ تم تغيير المعرّف إلى @${cleanUsername}`);
+        } catch (err) {
+            alert("حدث خطأ أثناء تغيير المعرّف: " + err.message);
+        }
+    });
+
+    document.getElementById('edit-avatar-btn').addEventListener('click', () => {
+        if (!currentUser || !userProfile) return;
+        document.getElementById('avatar-file-input').click();
+    });
+
+    document.getElementById('avatar-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentUser) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert("من فضلك اختر ملف صورة صحيح (JPG, PNG, إلخ).");
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const img = new Image();
+            img.onload = async () => {
+                const canvas = document.createElement('canvas');
+                const size = 200;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                const minSide = Math.min(img.width, img.height);
+                const startX = (img.width - minSide) / 2;
+                const startY = (img.height - minSide) / 2;
+                ctx.drawImage(img, startX, startY, minSide, minSide, 0, 0, size, size);
+
+                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
+
+                try {
+                    await updateDoc(doc(db, "users", currentUser.uid), {
+                        photoURL: compressedDataUrl
+                    });
+                    alert("✅ تم تحديث صورتك الشخصية بنجاح!");
+                } catch (err) {
+                    alert("حدث خطأ أثناء حفظ الصورة: " + err.message);
+                }
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    });
+
+    document.getElementById('reset-personal-btn').addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+        if (!confirm("هل تريد تصفير رصيدك الشخصي (إجمالي الصفحات، ورد اليوم، والستريك، وعلامة المصحف) للبدء من الصفر؟\nملاحظة: هذا الإجراء يصفر بياناتك الشخصية فقط ولا يؤثر على باقي الأعضاء.")) return;
+
+        try {
+            localStorage.setItem('sohbatQuranLastPage', '1');
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                todayDate: getTodayStr(),
+                todayPages: 0,
+                personalStreak: 0,
+                lastStreakDate: "",
+                lastKahfBonusDate: "",
+                totalPages: 0,
+                lastReadPage: 1
+            });
+            alert("✅ تم تصفير رصيدك الشخصي بنجاح!");
+        } catch (err) {
+            alert("حدث خطأ: " + err.message);
+        }
+    });
+
+    document.querySelectorAll('.quick-page-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const val = parseInt(btn.getAttribute('data-pages'), 10);
+            const pagesInput = document.getElementById('pages-input');
+            const currentVal = parseInt(pagesInput.value, 10) || 0;
+            pagesInput.value = currentVal + val;
+        });
+    });
+
+    function renderUserDashboard() {
+        const today = getTodayStr();
+        const yesterday = getYesterdayStr();
+
+        document.getElementById('user-name').textContent = userProfile.name;
+        document.getElementById('user-meta').textContent = `@${userProfile.username}`;
+        document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
+
+        const savedBookmark = userProfile.lastReadPage || parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+        document.getElementById('quran-bookmark-badge').textContent = `علامة: ص ${savedBookmark}`;
+
+        const todayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
+        const dailyGoal = userProfile.dailyGoal || 2;
+        
+        let effectiveStreak = userProfile.personalStreak || 0;
+        if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) {
+            effectiveStreak = 0;
+        }
+
+        document.getElementById('personal-streak-count').textContent = `${effectiveStreak} يوم`;
+        document.getElementById('today-pages-count').textContent = `${todayPages} / ${dailyGoal}`;
+        document.getElementById('daily-goal-select').value = dailyGoal;
+
+        const isGoalMetToday = todayPages >= dailyGoal;
+        document.getElementById('personal-streak-box').classList.toggle('done', isGoalMetToday);
+        document.getElementById('today-pages-box').classList.toggle('done', isGoalMetToday);
+
+        const totalPages = userProfile.totalPages || 0;
+        const currentCyclePages = totalPages % QURAN_TOTAL_PAGES;
+        const cyclePercent = Math.min(100, Math.round((currentCyclePages / QURAN_TOTAL_PAGES) * 100));
+
+        document.getElementById('user-khatma-label').textContent = formatQuranProgress(totalPages);
+        document.getElementById('user-total-pages-text').textContent = `${currentCyclePages} / ${QURAN_TOTAL_PAGES} صفحة (الإجمالي: ${totalPages})`;
+        document.getElementById('user-khatma-bar').style.width = `${totalPages > 0 && currentCyclePages === 0 ? 100 : cyclePercent}%`;
+    }
+
+    const quranModal = document.getElementById('quran-reader-modal');
+    const quranPageContent = document.getElementById('quran-page-content');
+    const readerPageNumEl = document.getElementById('reader-page-num');
+    const readerSurahTitleEl = document.getElementById('reader-surah-title');
+    const sessionBarEl = document.getElementById('quran-session-bar');
+    const markReadNextBtn = document.getElementById('mark-read-next-btn');
+
+    function updateSessionBar() {
+        if (sessionReadPages > 0) {
+            sessionBarEl.textContent = `✨ قرأت في هذه الجلسة: ${formatQuranProgress(sessionReadPages)} (تُسجّل في الجروب عند الإغلاق)`;
+            sessionBarEl.classList.remove('hidden');
+        } else {
+            sessionBarEl.classList.add('hidden');
+        }
+    }
+
+    async function loadQuranPage(pageNum) {
+        const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+        readerCurrentPage = safePage;
+        readerPageNumEl.textContent = safePage;
+        document.getElementById('jump-page-input').value = '';
+        quranPageContent.scrollTop = 0;
+
+        if (isTodayFriday() && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getTodayStr()) {
+            markReadNextBtn.textContent = "✅ أتممت سورة الكهف! استلم البونص (+12 ص) 🎉";
+            markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
+        } else {
+            markReadNextBtn.textContent = "✅ قرأتها ← التالية";
+            markReadNextBtn.style.background = "";
+        }
+
+        if (quranPageCache.has(safePage)) {
+            renderQuranPageData(quranPageCache.get(safePage));
+            return;
+        }
+
+        quranPageContent.innerHTML = '<div class="loader">جاري تحميل الصفحة...</div>';
+        try {
+            const res = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
+            if (!res.ok) throw new Error('تعذر جلب الصفحة');
+            const json = await res.json();
+            if (json.code !== 200 || !json.data || !json.data.ayahs) {
+                throw new Error('بيانات الصفحة غير مكتملة');
+            }
+            quranPageCache.set(safePage, json.data.ayahs);
+            renderQuranPageData(json.data.ayahs);
+        } catch (err) {
+            quranPageContent.innerHTML = `<div class="status-msg status-error">تعذر تحميل الصفحة. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.</div>`;
+        }
+    }
+
+    function renderQuranPageData(ayahs) {
+        if (!ayahs || ayahs.length === 0) return;
+
+        const surahNames = [...new Set(ayahs.map(a => a.surah ? a.surah.name : ''))].filter(Boolean);
+        readerSurahTitleEl.textContent = surahNames.join(' • ') || 'المصحف الشريف';
+
+        let html = '';
+        let lastSurahNum = null;
+
+        ayahs.forEach(ayah => {
+            const sNum = ayah.surah ? ayah.surah.number : null;
+            let text = ayah.text || '';
+
+            if (ayah.numberInSurah === 1 && sNum !== lastSurahNum) {
+                html += `<div class="quran-surah-banner">${escapeHtml(ayah.surah.name)}</div>`;
+                if (sNum !== 1 && sNum !== 9) {
+                    const bismillah = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+                    if (text.startsWith(bismillah)) {
+                        text = text.replace(bismillah, '').trim();
+                    }
+                    html += `<div class="quran-bismillah">${bismillah}</div>`;
+                }
+            }
+            lastSurahNum = sNum;
+
+            html += `<span class="quran-ayah-text">${escapeHtml(text)}</span><span class="ayah-num">${ayah.numberInSurah}</span> `;
+        });
+
+        quranPageContent.innerHTML = html;
+    }
+
+    document.getElementById('open-quran-btn').addEventListener('click', () => {
+        const savedPage = (userProfile && userProfile.lastReadPage)
+            ? userProfile.lastReadPage
+            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
+        sessionReadPages = 0;
+        sessionStartPage = savedPage;
+        updateSessionBar();
+        quranModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        loadQuranPage(savedPage);
+    });
+
+    async function closeQuranModal() {
+        quranModal.classList.add('hidden');
+        document.body.style.overflow = '';
+
+        localStorage.setItem('sohbatQuranLastPage', String(readerCurrentPage));
+        if (currentUser && userProfile) {
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    lastReadPage: readerCurrentPage
+                });
+            } catch (e) {
+                console.warn("Bookmark save error:", e);
+            }
+        }
+
+        if (sessionReadPages > 0 && currentUser && userProfile) {
+            const pagesToLog = sessionReadPages;
+            const endPage = Math.max(1, readerCurrentPage - 1);
+            const noteStr = `من المصحف التفاعلي (صفحة ${sessionStartPage}${pagesToLog > 1 ? ` إلى ${endPage}` : ''})`;
+            sessionReadPages = 0;
+            updateSessionBar();
+
+            try {
+                const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                for (const gId of targetGroups) {
+                    await addDoc(collection(db, "achievements"), {
+                        uid: currentUser.uid,
+                        groupId: gId,
+                        batchId: batchId,
+                        name: userProfile.name,
+                        photoURL: userProfile.photoURL || '',
+                        pages: pagesToLog,
+                        note: noteStr,
+                        createdAt: serverTimestamp()
+                    });
+                }
+            } catch (err) {
+                console.error("Session log error:", err);
+            }
+        }
+    }
+
+    document.getElementById('close-quran-btn').addEventListener('click', closeQuranModal);
+
+    document.getElementById('prev-page-btn').addEventListener('click', () => {
+        if (readerCurrentPage > 1) loadQuranPage(readerCurrentPage - 1);
+    });
+
+    document.getElementById('next-page-btn').addEventListener('click', () => {
+        if (readerCurrentPage < QURAN_TOTAL_PAGES) loadQuranPage(readerCurrentPage + 1);
+    });
+
+    document.getElementById('jump-page-btn').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('jump-page-input').value, 10);
+        if (val >= 1 && val <= QURAN_TOTAL_PAGES) {
+            loadQuranPage(val);
+        }
+    });
+
+    markReadNextBtn.addEventListener('click', async () => {
+        if (!currentUser || !userProfile) return;
+
+        markReadNextBtn.disabled = true;
+        const originalText = markReadNextBtn.textContent;
+        markReadNextBtn.textContent = "جاري الحفظ...";
+
+        const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
+        const today = getTodayStr();
+        const yesterday = getYesterdayStr();
+
+        const earnedKahfBonusNow = isTodayFriday() && readerCurrentPage === KAHF_END_PAGE && userProfile.lastKahfBonusDate !== today;
+        const pagesAddedThisClick = 1 + (earnedKahfBonusNow ? KAHF_BONUS_PAGES : 0);
+
+        try {
+            const prevTodayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
+            const newTodayPages = prevTodayPages + pagesAddedThisClick;
+            const goal = userProfile.dailyGoal || 2;
+
+            let newStreak = userProfile.personalStreak || 0;
+            if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) {
+                newStreak = 0;
+            }
+            let newLastStreakDate = userProfile.lastStreakDate || "";
+
+            if (newTodayPages >= goal && newLastStreakDate !== today) {
+                newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
+                newLastStreakDate = today;
+            }
+
+            localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+
+            const updates = {
+                todayDate: today,
+                todayPages: newTodayPages,
+                personalStreak: newStreak,
+                lastStreakDate: newLastStreakDate,
+                totalPages: increment(pagesAddedThisClick),
+                lastReadPage: nextPage
+            };
+
+            if (earnedKahfBonusNow) {
+                updates.lastKahfBonusDate = today;
+            }
+
+            await updateDoc(doc(db, "users", currentUser.uid), updates);
+
+            if (earnedKahfBonusNow) {
+                const bonusBatchId = `${currentUser.uid}_kahf_${Date.now()}`;
+                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                for (const gId of targetGroups) {
+                    await addDoc(collection(db, "achievements"), {
+                        uid: currentUser.uid,
+                        groupId: gId,
+                        batchId: bonusBatchId,
+                        name: userProfile.name,
+                        photoURL: userProfile.photoURL || '',
+                        pages: KAHF_BONUS_PAGES,
+                        note: "🌟 بونص سورة الكهف (يوم الجمعة - ضعف عدد الصفحات)!",
+                        createdAt: serverTimestamp()
+                    });
+                }
+                alert("🎉 تقبل الله! أتممت قراءة سورة الكهف وحصلت على +12 صفحة بونص إضافية (الإجمالي 24 صفحة في رصيدك!)");
+            }
+
+            sessionReadPages += 1;
+            updateSessionBar();
+            await loadQuranPage(nextPage);
+        } catch (err) {
+            alert("حدث خطأ أثناء حفظ الصفحة: " + err.message);
+        } finally {
+            markReadNextBtn.disabled = false;
+            if (!earnedKahfBonusNow) {
+                markReadNextBtn.textContent = originalText;
+            }
+        }
+    });
+
+    function renderGroupTabsAndView() {
+        const tabsEl = document.getElementById('user-groups-tabs');
+        const noGroupView = document.getElementById('no-group-view');
+        const inGroupView = document.getElementById('in-group-view');
+        const codeBadge = document.getElementById('group-code-display');
+
+        if (userGroupsList.length === 0) {
+            selectedGroupId = null;
+            if (unsubscribeGroup) unsubscribeGroup();
+            if (unsubscribeMembers) unsubscribeMembers();
+            if (unsubscribeFeed) unsubscribeFeed();
+
+            tabsEl.classList.add('hidden');
+            noGroupView.classList.remove('hidden');
+            inGroupView.classList.add('hidden');
+            codeBadge.classList.add('hidden');
+            document.getElementById('feed-section-title').textContent = '📜 أحدث قراءات المجموعة';
+            document.getElementById('achievements-list').innerHTML = '<div class="loader">انضم لمجموعة أو أنشئ واحدة لمتابعة قراءات أصدقائك هنا</div>';
+            return;
+        }
+
+        if (!selectedGroupId || !userGroupsList.some(g => g.id === selectedGroupId)) {
+            selectedGroupId = userGroupsList[0].id;
+        }
+
+        tabsEl.classList.remove('hidden');
+        tabsEl.innerHTML = '';
+        userGroupsList.forEach(g => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `group-tab-btn ${g.id === selectedGroupId ? 'active' : ''}`;
+            btn.textContent = `${g.name} (${g.members ? g.members.length : 1})`;
+            btn.onclick = () => {
+                if (selectedGroupId !== g.id) {
+                    selectedGroupId = g.id;
+                    renderGroupTabsAndView();
+                }
+            };
+            tabsEl.appendChild(btn);
+        });
+
+        noGroupView.classList.add('hidden');
+        inGroupView.classList.remove('hidden');
+        listenToGroup(selectedGroupId);
+    }
+
+    document.getElementById('share-whatsapp-btn').addEventListener('click', () => {
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup) return;
+
+        const inviteUrl = getGroupInviteLink(activeGroup.code);
+        const message = `📖 *صحبة قرآن*\nأدعوك للانضمام معي في مجموعة *"${activeGroup.name}"* لنتنافس في قراءة وختم القرآن الكريم يومياً ﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾\n\nاضغط على الرابط للدخول والانضمام تلقائياً:\n${inviteUrl}`;
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+    });
+
+    document.getElementById('copy-invite-link-btn').addEventListener('click', async () => {
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup) return;
+
+        const inviteUrl = getGroupInviteLink(activeGroup.code);
+        const statusEl = document.getElementById('share-link-status');
+        try {
+            await navigator.clipboard.writeText(inviteUrl);
+            statusEl.textContent = "✅ تم نسخ رابط الدعوة! ابعته لصاحبك وهينضم بمجرد ما يفتحه.";
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4000);
+        } catch (err) {
+            prompt("انسخ رابط الدعوة المباشر:", inviteUrl);
+        }
+    });
+
+    document.getElementById('daily-goal-select').addEventListener('change', async (e) => {
+        const newGoal = parseInt(e.target.value, 10);
+        await updateDoc(doc(db, "users", currentUser.uid), { dailyGoal: newGoal });
+    });
+
+    document.getElementById('show-create-group-btn').addEventListener('click', () => {
+        document.getElementById('create-group-box').classList.remove('hidden');
+        document.getElementById('join-group-box').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-create-group-btn').addEventListener('click', () => {
+        document.getElementById('create-group-box').classList.add('hidden');
+    });
+
+    document.getElementById('show-join-group-btn').addEventListener('click', () => {
+        document.getElementById('join-group-box').classList.remove('hidden');
+        document.getElementById('create-group-box').classList.add('hidden');
+    });
+
+    document.getElementById('cancel-join-group-btn').addEventListener('click', () => {
+        document.getElementById('join-group-box').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-create-group-btn').addEventListener('click', async () => {
+        const nameInput = document.getElementById('new-group-name');
+        const groupName = nameInput.value.trim();
+        if (!groupName) return;
+
+        const code = 'QRN-' + Math.floor(1000 + Math.random() * 9000);
+        const groupRef = await addDoc(collection(db, "groups"), {
+            name: groupName,
+            code: code,
+            createdBy: currentUser.uid,
+            members: [currentUser.uid],
+            groupStreak: 0,
+            lastGroupStreakDate: "",
+            streakBrokenBy: [],
+            streakBrokenByUids: [],
+            createdAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "users", currentUser.uid), {
+            groupIds: arrayUnion(groupRef.id)
+        });
+
+        nameInput.value = '';
+        document.getElementById('create-group-box').classList.add('hidden');
+        selectedGroupId = groupRef.id;
+    });
+
+    document.getElementById('confirm-join-group-btn').addEventListener('click', async () => {
+        const codeInput = document.getElementById('join-group-code');
+        const code = codeInput.value.trim().toUpperCase();
+        const statusEl = document.getElementById('group-action-status');
+        statusEl.classList.add('hidden');
+        if (!code) return;
+
+        const q = query(collection(db, "groups"), where("code", "==", code));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+            statusEl.textContent = "كود المجموعة غير صحيح!";
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+            return;
+        }
+
+        const groupDoc = snap.docs[0];
+        const groupData = groupDoc.data();
+
+        if (groupData.members && groupData.members.includes(currentUser.uid)) {
+            statusEl.textContent = "أنت منضم بالفعل لهذه المجموعة!";
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+            return;
+        }
+
+        await updateDoc(doc(db, "groups", groupDoc.id), {
+            members: arrayUnion(currentUser.uid)
+        });
+        await updateDoc(doc(db, "users", currentUser.uid), {
+            groupIds: arrayUnion(groupDoc.id)
+        });
+
+        codeInput.value = '';
+        document.getElementById('join-group-box').classList.add('hidden');
+        selectedGroupId = groupDoc.id;
+
+        statusEl.textContent = `تم الانضمام لمجموعة "${groupData.name}" بنجاح!`;
+        statusEl.className = "status-msg status-success";
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 3000);
+    });
+
+    document.getElementById('invite-member-btn').addEventListener('click', async () => {
+        const input = document.getElementById('invite-username-input');
+        const statusEl = document.getElementById('invite-status');
+        const targetUsername = input.value.trim().toLowerCase().replace('@', '');
+        statusEl.classList.add('hidden');
+
+        if (!targetUsername || !selectedGroupId) return;
+
+        const q = query(collection(db, "users"), where("username", "==", targetUsername));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+            statusEl.textContent = "لم يتم العثور على مستخدم بهذا المعرّف";
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+            return;
+        }
+
+        const friendDoc = snap.docs[0];
+        const friendData = friendDoc.data();
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+
+        if (activeGroup && activeGroup.members && activeGroup.members.includes(friendDoc.id)) {
+            statusEl.textContent = "هذا المستخدم موجود بالفعل في هذه المجموعة!";
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+            return;
+        }
+
+        await updateDoc(doc(db, "groups", selectedGroupId), {
+            members: arrayUnion(friendDoc.id)
+        });
+        await updateDoc(doc(db, "users", friendDoc.id), {
+            groupIds: arrayUnion(selectedGroupId)
+        });
+
+        input.value = '';
+        statusEl.textContent = `تمت إضافة ${friendData.name} للمجموعة بنجاح!`;
+        statusEl.className = "status-msg status-success";
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 3000);
+    });
+
+    document.getElementById('leave-group-btn').addEventListener('click', async () => {
+        if (!selectedGroupId) return;
+        if (!confirm("هل أنت متأكد من مغادرة هذه المجموعة؟")) return;
+        const gId = selectedGroupId;
+        selectedGroupId = null;
+        await updateDoc(doc(db, "groups", gId), {
+            members: arrayRemove(currentUser.uid)
+        });
+        await updateDoc(doc(db, "users", currentUser.uid), {
+            groupIds: arrayRemove(gId)
+        });
+    });
+
+    async function removeMemberFromGroup(groupId, memberUid, memberName, btnElement) {
+        if (!currentUser || !groupId || !memberUid) return;
+        if (!confirm(`هل أنت متأكد من إزالة "${memberName}" من المجموعة؟\n(لن يتم مسح رصيده الشخصي، لكنه لن يظهر في هذه المجموعة بعد الآن).`)) {
+            return;
+        }
+
+        if (btnElement) {
+            btnElement.disabled = true;
+            btnElement.textContent = "جاري...";
+        }
+
+        try {
+            await updateDoc(doc(db, "groups", groupId), {
+                members: arrayRemove(memberUid)
+            });
+            try {
+                await updateDoc(doc(db, "users", memberUid), {
+                    groupIds: arrayRemove(groupId)
+                });
+            } catch (e) {
+                console.warn("Could not remove groupId from user doc:", e);
+            }
+
+            const statusEl = document.getElementById('group-action-status');
+            statusEl.textContent = `✅ تم إزالة "${memberName}" من المجموعة بنجاح.`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 3500);
+        } catch (err) {
+            alert("حدث خطأ أثناء إزالة العضو: " + err.message);
+            if (btnElement) {
+                btnElement.disabled = false;
+                btnElement.textContent = "إزالة ✖";
+            }
+        }
+    }
+
+    document.getElementById('reset-group-history-btn').addEventListener('click', async () => {
+        if (!selectedGroupId) return;
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup || activeGroup.createdBy !== currentUser.uid) {
+            alert("عذراً، مشرف المجموعة (المنشئ) فقط هو من يملك صلاحية تصفير سجل المجموعة.");
+            return;
+        }
+
+        if (!confirm(`هل أنت متأكد من مسح كل سجل قراءات مجموعة "${activeGroup.name}" وتصفير ستريك المجموعة؟\n(لن يتم المساس بالرصيد الشخصي لأي عضو).`)) return;
+
+        const resetBtn = document.getElementById('reset-group-history-btn');
+        resetBtn.disabled = true;
+        resetBtn.textContent = "جاري المسح...";
+
+        try {
+            const achQuery = query(collection(db, "achievements"), where("groupId", "==", selectedGroupId));
+            const achSnap = await getDocs(achQuery);
+
+            const deletePromises = [];
+            achSnap.forEach((docSnap) => {
+                deletePromises.push(deleteDoc(doc(db, "achievements", docSnap.id)));
+            });
+            await Promise.all(deletePromises);
+
+            await updateDoc(doc(db, "groups", selectedGroupId), {
+                groupStreak: 0,
+                lastGroupStreakDate: "",
+                streakBrokenBy: [],
+                streakBrokenByUids: []
+            });
+
+            const statusEl = document.getElementById('group-action-status');
+            statusEl.textContent = `🧹 تم مسح كل سجل القراءات في مجموعة "${activeGroup.name}" وتصفير ستريك المجموعة بنجاح!`;
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4500);
+        } catch (err) {
+            alert("تعذر مسح سجل المجموعة: " + err.message);
+        } finally {
+            resetBtn.disabled = false;
+            resetBtn.textContent = "🧹 تصفير سجل المجموعة";
+        }
+    });
+
+    document.getElementById('delete-group-btn').addEventListener('click', async () => {
+        if (!selectedGroupId) return;
+        const activeGroup = userGroupsList.find(g => g.id === selectedGroupId);
+        if (!activeGroup || activeGroup.createdBy !== currentUser.uid) {
+            alert("عذراً، منشئ المجموعة فقط هو من يملك صلاحية حذفها.");
+            return;
+        }
+
+        if (!confirm(`تحذير: هل أنت متأكد من حذف مجموعة "${activeGroup.name}" نهائياً لجميع الأعضاء؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
+
+        const deleteBtn = document.getElementById('delete-group-btn');
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "جاري الحذف...";
+
+        try {
+            const gId = selectedGroupId;
+            const members = activeGroup.members || [];
+
+            for (const memberUid of members) {
+                try {
+                    await updateDoc(doc(db, "users", memberUid), {
+                        groupIds: arrayRemove(gId)
+                    });
+                } catch (e) {
+                    console.warn("Could not update member doc:", memberUid, e);
+                }
+            }
+
+            await deleteDoc(doc(db, "groups", gId));
+            selectedGroupId = null;
+        } catch (err) {
+            alert("تعذر حذف المجموعة: " + err.message);
+        } finally {
+            deleteBtn.disabled = false;
+            deleteBtn.textContent = "🗑️ حذف المجموعة";
+        }
+    });
+
+    async function deleteSingleReading(docId, readingData, btnElement) {
+        if (!currentUser || !userProfile || readingData.uid !== currentUser.uid) return;
+
+        const pagesToRemove = readingData.pages || 0;
+        if (!confirm(`هل تريد حذف هذه القراءة (${formatQuranProgress(pagesToRemove)})؟\nسيتم حذفها من كل مجموعاتك وخصمها من رصيدك.`)) {
+            return;
+        }
+
+        if (btnElement) {
+            btnElement.disabled = true;
+            btnElement.textContent = "جاري الحذف...";
+        }
+
+        try {
+            if (readingData.batchId) {
+                const batchQuery = query(
+                    collection(db, "achievements"),
+                    where("uid", "==", currentUser.uid),
+                    where("batchId", "==", readingData.batchId)
+                );
+                const batchSnap = await getDocs(batchQuery);
+                const delPromises = [];
+                batchSnap.forEach(d => delPromises.push(deleteDoc(doc(db, "achievements", d.id))));
+                await Promise.all(delPromises);
+            } else {
+                await deleteDoc(doc(db, "achievements", docId));
+            }
+
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            let readingDateStr = "";
+            if (readingData.createdAt && readingData.createdAt.toDate) {
+                readingDateStr = formatDateToStr(readingData.createdAt.toDate());
+            }
+
+            const currentTotal = userProfile.totalPages || 0;
+            const updatedTotal = Math.max(0, currentTotal - pagesToRemove);
+
+            const updates = {
+                totalPages: updatedTotal
+            };
+
+            if (readingDateStr === today && userProfile.todayDate === today) {
+                const currentToday = userProfile.todayPages || 0;
+                const updatedToday = Math.max(0, currentToday - pagesToRemove);
+                const goal = userProfile.dailyGoal || 2;
+                updates.todayPages = updatedToday;
+
+                if (updatedToday < goal && userProfile.lastStreakDate === today) {
+                    const currentStreak = userProfile.personalStreak || 0;
+                    if (currentStreak > 1) {
+                        updates.personalStreak = currentStreak - 1;
+                        updates.lastStreakDate = yesterday;
+                    } else {
+                        updates.personalStreak = 0;
+                        updates.lastStreakDate = "";
+                    }
+                }
+            }
+
+            await updateDoc(doc(db, "users", currentUser.uid), updates);
+
+            const formStatus = document.getElementById('form-status');
+            formStatus.textContent = `🗑️ تم حذف القراءة وخصم ${formatQuranProgress(pagesToRemove)} من رصيدك ومن المجموعات.`;
+            formStatus.className = "status-msg status-success";
+            formStatus.classList.remove('hidden');
+            setTimeout(() => formStatus.classList.add('hidden'), 4000);
+
+        } catch (err) {
+            alert("حدث خطأ أثناء حذف القراءة: " + err.message);
+            if (btnElement) {
+                btnElement.disabled = false;
+                btnElement.textContent = "🗑️ حذف";
+            }
+        }
+    }
+
+    function listenToGroup(groupId) {
+        if (unsubscribeGroup) unsubscribeGroup();
+        if (unsubscribeMembers) unsubscribeMembers();
+        if (unsubscribeFeed) unsubscribeFeed();
+
+        const groupRef = doc(db, "groups", groupId);
+        unsubscribeGroup = onSnapshot(groupRef, (gSnap) => {
+            if (!gSnap.exists()) return;
+            const groupData = gSnap.data();
+
+            document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
+            document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
+
+            const isCurrentUserAdmin = groupData.createdBy === currentUser.uid;
+            const deleteBtn = document.getElementById('delete-group-btn');
+            const resetGroupBtn = document.getElementById('reset-group-history-btn');
+            if (isCurrentUserAdmin) {
+                deleteBtn.classList.remove('hidden');
+                resetGroupBtn.classList.remove('hidden');
+            } else {
+                deleteBtn.classList.add('hidden');
+                resetGroupBtn.classList.add('hidden');
+            }
+
+            const codeBadge = document.getElementById('group-code-display');
+            codeBadge.textContent = `الكود: ${groupData.code} 📋`;
+            codeBadge.classList.remove('hidden');
+            codeBadge.onclick = () => {
+                navigator.clipboard.writeText(groupData.code);
+                codeBadge.textContent = "تم النسخ ✅";
+                setTimeout(() => codeBadge.textContent = `الكود: ${groupData.code} 📋`, 2000);
+            };
+
+            const memberUids = groupData.members || [];
+            if (unsubscribeMembers) unsubscribeMembers();
+
+            if (memberUids.length === 0) {
+                document.getElementById('group-leaderboard-list').innerHTML = '';
+                return;
+            }
+
+            const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
+            unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
+                const leaderboardEl = document.getElementById('group-leaderboard-list');
+                leaderboardEl.innerHTML = '';
+
+                const today = getTodayStr();
+                const yesterday = getYesterdayStr();
+                let allMembersDoneToday = true;
+                let memberCount = 0;
+                const membersArray = [];
+
+                mSnap.forEach((mDoc) => {
+                    memberCount++;
+                    const m = mDoc.data();
+                    membersArray.push({ id: mDoc.id, ...m });
+
+                    const mTodayPages = (m.todayDate === today) ? (m.todayPages || 0) : 0;
+                    const mGoal = m.dailyGoal || 2;
+                    if (mTodayPages < mGoal) allMembersDoneToday = false;
+                });
+
+                membersArray.sort((a, b) => (b.totalPages || 0) - (a.totalPages || 0));
+
+                const topPages = membersArray.length > 0 ? (membersArray[0].totalPages || 0) : 0;
+
+                membersArray.forEach((m, idx) => {
+                    const rank = idx + 1;
+                    const totalP = m.totalPages || 0;
+                    const progressText = formatQuranProgress(totalP);
+                    const cyclePages = totalP % QURAN_TOTAL_PAGES;
+                    const cyclePct = totalP > 0 && cyclePages === 0 ? 100 : Math.min(100, Math.round((cyclePages / QURAN_TOTAL_PAGES) * 100));
+
+                    const mTodayPages = (m.todayDate === today) ? (m.todayPages || 0) : 0;
+                    const mGoal = m.dailyGoal || 2;
+                    const mDoneToday = mTodayPages >= mGoal;
+
+                    let mStreak = m.personalStreak || 0;
+                    if (m.lastStreakDate !== today && m.lastStreakDate !== yesterday) {
+                        mStreak = 0;
+                    }
+
+                    let rankDisplay = `#${rank}`;
+                    let rankClass = '';
+                    if (rank === 1) { rankDisplay = '🥇'; rankClass = 'rank-1'; }
+                    else if (rank === 2) { rankDisplay = '🥈'; rankClass = 'rank-2'; }
+                    else if (rank === 3) { rankDisplay = '🥉'; rankClass = 'rank-3'; }
+
+                    let motivationMsg = '';
+                    if (rank === 1) {
+                        motivationMsg = '🔥 عاش يا بطل! اقرأ كمان صفحتين عشان تفضل ثابت في الصدارة 👑';
+                    } else if (rank === 2 || rank === 3) {
+                        const diff = topPages - totalP;
+                        if (diff === 0) {
+                            motivationMsg = '⚡ متعادل مع المركز الأول! صفحة واحدة وتاخد الصدارة!';
+                        } else {
+                            const pagesWord = formatArabicCount(diff, 'صفحة', 'صفحتين', 'صفحات', 'صفحة');
+                            motivationMsg = `💪 هانت! فاضلك ${pagesWord} وتبقى أنت اللي في الصدارة!`;
+                        }
+                    } else {
+                        const niceMsgs = [
+                            '🌟 عاش استمر، خطوة بخطوة هتوصل!',
+                            '✨ كل صفحة بتفرق، كمل وربنا يباركلك!',
+                            '🚀 بداية قوية، شد حيلك واستمر!'
+                        ];
+                        motivationMsg = niceMsgs[idx % niceMsgs.length];
+                    }
+
+                    const isCreator = m.id === groupData.createdBy;
+                    const canRemoveThisMember = isCurrentUserAdmin && !isCreator;
+                    const avatar = m.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f766e&color=fff`;
+                    const lbRow = document.createElement('div');
+                    lbRow.className = `lb-row ${rankClass}`;
+                    lbRow.innerHTML = `
+                        <div class="lb-rank-badge">${rankDisplay}</div>
+                        <div class="lb-user-info">
+                            <img src="${avatar}" alt="${escapeHtml(m.name)}">
+                            <div class="lb-details">
+                                <div class="lb-name">
+                                    ${escapeHtml(m.name)} ${isCreator ? '<span style="font-size:0.72rem; color:var(--primary);">(المشرف)</span>' : ''}
+                                </div>
+                                <div class="lb-progress-text">${progressText}</div>
+                                <div class="lb-mini-bar">
+                                    <div class="lb-mini-fill" style="width: ${cyclePct}%;"></div>
+                                </div>
+                                <div class="lb-motivation">${motivationMsg}</div>
+                            </div>
+                        </div>
+                        <div class="lb-right-col">
+                            <span class="status-pill ${mDoneToday ? 'pill-done' : 'pill-pending'}">
+                                ${mDoneToday ? 'أتم اليوم ✅' : `${mTodayPages}/${mGoal} ص ⏳`}
+                            </span>
+                            <span class="lb-sub-stat">🔥 ${mStreak} يوم • ${totalP} ص</span>
+                            ${canRemoveThisMember ? `<button type="button" class="btn-remove-member" title="إزالة هذا العضو من المجموعة">إزالة ✖</button>` : ''}
+                        </div>
+                    `;
+
+                    if (canRemoveThisMember) {
+                        const removeBtn = lbRow.querySelector('.btn-remove-member');
+                        removeBtn.addEventListener('click', () => removeMemberFromGroup(groupId, m.id, m.name, removeBtn));
+                    }
+
+                    leaderboardEl.appendChild(lbRow);
+                });
+
+                let currentGroupStreak = groupData.groupStreak || 0;
+                let streakBrokenByNames = groupData.streakBrokenBy || [];
+                let streakBrokenByUids = groupData.streakBrokenByUids || [];
+
+                const wasStreakBroken = groupData.lastGroupStreakDate !== today && groupData.lastGroupStreakDate !== yesterday && groupData.lastGroupStreakDate !== "";
+
+                if (wasStreakBroken) {
+                    const slackers = membersArray.filter(m => {
+                        const metYesterday = (m.lastStreakDate === yesterday) || (m.lastStreakDate === today);
+                        return !metYesterday;
+                    });
+
+                    currentGroupStreak = 0;
+                    streakBrokenByNames = slackers.map(s => s.name);
+                    streakBrokenByUids = slackers.map(s => s.id);
+
+                    if (groupData.groupStreak !== 0 || (groupData.streakBrokenBy || []).length === 0) {
+                        await updateDoc(groupRef, {
+                            groupStreak: 0,
+                            streakBrokenBy: streakBrokenByNames,
+                            streakBrokenByUids: streakBrokenByUids
+                        });
+                    }
+                }
+
+                if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
+                    const newGroupStreak = (groupData.lastGroupStreakDate === yesterday) ? (currentGroupStreak + 1) : 1;
+                    currentGroupStreak = newGroupStreak;
+                    streakBrokenByNames = [];
+                    streakBrokenByUids = [];
+                    await updateDoc(groupRef, {
+                        groupStreak: newGroupStreak,
+                        lastGroupStreakDate: today,
+                        streakBrokenBy: [],
+                        streakBrokenByUids: []
+                    });
+                }
+
+                const banner = document.getElementById('group-streak-banner');
+                const subText = document.getElementById('group-streak-sub');
+                document.getElementById('group-streak-count').textContent = `${currentGroupStreak} يوم`;
+
+                if (allMembersDoneToday && memberCount > 0) {
+                    banner.classList.add('active-today');
+                    banner.style.background = '';
+                    banner.style.borderColor = '';
+                    subText.innerHTML = "عاش! جميع أعضاء المجموعة أتموا ورد اليوم 🎉";
+                } else if (currentGroupStreak === 0 && streakBrokenByNames.length > 0) {
+                    banner.classList.remove('active-today');
+                    banner.style.background = '#fef2f2';
+                    banner.style.borderColor = '#f87171';
+
+                    const amISlacker = streakBrokenByUids.includes(currentUser.uid);
+                    if (amISlacker) {
+                        subText.innerHTML = `<strong style="color:#b91c1c;">🚨 الستريك باظ بسببك!</strong> شد حيلك النهارده وصالح الجروب بقراءة وردك 😅`;
+                    } else {
+                        const namesStr = streakBrokenByNames.map(n => `<strong>${escapeHtml(n)}</strong>`).join(' و ');
+                        subText.innerHTML = `<strong style="color:#b91c1c;">🚨 الستريك باظ بسبب ${namesStr}!</strong> هتسكتوا له ولا إيه؟ 😂`;
+                    }
+                } else {
+                    banner.classList.remove('active-today');
+                    banner.style.background = '';
+                    banner.style.borderColor = '';
+                    subText.textContent = "في انتظار إتمام باقي الأعضاء لورد اليوم لاستمرار الستريك";
+                }
+            });
+        });
+
+        const feedQuery = query(
+            collection(db, "achievements"),
+            where("groupId", "==", groupId),
+            limit(30)
+        );
+
+        unsubscribeFeed = onSnapshot(feedQuery, (snapshot) => {
+            const listEl = document.getElementById('achievements-list');
+            if (snapshot.empty) {
+                listEl.innerHTML = '<div class="loader">لا توجد قراءات مسجلة في هذه المجموعة بعد!</div>';
+                return;
+            }
+
+            const docsList = [];
+            snapshot.forEach(d => docsList.push({ id: d.id, ...d.data() }));
+            docsList.sort((a, b) => {
+                const tA = a.createdAt ? a.createdAt.toMillis() : Date.now();
+                const tB = b.createdAt ? b.createdAt.toMillis() : Date.now();
+                return tB - tA;
+            });
+
+            listEl.innerHTML = '';
+            docsList.forEach((data) => {
+                const avatar = data.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name)}&background=0f766e&color=fff`;
+                let timeString = 'الآن';
+                if (data.createdAt && data.createdAt.toDate) {
+                    const date = data.createdAt.toDate();
+                    timeString = date.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) + ' - ' + date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+                }
+
+                const isOwner = currentUser && data.uid === currentUser.uid;
+                const item = document.createElement('div');
+                item.className = 'achievement-item';
+                item.innerHTML = `
+                    <img src="${avatar}" alt="${escapeHtml(data.name)}">
+                    <div class="achievement-content">
+                        <div class="achievement-top">
+                            <span class="achievement-name">${escapeHtml(data.name)}</span>
+                            <span class="achievement-time">${timeString}</span>
+                        </div>
+                        <div class="achievement-bottom-row">
+                            <div class="achievement-amount">📖 قرأ ${formatQuranProgress(data.pages)}</div>
+                            ${isOwner ? `<button type="button" class="btn-delete-reading" title="حذف هذه القراءة وتصحيح الرصيد">🗑️ حذف</button>` : ''}
+                        </div>
+                        ${data.note ? `<div class="achievement-note">"${escapeHtml(data.note)}"</div>` : ''}
+                    </div>
+                `;
+
+                if (isOwner) {
+                    const delBtn = item.querySelector('.btn-delete-reading');
+                    delBtn.addEventListener('click', () => deleteSingleReading(data.id, data, delBtn));
+                }
+
+                listEl.appendChild(item);
+            });
+        }, (err) => {
+            console.error("Feed Error:", err);
+            document.getElementById('achievements-list').innerHTML = `<div class="status-msg status-error">حدث خطأ في تحميل القراءات: ${err.message}</div>`;
+        });
+    }
+
+    document.getElementById('achievement-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser || !userProfile) return;
+
+        const pagesAdded = parseInt(document.getElementById('pages-input').value, 10);
+        const noteText = document.getElementById('note-input').value.trim();
+        const submitBtn = document.getElementById('submit-btn');
+        const formStatus = document.getElementById('form-status');
+
+        if (!pagesAdded || pagesAdded < 1) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "جاري الحفظ...";
+        formStatus.classList.add('hidden');
+
+        try {
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+
+            const prevTodayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
+            const newTodayPages = prevTodayPages + pagesAdded;
+            const goal = userProfile.dailyGoal || 2;
+
+            let newStreak = userProfile.personalStreak || 0;
+            if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) {
+                newStreak = 0;
+            }
+
+            let newLastStreakDate = userProfile.lastStreakDate || "";
+
+            if (newTodayPages >= goal && newLastStreakDate !== today) {
+                newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
+                newLastStreakDate = today;
+            }
+
+            const newTotalPages = (userProfile.totalPages || 0) + pagesAdded;
+
+            await updateDoc(doc(db, "users", currentUser.uid), {
+                todayDate: today,
+                todayPages: newTodayPages,
+                personalStreak: newStreak,
+                lastStreakDate: newLastStreakDate,
+                totalPages: increment(pagesAdded)
+            });
+
+            const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+            const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+            for (const gId of targetGroups) {
+                await addDoc(collection(db, "achievements"), {
+                    uid: currentUser.uid,
+                    groupId: gId,
+                    batchId: batchId,
+                    name: userProfile.name,
+                    photoURL: userProfile.photoURL || '',
+                    pages: pagesAdded,
+                    note: noteText,
+                    createdAt: serverTimestamp()
+                });
+            }
+
+            document.getElementById('pages-input').value = '';
+            document.getElementById('note-input').value = '';
+            
+            const progressMsg = formatQuranProgress(newTotalPages);
+            formStatus.textContent = newTodayPages >= goal 
+                ? `تقبل الله! أتممت ورد اليوم 🔥 رصيدك الآن: ${progressMsg}` 
+                : `تم حفظ ${formatQuranProgress(pagesAdded)}! رصيدك الآن: ${progressMsg}`;
+            formStatus.className = "status-msg status-success";
+            formStatus.classList.remove('hidden');
+            setTimeout(() => formStatus.classList.add('hidden'), 4500);
+
+        } catch (error) {
+            formStatus.textContent = "خطأ في الحفظ: " + error.message;
+            formStatus.className = "status-msg status-error";
+            formStatus.classList.remove('hidden');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "حفظ القراءة ✨";
+        }
+    });
+
+    document.getElementById('suggestion-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser || !userProfile) return;
+
+        const inputEl = document.getElementById('suggestion-input');
+        const text = inputEl.value.trim();
+        const btn = document.getElementById('suggestion-submit-btn');
+        const statusEl = document.getElementById('suggestion-status');
+
+        if (!text) return;
+
+        btn.disabled = true;
+        btn.textContent = "جاري الإرسال...";
+        statusEl.classList.add('hidden');
+
+        try {
+            await addDoc(collection(db, "suggestions"), {
+                uid: currentUser.uid,
+                name: userProfile.name,
+                username: userProfile.username,
+                text: text,
+                createdAt: serverTimestamp()
+            });
+
+            inputEl.value = '';
+            statusEl.textContent = "شكراً لك! تم إرسال اقتراحك بنجاح 🤍";
+            statusEl.className = "status-msg status-success";
+            statusEl.classList.remove('hidden');
+            setTimeout(() => statusEl.classList.add('hidden'), 4000);
+        } catch (err) {
+            statusEl.textContent = "حدث خطأ أثناء الإرسال: " + err.message;
+            statusEl.className = "status-msg status-error";
+            statusEl.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "إرسال الاقتراح 📩";
+        }
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // أذكار الأيام العادية
+    const azkarList = [
+        "لا حول ولا قوة إلا بالله العلي العظيم 🌿",
+        "سبحان الله وبحمده، سبحان الله العظيم ✨",
+        "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه 💧",
+        "لا إله إلا أنت سبحانك إني كنت من الظالمين 🌙",
+        "اللهم صلِّ وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين 🕌",
+        "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر 🌸",
+        "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير ☀️",
+        "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم 🍃",
+        "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين 🤲",
+        "اللهم إنك عفو تحب العفو فاعفُ عني 🤍"
+    ];
+
+    // أذكار يوم الجمعة (تركيز أكثر على الصلاة على النبي ﷺ)
+    const fridayAzkarList = [
+        "النهاردة الجمعة، صلِّ على النبي ﷺ 🕌",
+        "اللهم صلِّ وسلم وبارك على نبينا محمد عدد ما ذكره الذاكرون 🌿",
+        "أكثر من الصلاة على النبي ﷺ في يوم الجمعة: اللهم صلِّ على محمد وعلى آل محمد ✨",
+        "النهاردة الجمعة! لا تنسَ الصلاة على الحبيب المصطفى ﷺ 🤍",
+        "اللهم صلِّ صلاةً كاملةً وسلِّم سلاماً تاماً على سيدنا محمد 🌙",
+        "لا حول ولا قوة إلا بالله العلي العظيم 🍃",
+        "النهاردة الجمعة، صلِّ على النبي ﷺ واقرأ سورة الكهف 📖"
+    ];
+
+    let zikrIndex = 0;
+    let zikrHideTimeout = null;
+    const zikrToast = document.getElementById('zikr-toast');
+    const zikrTagEl = document.getElementById('zikr-tag');
+    const zikrTextEl = document.getElementById('zikr-text');
+
+    function showZikrToast() {
+        if (isTodayFriday()) {
+            zikrTagEl.textContent = "🕌 جمعة مباركة • أكثر من الصلاة على النبي";
+            zikrTextEl.textContent = fridayAzkarList[zikrIndex % fridayAzkarList.length];
+        } else {
+            zikrTagEl.textContent = "اذكر الله يذكرك";
+            zikrTextEl.textContent = azkarList[zikrIndex % azkarList.length];
+        }
+        zikrIndex++;
+
+        zikrToast.classList.add('show');
+
+        if (zikrHideTimeout) clearTimeout(zikrHideTimeout);
+        zikrHideTimeout = setTimeout(() => {
+            zikrToast.classList.remove('show');
+        }, 7000);
+    }
+
+    function hideZikrToast() {
+        zikrToast.classList.remove('show');
+        if (zikrHideTimeout) clearTimeout(zikrHideTimeout);
+    }
+
+    document.getElementById('zikr-close-btn').addEventListener('click', hideZikrToast);
+    document.getElementById('zikr-toast-body').addEventListener('click', hideZikrToast);
+
+    setInterval(showZikrToast, 60000);
+</script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+    }
+</script>
+
+</body>
+</html>

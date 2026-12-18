@@ -1226,7 +1226,8 @@
         sessionStorage.setItem('dismissedKahfPopup_' + getKahfCycleId(), '1');
     });
 
-    // --- ميزة المزامنة التلقائية أوفلاين ---
+    // --- ميزة المزامنة التلقائية أوفلاين (آمنة بدون أي لوب) ---
+    let isSyncingOffline = false;
     function queueOfflineReading(pages, note) {
         const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
         queue.push({ pages, note, date: getTodayStr(), time: Date.now() });
@@ -1234,45 +1235,51 @@
     }
 
     async function syncOfflineReadings() {
-        if (!navigator.onLine || !currentUser || !userProfile) return;
+        if (isSyncingOffline || !navigator.onLine || !currentUser || !userProfile) return;
         const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
         if (queue.length === 0) return;
 
+        isSyncingOffline = true;
         localStorage.setItem('offlineReadingsQueue', '[]');
         let totalSynced = 0;
 
-        for (const item of queue) {
-            totalSynced += item.pages;
-            try {
-                const batchId = `${currentUser.uid}_offline_${item.time}`;
-                const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
-                for (const gId of targetGroups) {
-                    await addDoc(collection(db, "achievements"), {
-                        uid: currentUser.uid,
-                        groupId: gId,
-                        batchId: batchId,
-                        type: "reading",
-                        name: userProfile.name,
-                        photoURL: userProfile.photoURL || '',
-                        pages: item.pages,
-                        note: item.note || 'قراءة أوفلاين (تمت المزامنة)',
-                        createdAt: serverTimestamp()
-                    });
-                }
-            } catch (e) {}
-        }
+        try {
+            for (const item of queue) {
+                totalSynced += item.pages;
+                try {
+                    const batchId = `${currentUser.uid}_offline_${item.time}`;
+                    const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                    for (const gId of targetGroups) {
+                        await addDoc(collection(db, "achievements"), {
+                            uid: currentUser.uid,
+                            groupId: gId,
+                            batchId: batchId,
+                            type: "reading",
+                            name: userProfile.name,
+                            photoURL: userProfile.photoURL || '',
+                            pages: item.pages,
+                            note: item.note || 'قراءة أوفلاين (تمت المزامنة)',
+                            createdAt: serverTimestamp()
+                        });
+                    }
+                } catch (e) {}
+            }
 
-        if (totalSynced > 0) {
-            await updateDoc(doc(db, "users", currentUser.uid), {
-                totalPages: increment(totalSynced),
-                todayDate: getTodayStr(),
-                todayPages: increment(totalSynced)
-            });
-            alert(`✅ رجع النت! تمت مزامنة ${totalSynced} صفحة قرأتها أوفلاين وإضافتها لليدر بورد 🎉`);
+            if (totalSynced > 0) {
+                await updateDoc(doc(db, "users", currentUser.uid), {
+                    totalPages: increment(totalSynced),
+                    todayDate: getTodayStr(),
+                    todayPages: increment(totalSynced)
+                });
+                alert(`✅ رجع النت! تمت مزامنة ${totalSynced} صفحة قرأتها أوفلاين وإضافتها لليدر بورد 🎉`);
+            }
+        } finally {
+            isSyncingOffline = false;
         }
     }
 
     window.addEventListener('online', syncOfflineReadings);
+    setTimeout(syncOfflineReadings, 4000);
 
     // --- ميزة تحميل المصحف أوفلاين ---
     const QURAN_CACHE_NAME = 'sohbat-quran-pages-v1';
@@ -1331,38 +1338,43 @@
         if (user) {
             currentUser = user;
             const userRef = doc(db, "users", user.uid);
-            
+
+            if (unsubscribeUser) unsubscribeUser();
             unsubscribeUser = onSnapshot(userRef, async (docSnap) => {
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
-                if (!docSnap.exists() || !docSnap.data().username) {
+                // حماية صارمة: لا نكتب أبداً فوق حساب موجود بالفعل
+                if (!docSnap.exists()) {
                     if (isCreatingDefaultProfile) return;
                     isCreatingDefaultProfile = true;
 
                     try {
-                        const emailPrefix = (user.email ? user.email.split('@')[0] : 'reader')
-                            .toLowerCase().replace(/[^a-z0-9_]/g, '');
-                        const autoUsername = (emailPrefix.length >= 3 ? emailPrefix : 'quran') + '_' + Math.floor(100 + Math.random() * 900);
-                        const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'قارئ القرآن');
+                        const freshCheck = await getDoc(userRef);
+                        if (!freshCheck.exists()) {
+                            const emailPrefix = (user.email ? user.email.split('@')[0] : 'reader')
+                                .toLowerCase().replace(/[^a-z0-9_]/g, '');
+                            const autoUsername = (emailPrefix.length >= 3 ? emailPrefix : 'quran') + '_' + Math.floor(100 + Math.random() * 900);
+                            const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'قارئ القرآن');
 
-                        await setDoc(userRef, {
-                            uid: user.uid,
-                            name: defaultName,
-                            username: autoUsername,
-                            photoURL: user.photoURL || '',
-                            dailyGoal: 2,
-                            personalStreak: 0,
-                            lastStreakDate: "",
-                            lastKahfBonusDate: "",
-                            todayDate: getTodayStr(),
-                            todayPages: 0,
-                            totalPages: 0,
-                            bonusPoints: 0,
-                            lastReadPage: 1,
-                            groupIds: [],
-                            createdAt: serverTimestamp()
-                        }, { merge: true });
+                            await setDoc(userRef, {
+                                uid: user.uid,
+                                name: defaultName,
+                                username: autoUsername,
+                                photoURL: user.photoURL || '',
+                                dailyGoal: 2,
+                                personalStreak: 0,
+                                lastStreakDate: "",
+                                lastKahfBonusDate: "",
+                                todayDate: getTodayStr(),
+                                todayPages: 0,
+                                totalPages: 0,
+                                bonusPoints: 0,
+                                lastReadPage: 1,
+                                groupIds: [],
+                                createdAt: serverTimestamp()
+                            });
+                        }
                     } catch (e) {
                         console.error("Auto-profile error:", e);
                     } finally {
@@ -1402,12 +1414,12 @@
                 appSection.classList.remove('hidden');
                 renderUserDashboard();
                 updateFridayKahfUI();
-                syncOfflineReadings();
             }, (err) => {
                 loadingScreen.classList.add('hidden');
                 alert("تنبيه من قاعدة البيانات: " + err.message);
             });
 
+            if (unsubscribeUserGroups) unsubscribeUserGroups();
             const myGroupsQuery = query(collection(db, "groups"), where("members", "array-contains", user.uid));
             unsubscribeUserGroups = onSnapshot(myGroupsQuery, (snap) => {
                 userGroupsList = [];
@@ -2192,11 +2204,13 @@
     }
 
     function listenToGroup(groupId) {
-        if (unsubscribeGroup) unsubscribeGroup();
-        if (unsubscribeMembers) unsubscribeMembers();
-        if (unsubscribeFeed) unsubscribeFeed();
+        if (unsubscribeGroup) { unsubscribeGroup(); unsubscribeGroup = null; }
+        if (unsubscribeMembers) { unsubscribeMembers(); unsubscribeMembers = null; }
+        if (unsubscribeFeed) { unsubscribeFeed(); unsubscribeFeed = null; }
 
         const groupRef = doc(db, "groups", groupId);
+        let lastMembersKey = '';
+
         unsubscribeGroup = onSnapshot(groupRef, (gSnap) => {
             if (!gSnap.exists()) return;
             const groupData = gSnap.data();
@@ -2218,12 +2232,19 @@
             };
 
             const memberUids = groupData.members || [];
-            if (unsubscribeMembers) unsubscribeMembers();
             if (memberUids.length === 0) {
+                if (unsubscribeMembers) { unsubscribeMembers(); unsubscribeMembers = null; }
                 document.getElementById('group-leaderboard-list').innerHTML = '';
                 return;
             }
 
+            const newMembersKey = memberUids.slice(0, 30).slice().sort().join(',');
+            if (newMembersKey === lastMembersKey && unsubscribeMembers) {
+                return;
+            }
+            lastMembersKey = newMembersKey;
+
+            if (unsubscribeMembers) { unsubscribeMembers(); unsubscribeMembers = null; }
             const membersQuery = query(collection(db, "users"), where("uid", "in", memberUids.slice(0, 30)));
             unsubscribeMembers = onSnapshot(membersQuery, async (mSnap) => {
                 const leaderboardEl = document.getElementById('group-leaderboard-list');
@@ -2328,30 +2349,15 @@
                 let streakBrokenByNames = groupData.streakBrokenBy || [];
                 let streakBrokenByUids = groupData.streakBrokenByUids || [];
 
-                // 1. نطلع كل الأعضاء اللي مخلصوش ورد إمبارح ولا النهارده (بما فيهم اللي مقراش ولا يوم)
                 const slackers = membersArray.filter(m =>
                     m.lastStreakDate !== yesterday && m.lastStreakDate !== today
                 );
 
-                // 2. لو في أي عضو مقصر، نصفر الستريك الجماعي فوراً ونسجل أسماء المقصرين
                 if (memberCount > 0 && slackers.length > 0) {
                     currentGroupStreak = 0;
                     streakBrokenByNames = slackers.map(s => s.name);
                     streakBrokenByUids = slackers.map(s => s.id);
-
-                    const prevUidsStr = (groupData.streakBrokenByUids || []).slice().sort().join(',');
-                    const newUidsStr = streakBrokenByUids.slice().sort().join(',');
-                    if (groupData.groupStreak !== 0 || prevUidsStr !== newUidsStr) {
-                        await updateDoc(groupRef, {
-                            groupStreak: 0,
-                            streakBrokenBy: streakBrokenByNames,
-                            streakBrokenByUids: streakBrokenByUids
-                        });
-                    }
-                }
-
-                // 3. لو كل الأعضاء خلصوا ورد النهارده
-                if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
+                } else if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
                     currentGroupStreak = (groupData.lastGroupStreakDate === yesterday && slackers.length === 0) ? (currentGroupStreak + 1) : 1;
                     streakBrokenByNames = [];
                     streakBrokenByUids = [];
@@ -2363,7 +2369,6 @@
                     });
                 }
 
-                // 4. تحديث شكل كارت الستريك الجماعي والرسالة
                 const banner = document.getElementById('group-streak-banner');
                 const subText = document.getElementById('group-streak-sub');
                 const countEl = document.getElementById('group-streak-count');

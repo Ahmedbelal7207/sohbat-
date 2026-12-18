@@ -138,6 +138,73 @@
         .kahf-popup-card p { font-size: 0.96rem; color: #92400e; font-weight: 700; line-height: 1.6; margin-bottom: 18px; }
         .kahf-popup-actions { display: flex; flex-direction: column; gap: 10px; }
 
+        .quran-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 10002;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .quran-menu-card {
+            background: #ffffff;
+            border: 2px solid #0f766e;
+            border-radius: 20px;
+            padding: 22px 18px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+        }
+        .quran-menu-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .quran-menu-option {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .quran-menu-option label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .quran-menu-row {
+            display: flex;
+            gap: 8px;
+        }
+        .quran-menu-row input,
+        .quran-menu-row select {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            font-family: 'Cairo', sans-serif;
+            background: #fff;
+            outline: none;
+        }
+        .quran-menu-row button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
         .invite-welcome-badge {
             background: #ecfdf5;
             border: 1.5px solid #6ee7b7;
@@ -506,7 +573,6 @@
     </div>
 
     <div id="app-section" class="hidden">
-        <!-- بانر يوم الجمعة وسورة الكهف -->
         <div id="kahf-friday-banner" class="kahf-friday-banner hidden">
             <div class="kahf-banner-text">
                 <h3 id="kahf-banner-title">🕌 جمعة مباركة! تحدي سورة الكهف</h3>
@@ -731,6 +797,35 @@
     </div>
 </div>
 
+<!-- قائمة اختيار طريقة فتح المصحف -->
+<div id="quran-open-menu-modal" class="quran-menu-overlay hidden" role="dialog" aria-modal="true">
+    <div class="quran-menu-card">
+        <h3>📖 تحب تفتح المصحف على إيه؟</h3>
+
+        <button type="button" id="menu-open-bookmark-btn" class="btn-submit" style="margin-bottom: 12px;">
+            🔖 المتابعة من علامتي (ص <span id="menu-bookmark-page">1</span>)
+        </button>
+
+        <div class="quran-menu-option">
+            <label for="menu-page-input">📄 الانتقال إلى صفحة معينة (1 - 604)</label>
+            <div class="quran-menu-row">
+                <input type="number" id="menu-page-input" min="1" max="604" placeholder="اكتب رقم الصفحة">
+                <button type="button" id="menu-open-page-btn">فتح</button>
+            </div>
+        </div>
+
+        <div class="quran-menu-option">
+            <label for="menu-surah-select">📚 اختيار سورة</label>
+            <div class="quran-menu-row">
+                <select id="menu-surah-select"></select>
+                <button type="button" id="menu-open-surah-btn">فتح</button>
+            </div>
+        </div>
+
+        <button type="button" id="menu-close-btn" class="btn-secondary" style="margin-top: 4px;">إلغاء</button>
+    </div>
+</div>
+
 <div id="quran-reader-modal" class="quran-modal hidden" role="dialog" aria-modal="true" aria-label="المصحف التفاعلي">
     <div class="quran-modal-inner">
         <div class="quran-modal-header">
@@ -812,7 +907,6 @@
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    // ثوابت سورة الكهف ليوم الجمعة (بونص نقط فقط)
     const KAHF_START_PAGE = 293;
     const KAHF_END_PAGE = 304;
     const KAHF_BONUS_POINTS = 12;
@@ -934,6 +1028,32 @@
     let isKahfMode = false;
     const quranPageCache = new Map();
 
+    const SURAHS_START_PAGES = [
+        [1,"الفاتحة",1],[2,"البقرة",2],[3,"آل عمران",50],[4,"النساء",77],[5,"المائدة",106],
+        [6,"الأنعام",128],[7,"الأعراف",151],[8,"الأنفال",177],[9,"التوبة",187],[10,"يونس",208],
+        [11,"هود",221],[12,"يوسف",235],[13,"الرعد",249],[14,"إبراهيم",255],[15,"الحجر",262],
+        [16,"النحل",267],[17,"الإسراء",282],[18,"الكهف",293],[19,"مريم",305],[20,"طه",312],
+        [21,"الأنبياء",322],[22,"الحج",332],[23,"المؤمنون",342],[24,"النور",350],[25,"الفرقان",359],
+        [26,"الشعراء",367],[27,"النمل",377],[28,"القصص",385],[29,"العنكبوت",396],[30,"الروم",404],
+        [31,"لقمان",411],[32,"السجدة",415],[33,"الأحزاب",418],[34,"سبأ",428],[35,"فاطر",434],
+        [36,"يس",440],[37,"الصافات",446],[38,"ص",453],[39,"الزمر",458],[40,"غافر",467],
+        [41,"فصلت",477],[42,"الشورى",483],[43,"الزخرف",489],[44,"الدخان",496],[45,"الجاثية",499],
+        [46,"الأحقاف",502],[47,"محمد",507],[48,"الفتح",511],[49,"الحجرات",515],[50,"ق",518],
+        [51,"الذاريات",520],[52,"الطور",523],[53,"النجم",526],[54,"القمر",528],[55,"الرحمن",531],
+        [56,"الواقعة",534],[57,"الحديد",537],[58,"المجادلة",542],[59,"الحشر",545],[60,"الممتحنة",549],
+        [61,"الصف",551],[62,"الجمعة",553],[63,"المنافقون",554],[64,"التغابن",556],[65,"الطلاق",558],
+        [66,"التحريم",560],[67,"الملك",562],[68,"القلم",564],[69,"الحاقة",566],[70,"المعارج",568],
+        [71,"نوح",570],[72,"الجن",572],[73,"المزمل",574],[74,"المدثر",575],[75,"القيامة",577],
+        [76,"الإنسان",578],[77,"المرسلات",580],[78,"النبأ",582],[79,"النازعات",583],[80,"عبس",585],
+        [81,"التكوير",586],[82,"الانفطار",587],[83,"المطففين",587],[84,"الانشقاق",589],[85,"البروج",590],
+        [86,"الطارق",591],[87,"الأعلى",591],[88,"الغاشية",592],[89,"الفجر",593],[90,"البلد",594],
+        [91,"الشمس",595],[92,"الليل",595],[93,"الضحى",596],[94,"الشرح",596],[95,"التين",597],
+        [96,"العلق",597],[97,"القدر",598],[98,"البينة",598],[99,"الزلزلة",599],[100,"العاديات",599],
+        [101,"القارعة",600],[102,"التكاثر",600],[103,"العصر",601],[104,"الهمزة",601],[105,"الفيل",601],
+        [106,"قريش",602],[107,"الماعون",602],[108,"الكوثر",602],[109,"الكافرون",603],[110,"النصر",603],
+        [111,"المسد",603],[112,"الإخلاص",604],[113,"الفلق",604],[114,"الناس",604]
+    ];
+
     const loadingScreen = document.getElementById('loading-screen');
     const authSection = document.getElementById('auth-section');
     const appSection = document.getElementById('app-section');
@@ -977,13 +1097,7 @@
 
     function openSurahKahfReader() {
         document.getElementById('kahf-popup-modal').classList.add('hidden');
-        isKahfMode = true;
-        sessionReadPages = 0;
-        sessionStartPage = KAHF_START_PAGE;
-        updateSessionBar();
-        quranModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        loadQuranPage(KAHF_START_PAGE);
+        openQuranAtPage(KAHF_START_PAGE, true);
     }
 
     document.getElementById('kahf-banner-btn').addEventListener('click', (e) => {
@@ -1264,11 +1378,67 @@
     }
 
     const quranModal = document.getElementById('quran-reader-modal');
+    const quranOpenMenuModal = document.getElementById('quran-open-menu-modal');
+    const menuSurahSelect = document.getElementById('menu-surah-select');
     const quranPageContent = document.getElementById('quran-page-content');
     const readerPageNumEl = document.getElementById('reader-page-num');
     const readerSurahTitleEl = document.getElementById('reader-surah-title');
     const sessionBarEl = document.getElementById('quran-session-bar');
     const markReadNextBtn = document.getElementById('mark-read-next-btn');
+
+    SURAHS_START_PAGES.forEach(([num, name, page]) => {
+        const opt = document.createElement('option');
+        opt.value = page;
+        opt.textContent = `${num}. سورة ${name} (ص ${page})`;
+        menuSurahSelect.appendChild(opt);
+    });
+
+    function openQuranAtPage(pageNum, kahfModeFlag = false) {
+        const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+        quranOpenMenuModal.classList.add('hidden');
+        isKahfMode = kahfModeFlag;
+        sessionReadPages = 0;
+        sessionStartPage = safePage;
+        updateSessionBar();
+        quranModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        loadQuranPage(safePage);
+    }
+
+    document.getElementById('open-quran-btn').addEventListener('click', () => {
+        const savedPage = (userProfile && userProfile.lastReadPage)
+            ? userProfile.lastReadPage
+            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
+        document.getElementById('menu-bookmark-page').textContent = savedPage;
+        document.getElementById('menu-page-input').value = '';
+        quranOpenMenuModal.classList.remove('hidden');
+    });
+
+    document.getElementById('menu-open-bookmark-btn').addEventListener('click', () => {
+        const savedPage = (userProfile && userProfile.lastReadPage)
+            ? userProfile.lastReadPage
+            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
+        openQuranAtPage(savedPage, false);
+    });
+
+    document.getElementById('menu-open-page-btn').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('menu-page-input').value, 10);
+        if (!val || val < 1 || val > QURAN_TOTAL_PAGES) {
+            alert("من فضلك اكتب رقم صفحة صحيح من 1 إلى 604.");
+            return;
+        }
+        openQuranAtPage(val, false);
+    });
+
+    document.getElementById('menu-open-surah-btn').addEventListener('click', () => {
+        const startPage = parseInt(menuSurahSelect.value, 10);
+        const isKahfSelected = (startPage === KAHF_START_PAGE && isTodayFriday());
+        openQuranAtPage(startPage, isKahfSelected);
+    });
+
+    document.getElementById('menu-close-btn').addEventListener('click', () => {
+        quranOpenMenuModal.classList.add('hidden');
+    });
 
     function updateSessionBar() {
         if (sessionReadPages > 0) {
@@ -1343,19 +1513,6 @@
 
         quranPageContent.innerHTML = html;
     }
-
-    document.getElementById('open-quran-btn').addEventListener('click', () => {
-        const savedPage = (userProfile && userProfile.lastReadPage)
-            ? userProfile.lastReadPage
-            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
-        isKahfMode = false;
-        sessionReadPages = 0;
-        sessionStartPage = savedPage;
-        updateSessionBar();
-        quranModal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        loadQuranPage(savedPage);
-    });
 
     async function closeQuranModal() {
         const wasKahfMode = isKahfMode;
@@ -1877,7 +2034,6 @@
                     if (mTodayPages < (m.dailyGoal || 2)) allMembersDoneToday = false;
                 });
 
-                // الترتيب بالنقط (صفحة = نقطة + نقاط البونص)
                 membersArray.sort((a, b) => b.totalPoints - a.totalPoints);
                 const topPoints = membersArray.length > 0 ? membersArray[0].totalPoints : 0;
 

@@ -898,8 +898,105 @@
     const KAHF_END_PAGE = 304;
     const KAHF_BONUS_POINTS = 12;
 
+    // أوقات المغرب الافتراضية (توقيت دمياط/مصر) كاحتياطي سريع لحين الجلب من الـ API
+    let maghribTimeCache = {
+        thu: { h: 17, m: 0 },
+        fri: { h: 17, m: 0 }
+    };
+
+    function parseHHMM(timeStr) {
+        if (!timeStr) return { h: 17, m: 0 };
+        const clean = String(timeStr).split(' ')[0];
+        const [h, m] = clean.split(':').map(n => parseInt(n, 10));
+        return { h: isNaN(h) ? 17 : h, m: isNaN(m) ? 0 : m };
+    }
+
+    function getMaghribDateFor(baseDate, hm) {
+        const d = new Date(baseDate);
+        d.setHours(hm.h, hm.m, 0, 0);
+        return d;
+    }
+
+    // حساب مفتاح "دورة الجمعة" الحالية (من مغرب الخميس إلى مغرب الجمعة)
+    function getCurrentFridayCycleKey() {
+        const now = new Date();
+        const day = now.getDay(); // 4 = الخميس, 5 = الجمعة
+
+        if (day === 4) {
+            const thuMaghrib = getMaghribDateFor(now, maghribTimeCache.thu);
+            if (now >= thuMaghrib) {
+                const fri = new Date(now);
+                fri.setDate(fri.getDate() + 1);
+                return formatDateToStr(fri);
+            }
+        } else if (day === 5) {
+            const friMaghrib = getMaghribDateFor(now, maghribTimeCache.fri);
+            if (now < friMaghrib) {
+                return formatDateToStr(now);
+            }
+        }
+        return "";
+    }
+
     function isTodayFriday() {
-        return new Date().getDay() === 5;
+        return getCurrentFridayCycleKey() !== "";
+    }
+
+    function getKahfCycleId() {
+        return getCurrentFridayCycleKey() || getTodayStr();
+    }
+
+    async function loadMaghribTimes() {
+        const todayKey = getTodayStr();
+        const saved = localStorage.getItem('sohbatMaghribCache');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (parsed.fetchedDate === todayKey && parsed.thu && parsed.fri) {
+                    maghribTimeCache.thu = parsed.thu;
+                    maghribTimeCache.fri = parsed.fri;
+                    updateFridayKahfUI();
+                    return;
+                }
+            } catch (e) {}
+        }
+
+        try {
+            const now = new Date();
+            const day = now.getDay();
+            const thuDate = new Date(now);
+            const friDate = new Date(now);
+
+            const diffToThu = (4 - day + 7) % 7;
+            if (day === 5) {
+                thuDate.setDate(now.getDate() - 1);
+                friDate.setDate(now.getDate());
+            } else {
+                thuDate.setDate(now.getDate() + diffToThu);
+                friDate.setDate(thuDate.getDate() + 1);
+            }
+
+            const fmtApi = (d) => `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+            const fetchCity = async (d) => {
+                const url = `https://api.aladhan.com/v1/timingsByCity/${fmtApi(d)}?city=Damietta&country=Egypt&method=5`;
+                const res = await fetch(url);
+                const json = await res.json();
+                return parseHHMM(json?.data?.timings?.Maghrib);
+            };
+
+            const [thuHM, friHM] = await Promise.all([fetchCity(thuDate), fetchCity(friDate)]);
+            maghribTimeCache.thu = thuHM;
+            maghribTimeCache.fri = friHM;
+
+            localStorage.setItem('sohbatMaghribCache', JSON.stringify({
+                fetchedDate: todayKey,
+                thu: thuHM,
+                fri: friHM
+            }));
+            updateFridayKahfUI();
+        } catch (err) {
+            console.warn("Maghrib API fallback used:", err);
+        }
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1057,8 +1154,8 @@
             return;
         }
 
-        const today = getTodayStr();
-        const gotBonusToday = userProfile.lastKahfBonusDate === today;
+        const cycleId = getKahfCycleId();
+        const gotBonusToday = userProfile.lastKahfBonusDate === cycleId;
 
         banner.classList.remove('hidden');
 
@@ -1074,12 +1171,14 @@
             subEl.textContent = "اقرأ سورة الكهف اليوم (12 ص) واحصل على +12 نقطة بونص إضافية (إجمالي 24 نقطة في الليدر بورد)!";
             btnEl.style.display = "inline-block";
 
-            if (!hasShownKahfPopupThisSession && !sessionStorage.getItem('dismissedKahfPopup_' + today)) {
+            if (!hasShownKahfPopupThisSession && !sessionStorage.getItem('dismissedKahfPopup_' + cycleId)) {
                 hasShownKahfPopupThisSession = true;
                 popup.classList.remove('hidden');
             }
         }
     }
+
+    loadMaghribTimes();
 
     function openSurahKahfReader() {
         document.getElementById('kahf-popup-modal').classList.add('hidden');
@@ -1091,14 +1190,14 @@
         openSurahKahfReader();
     });
     document.getElementById('kahf-friday-banner').addEventListener('click', () => {
-        if (userProfile && userProfile.lastKahfBonusDate !== getTodayStr()) {
+        if (userProfile && userProfile.lastKahfBonusDate !== getKahfCycleId()) {
             openSurahKahfReader();
         }
     });
     document.getElementById('popup-open-kahf-btn').addEventListener('click', openSurahKahfReader);
     document.getElementById('popup-close-kahf-btn').addEventListener('click', () => {
         document.getElementById('kahf-popup-modal').classList.add('hidden');
-        sessionStorage.setItem('dismissedKahfPopup_' + getTodayStr(), '1');
+        sessionStorage.setItem('dismissedKahfPopup_' + getKahfCycleId(), '1');
     });
 
     onAuthStateChanged(auth, async (user) => {
@@ -1447,7 +1546,6 @@
         document.getElementById('jump-page-input').value = '';
         quranPageContent.scrollTop = 0;
 
-        // تحديث اسم السورة في الهيدر
         let currentSurahName = "المصحف الشريف";
         for (let i = SURAHS_START_PAGES.length - 1; i >= 0; i--) {
             if (safePage >= SURAHS_START_PAGES[i][2]) {
@@ -1457,8 +1555,7 @@
         }
         readerSurahTitleEl.textContent = currentSurahName;
 
-        // زرار بونص الكهف
-        if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getTodayStr()) {
+        if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getKahfCycleId()) {
             markReadNextBtn.textContent = "✅ أتممت سورة الكهف! استلم +12 نقطة بونص 🎉";
             markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
         } else {
@@ -1467,9 +1564,7 @@
         }
 
         const paddedPage = String(safePage).padStart(3, '0');
-        // المصدر الأساسي: مصحف المدينة (جامعة الملك سعود)
         const primaryUrl = `https://quran.ksu.edu.sa/png_big/${safePage}.png`;
-        // المصدر البديل في حالة تعذر الأول
         const fallbackUrl = `https://android.quran.com/data/width_1024/page${paddedPage}.png`;
 
         quranPageContent.style.padding = "6px";
@@ -1557,8 +1652,9 @@
         const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
         const today = getTodayStr();
         const yesterday = getYesterdayStr();
+        const kahfCycleId = getKahfCycleId();
 
-        const earnedKahfBonusNow = (isKahfMode || isTodayFriday()) && readerCurrentPage === KAHF_END_PAGE && userProfile.lastKahfBonusDate !== today;
+        const earnedKahfBonusNow = (isKahfMode || isTodayFriday()) && readerCurrentPage === KAHF_END_PAGE && userProfile.lastKahfBonusDate !== kahfCycleId;
 
         try {
             const prevTodayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
@@ -1588,7 +1684,7 @@
             }
 
             if (earnedKahfBonusNow) {
-                updates.lastKahfBonusDate = today;
+                updates.lastKahfBonusDate = kahfCycleId;
                 updates.bonusPoints = increment(KAHF_BONUS_POINTS);
             }
 

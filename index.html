@@ -3,7 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صحبة قرآن - متابعة الورد اليومي</title>
+
+    <!-- العنوان اللي بيظهر باللون الأزرق في جوجل -->
+    <title>صحبة قرآن | موقع تختيم قرآن جماعي بسهولة ومنافسة مع الأصحاب</title>
+
+    <!-- الوصف اللي بيظهر تحت العنوان في جوجل -->
+    <meta name="description" content="موقع صحبة قرآن يتيح لك تختيم القرآن الكريم بسهولة جماعياً مع أصحابك، مع نظام منافسة يومية، ستريك جماعي، وليدر بورد لمتابعة وردك اليومي وختم المصحف." />
+
+    <!-- كلمات مفتاحية -->
+    <meta name="keywords" content="تختيم قرآن, تختيم قران بسهولة, تختيم قران جماعي مع اصحاب, موقع تختيم قرآن, تختيم قرآن جماعي, منافس, منافسة في قراءة القرآن, منافسة مع المصحف, ختم القرآن الكريم, صحبة قرآن, ورد يومي, متابعة الختمة" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sohbat-quraan.vercel.app/" />
+
+    <!-- عشان لما الرابط يتبعت على واتساب أو فيسبوك يظهر عنوان ووصف مرتب -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sohbat-quraan.vercel.app/" />
+    <meta property="og:title" content="صحبة قرآن | تختيم قرآن جماعي بسهولة ومنافسة مع الأصحاب" />
+    <meta property="og:description" content="أنشئ مجموعتك مع أصحابك وتنافسوا في ختم القرآن الكريم يومياً مع المصحف التفاعلي والستريك الجماعي." />
+    <meta property="og:image" content="https://sohbat-quraan.vercel.app/icon.svg" />
+
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <meta name="theme-color" content="#0f5132">
@@ -898,7 +916,6 @@
     const KAHF_END_PAGE = 304;
     const KAHF_BONUS_POINTS = 12;
 
-    // أوقات المغرب الافتراضية (توقيت دمياط/مصر) كاحتياطي سريع لحين الجلب من الـ API
     let maghribTimeCache = {
         thu: { h: 17, m: 0 },
         fri: { h: 17, m: 0 }
@@ -917,10 +934,9 @@
         return d;
     }
 
-    // حساب مفتاح "دورة الجمعة" الحالية (من مغرب الخميس إلى مغرب الجمعة)
     function getCurrentFridayCycleKey() {
         const now = new Date();
-        const day = now.getDay(); // 4 = الخميس, 5 = الجمعة
+        const day = now.getDay();
 
         if (day === 4) {
             const thuMaghrib = getMaghribDateFor(now, maghribTimeCache.thu);
@@ -2184,22 +2200,17 @@
                 let streakBrokenByNames = groupData.streakBrokenBy || [];
                 let streakBrokenByUids = groupData.streakBrokenByUids || [];
 
-                // 1. نعرف هل الستريك الجماعي اتكسر (آخر مرة المجموعة كلها خلصت كانت قبل إمبارح)
-                const wasStreakBroken = groupData.lastGroupStreakDate !== today &&
-                                        groupData.lastGroupStreakDate !== yesterday &&
-                                        groupData.lastGroupStreakDate !== "";
-
-                // 2. نطلع كل الأعضاء اللي مخلصوش ورد إمبارح ولا النهارده
+                // 1. نطلع كل الأعضاء اللي مخلصوش ورد إمبارح ولا النهارده (بما فيهم اللي مقراش ولا يوم)
                 const slackers = membersArray.filter(m =>
                     m.lastStreakDate !== yesterday && m.lastStreakDate !== today
                 );
 
-                if (wasStreakBroken && slackers.length > 0) {
+                // 2. لو في أي عضو مقصر، نصفر الستريك الجماعي فوراً ونسجل أسماء المقصرين
+                if (memberCount > 0 && slackers.length > 0) {
                     currentGroupStreak = 0;
                     streakBrokenByNames = slackers.map(s => s.name);
                     streakBrokenByUids = slackers.map(s => s.id);
 
-                    // تحديث Firebase مرة واحدة فقط لتجنب التكرار (Infinite Loop)
                     const prevUidsStr = (groupData.streakBrokenByUids || []).slice().sort().join(',');
                     const newUidsStr = streakBrokenByUids.slice().sort().join(',');
                     if (groupData.groupStreak !== 0 || prevUidsStr !== newUidsStr) {
@@ -2213,7 +2224,7 @@
 
                 // 3. لو كل الأعضاء خلصوا ورد النهارده
                 if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
-                    currentGroupStreak = (groupData.lastGroupStreakDate === yesterday) ? (currentGroupStreak + 1) : 1;
+                    currentGroupStreak = (groupData.lastGroupStreakDate === yesterday && slackers.length === 0) ? (currentGroupStreak + 1) : 1;
                     streakBrokenByNames = [];
                     streakBrokenByUids = [];
                     await updateDoc(groupRef, {
@@ -2236,7 +2247,7 @@
                     banner.style.borderColor = '';
                     countEl.style.color = '';
                     subText.innerHTML = "عاش يا أبطال! جميع أعضاء المجموعة أتموا ورد اليوم 🎉";
-                } else if (currentGroupStreak === 0 && streakBrokenByNames.length > 0) {
+                } else if (slackers.length > 0) {
                     banner.classList.remove('active-today');
                     banner.style.background = '#fef2f2';
                     banner.style.borderColor = '#ef4444';

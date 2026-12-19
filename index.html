@@ -1415,7 +1415,9 @@
                 updateFridayKahfUI();
             }, (err) => {
                 loadingScreen.classList.add('hidden');
-                alert("تنبيه من قاعدة البيانات: " + err.message);
+                if (navigator.onLine) {
+                    alert("تنبيه من قاعدة البيانات: " + err.message);
+                }
             });
 
             if (unsubscribeUserGroups) unsubscribeUserGroups();
@@ -1439,9 +1441,11 @@
             if (unsubscribeMembers) unsubscribeMembers();
             if (unsubscribeFeed) unsubscribeFeed();
 
-            loadingScreen.classList.add('hidden');
-            appSection.classList.add('hidden');
-            authSection.classList.remove('hidden');
+            if (navigator.onLine) {
+                loadingScreen.classList.add('hidden');
+                appSection.classList.add('hidden');
+                authSection.classList.remove('hidden');
+            }
         }
     });
 
@@ -1668,7 +1672,7 @@
         if (sessionReadPages > 0) {
             sessionBarEl.textContent = isKahfMode
                 ? `🕌 وضع سورة الكهف (${sessionReadPages}/12 ص) — علامتك الأصلية محفوظة ولن تتغير`
-                : `✨ قرأت في هذه الجلسة: ${formatQuranProgress(sessionReadPages)} (تُسجّل في الجروب عند الإغلاق)`;
+                : `✨ قرأت في هذه الجلسة: ${formatQuranProgress(sessionReadPages)} (تُسجّل في الجروب عند الإغلاق أو المزامنة)`;
             sessionBarEl.classList.remove('hidden');
         } else if (isKahfMode) {
             sessionBarEl.textContent = '🕌 وضع سورة الكهف — علامتك الأصلية في المصحف محفوظة ولن تتغير';
@@ -1676,6 +1680,25 @@
         } else {
             sessionBarEl.classList.add('hidden');
         }
+    }
+
+    async function getCachedQuranImageUrl(primaryUrl, fallbackUrl) {
+        if ('caches' in window) {
+            try {
+                const cache = await caches.open(QURAN_CACHE_NAME);
+                const cachedPrimary = await cache.match(primaryUrl);
+                if (cachedPrimary) {
+                    const blob = await cachedPrimary.blob();
+                    return URL.createObjectURL(blob);
+                }
+                const cachedFallback = await cache.match(fallbackUrl);
+                if (cachedFallback) {
+                    const blob = await cachedFallback.blob();
+                    return URL.createObjectURL(blob);
+                }
+            } catch (e) {}
+        }
+        return null;
     }
 
     async function loadQuranPage(pageNum) {
@@ -1708,6 +1731,19 @@
 
         quranPageContent.style.padding = "6px";
         quranPageContent.style.background = "#ffffff";
+
+        const offlineBlobUrl = await getCachedQuranImageUrl(primaryUrl, fallbackUrl);
+        if (offlineBlobUrl) {
+            quranPageContent.innerHTML = `
+                <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                    <img src="${offlineBlobUrl}"
+                         alt="صفحة ${safePage} من المصحف الشريف"
+                         style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;">
+                </div>
+            `;
+            return;
+        }
+
         quranPageContent.innerHTML = `
             <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
                 <img src="${primaryUrl}"
@@ -1715,7 +1751,7 @@
                      alt="صفحة ${safePage} من المصحف الشريف"
                      style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
                      loading="eager"
-                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>تعذر تحميل صورة الصفحة. تأكد من اتصالك بالإنترنت أو قم بتحميل المصحف أوفلاين.</div>';}">
+                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>صفحة ${safePage} غير محملة في الكاش الأوفلاين. افتح النت وأكمل تحميل المصحف.</div>';}">
             </div>
         `;
     }
@@ -1789,13 +1825,15 @@
     });
 
     markReadNextBtn.addEventListener('click', async () => {
-        if (!currentUser || !userProfile) return;
-
         const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
 
-        if (!navigator.onLine) {
+        if (!navigator.onLine || !currentUser || !userProfile) {
             sessionReadPages += 1;
-            if (!isKahfMode) localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+            if (!isKahfMode) {
+                localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+                document.getElementById('quran-bookmark-badge').textContent = `علامة: ص ${nextPage}`;
+            }
+            queueOfflineReading(1, `قراءة أوفلاين من المصحف (ص ${readerCurrentPage})`);
             updateSessionBar();
             await loadQuranPage(nextPage);
             return;
@@ -2456,15 +2494,13 @@
 
     document.getElementById('achievement-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!currentUser || !userProfile) return;
-
         const pagesAdded = parseInt(document.getElementById('pages-input').value, 10);
         const noteText = document.getElementById('note-input').value.trim();
         const submitBtn = document.getElementById('submit-btn');
         const formStatus = document.getElementById('form-status');
         if (!pagesAdded || pagesAdded < 1) return;
 
-        if (!navigator.onLine) {
+        if (!navigator.onLine || !currentUser || !userProfile) {
             queueOfflineReading(pagesAdded, noteText);
             document.getElementById('pages-input').value = '';
             document.getElementById('note-input').value = '';
@@ -2626,20 +2662,18 @@
 </script>
 
 <script>
-    // وضع الطوارئ أوفلاين: لو النت مقفول وFirebase محملش خلال 2.5 ثانية، افتح المصحف فوراً
+    // وضع الطوارئ أوفلاين: لو Firebase محملش خلال 2.5 ثانية، افتح المصحف فوراً
     setTimeout(() => {
-        if (!navigator.onLine) {
-            const loading = document.getElementById('loading-screen');
-            const auth = document.getElementById('auth-section');
-            const app = document.getElementById('app-section');
-            if (loading && !loading.classList.contains('hidden')) {
-                loading.classList.add('hidden');
-                if (auth) auth.classList.add('hidden');
-                if (app) app.classList.remove('hidden');
-                const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
-                const badge = document.getElementById('quran-bookmark-badge');
-                if (badge) badge.textContent = `علامة: ص ${savedPage}`;
-            }
+        const loading = document.getElementById('loading-screen');
+        const auth = document.getElementById('auth-section');
+        const app = document.getElementById('app-section');
+        if (loading && !loading.classList.contains('hidden')) {
+            loading.classList.add('hidden');
+            if (auth) auth.classList.add('hidden');
+            if (app) app.classList.remove('hidden');
+            const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+            const badge = document.getElementById('quran-bookmark-badge');
+            if (badge) badge.textContent = `علامة: ص ${savedPage}`;
         }
     }, 2500);
 

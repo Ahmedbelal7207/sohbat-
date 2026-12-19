@@ -94,6 +94,18 @@
             border: 1px solid var(--border-color);
         }
 
+        .ramadan-preview-banner {
+            background: linear-gradient(135deg, #064e3b, #0f766e);
+            color: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 16px -4px rgba(6, 78, 59, 0.35);
+        }
+        .ramadan-preview-banner h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; color: #fde68a; }
+        .ramadan-preview-banner p { font-size: 0.85rem; font-weight: 700; color: #ecfdf5; line-height: 1.5; }
+
         .kahf-friday-banner {
             background: linear-gradient(135deg, #fef3c7, #fde68a);
             border: 2px solid #f59e0b;
@@ -197,7 +209,8 @@
             margin-bottom: 6px;
         }
         .quran-menu-option input[type="text"],
-        .quran-menu-option input[type="password"] {
+        .quran-menu-option input[type="password"],
+        .quran-menu-option select {
             width: 100%;
             padding: 10px 12px;
             border: 1.5px solid #cbd5e1;
@@ -590,6 +603,11 @@
     </div>
 
     <div id="app-section" class="hidden">
+        <div id="ramadan-preview-banner" class="ramadan-preview-banner hidden">
+            <h3>🌙 معاينة موسم رمضان (لك أنت فقط)</h3>
+            <p>تحدي ختمة إضافية + تذكير ورد التراويح — هذه المعاينة تجريبية ولا تظهر لباقي الأعضاء.</p>
+        </div>
+
         <div id="kahf-friday-banner" class="kahf-friday-banner hidden">
             <div class="kahf-banner-text">
                 <h3 id="kahf-banner-title">🕌 جمعة مباركة! تحدي سورة الكهف</h3>
@@ -840,6 +858,23 @@
                 <label>🧪 اختبار المميزات قبل النزول (Beta Flags)</label>
                 <div id="owner-flags-list" style="display:flex;flex-direction:column;gap:8px;font-size:0.9rem;font-weight:700;"></div>
             </div>
+
+            <div class="quran-menu-option">
+                <label>⏳ محاكاة الأيام والمواسم (لك أنت فقط)</label>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <select id="owner-sim-mode">
+                        <option value="real">الوقت الحقيقي (افتراضي)</option>
+                        <option value="friday">محاكاة يوم الجمعة (تحدي الكهف)</option>
+                        <option value="ramadan">محاكاة موسم رمضان (معاينة)</option>
+                    </select>
+                    <button type="button" id="owner-test-kahf-popup-btn" class="btn-secondary">
+                        🕌 اختبار بوب-أب الجمعة فوراً
+                    </button>
+                    <div id="owner-ramadan-preview" class="hidden" style="background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;padding:10px;border-radius:10px;font-size:0.85rem;font-weight:700;">
+                        🌙 معاينة ميزة رمضان مفعّلة: تحدي ختمة إضافية + تذكير ورد التراويح (لا يظهر لغيرك).
+                    </div>
+                </div>
+            </div>
         </div>
 
         <button type="button" id="owner-close-btn" class="btn-secondary" style="margin-top:8px;">إغلاق</button>
@@ -972,6 +1007,7 @@
     const KAHF_START_PAGE = 293;
     const KAHF_END_PAGE = 304;
     const KAHF_BONUS_POINTS = 12;
+    const OWNER_SIM_KEY = 'sohbatOwnerSimMode'; // 'real' | 'friday' | 'ramadan'
 
     let maghribTimeCache = {
         thu: { h: 17, m: 0 },
@@ -1011,12 +1047,20 @@
         return "";
     }
 
+    function getOwnerSimMode() {
+        if (!isAppOwner()) return 'real';
+        const mode = sessionStorage.getItem(OWNER_SIM_KEY) || 'real';
+        return ['real', 'friday', 'ramadan'].includes(mode) ? mode : 'real';
+    }
+
     function isTodayFriday() {
+        if (getOwnerSimMode() === 'friday') return true;
         return getCurrentFridayCycleKey() !== "";
     }
 
     function getKahfCycleId() {
-        return getCurrentFridayCycleKey() || getTodayStr();
+        const baseKey = getCurrentFridayCycleKey() || getTodayStr();
+        return getOwnerSimMode() === 'friday' ? `SIM_FRI_${baseKey}` : baseKey;
     }
 
     async function loadMaghribTimes() {
@@ -1215,12 +1259,11 @@
     const appSection = document.getElementById('app-section');
 
     // --- لوحة إعدادات صاحب التطبيق (Owner Panel بالـ UID فقط) ---
-    const OWNER_UID = "n276hnFrOvdqDlcoo3MOPjZ336g1"; // ضع UID حسابك هنا
+    const OWNER_UID = "PUT_YOUR_FIREBASE_UID_HERE"; // ضع UID حسابك هنا
     const OWNER_FLAGS_KEY = 'sohbatBetaFlags';
     const DEFAULT_FLAGS = {
         betaKahfChallenge: true,
-        betaOfflineQueue: true,
-        betaExperimentalLeaderboard: false
+        betaOfflineQueue: true
     };
 
     function isAppOwner() {
@@ -1242,13 +1285,7 @@
     }
 
     function applyBetaFlags() {
-        const flags = getBetaFlags();
-        document.body.dataset.betaLeaderboard = flags.betaExperimentalLeaderboard ? '1' : '0';
-        if (!flags.betaKahfChallenge) {
-            document.getElementById('kahf-friday-banner')?.classList.add('hidden');
-        } else if (userProfile) {
-            updateFridayKahfUI();
-        }
+        updateFridayKahfUI();
     }
 
     function renderFlagsUI() {
@@ -1256,8 +1293,7 @@
         const container = document.getElementById('owner-flags-list');
         const defs = [
             ['betaKahfChallenge', 'تحدي الجمعة (سورة الكهف)'],
-            ['betaOfflineQueue', 'طابور المزامنة الأوفلاين'],
-            ['betaExperimentalLeaderboard', 'وضع اختبار الليدر بورد التجريبي']
+            ['betaOfflineQueue', 'طابور المزامنة الأوفلاين']
         ];
         container.innerHTML = '';
         defs.forEach(([key, label]) => {
@@ -1294,6 +1330,29 @@
         }
     }
 
+    const simSelect = document.getElementById('owner-sim-mode');
+    const ramadanBox = document.getElementById('owner-ramadan-preview');
+
+    function syncSimPreviewUI() {
+        const mode = getOwnerSimMode();
+        if (simSelect) simSelect.value = mode;
+        if (ramadanBox) ramadanBox.classList.toggle('hidden', mode !== 'ramadan');
+        updateFridayKahfUI();
+    }
+
+    simSelect?.addEventListener('change', () => {
+        if (!isAppOwner()) return;
+        sessionStorage.setItem(OWNER_SIM_KEY, simSelect.value);
+        hasShownKahfPopupThisSession = false;
+        syncSimPreviewUI();
+    });
+
+    document.getElementById('owner-test-kahf-popup-btn')?.addEventListener('click', () => {
+        if (!isAppOwner()) return;
+        ownerModal.classList.add('hidden');
+        document.getElementById('kahf-popup-modal').classList.remove('hidden');
+    });
+
     const ownerModal = document.getElementById('owner-modal');
     document.getElementById('owner-panel-btn')?.addEventListener('click', async () => {
         const lockBox = document.getElementById('owner-lock-box');
@@ -1316,6 +1375,7 @@
         lockBox.classList.add('hidden');
         dashBox.classList.remove('hidden');
         renderFlagsUI();
+        syncSimPreviewUI();
         await loadOwnerStats();
     });
 
@@ -1326,12 +1386,19 @@
 
     function updateFridayKahfUI() {
         const banner = document.getElementById('kahf-friday-banner');
+        const ramadanBanner = document.getElementById('ramadan-preview-banner');
         const titleEl = document.getElementById('kahf-banner-title');
         const subEl = document.getElementById('kahf-banner-sub');
         const btnEl = document.getElementById('kahf-banner-btn');
         const popup = document.getElementById('kahf-popup-modal');
 
         const flags = getBetaFlags();
+        const simMode = getOwnerSimMode();
+
+        if (ramadanBanner) {
+            ramadanBanner.classList.toggle('hidden', simMode !== 'ramadan');
+        }
+
         if (!flags.betaKahfChallenge || !isTodayFriday() || !userProfile) {
             banner.classList.add('hidden');
             popup.classList.add('hidden');
@@ -1351,11 +1418,13 @@
             popup.classList.add('hidden');
         } else {
             banner.classList.remove('done');
-            titleEl.textContent = "🕌 جمعة مباركة! تحدي سورة الكهف";
+            titleEl.textContent = simMode === 'friday'
+                ? "🕌 معاينة تحدي الجمعة (سورة الكهف)"
+                : "🕌 جمعة مباركة! تحدي سورة الكهف";
             subEl.textContent = "اقرأ سورة الكهف اليوم (12 ص) واحصل على +12 نقطة بونص إضافية (إجمالي 24 نقطة في الليدر بورد)!";
             btnEl.style.display = "inline-block";
 
-            if (!hasShownKahfPopupThisSession && !sessionStorage.getItem('dismissedKahfPopup_' + cycleId)) {
+            if (simMode !== 'friday' && !hasShownKahfPopupThisSession && !sessionStorage.getItem('dismissedKahfPopup_' + cycleId)) {
                 hasShownKahfPopupThisSession = true;
                 popup.classList.remove('hidden');
             }

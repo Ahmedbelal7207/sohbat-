@@ -196,6 +196,17 @@
             color: var(--text-main);
             margin-bottom: 6px;
         }
+        .quran-menu-option input[type="text"],
+        .quran-menu-option input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            font-family: 'Cairo', sans-serif;
+            background: #fff;
+            outline: none;
+        }
         .quran-menu-row {
             display: flex;
             gap: 8px;
@@ -257,6 +268,7 @@
             background: #ffffff; padding: 12px 14px; border-radius: 16px;
             margin-bottom: 16px; border: 1px solid var(--border-color); gap: 8px; flex-wrap: wrap;
         }
+        .user-bar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .user-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .avatar-wrapper { position: relative; cursor: pointer; flex-shrink: 0; }
         .avatar-wrapper img {
@@ -605,7 +617,10 @@
                     </div>
                 </div>
             </div>
-            <button id="logout-btn" class="btn-logout">خروج</button>
+            <div class="user-bar-actions">
+                <button type="button" id="owner-panel-btn" class="btn-secondary" style="width:auto;padding:7px 11px;" title="إعدادات صاحب التطبيق">🔑</button>
+                <button id="logout-btn" class="btn-logout">خروج</button>
+            </div>
         </div>
 
         <div class="app-grid">
@@ -796,6 +811,47 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- لوحة إعدادات صاحب التطبيق (Owner) -->
+<div id="owner-modal" class="quran-menu-overlay hidden" role="dialog" aria-modal="true">
+    <div class="quran-menu-card" style="max-width:460px;max-height:88vh;overflow-y:auto;">
+        <h3>🔑 إعدادات صاحب التطبيق</h3>
+
+        <div id="owner-lock-box" class="quran-menu-option">
+            <label for="owner-user-input">بيانات دخول صاحب التطبيق (Owner)</label>
+            <input type="text" id="owner-user-input" placeholder="اسم المستخدم (Owner User)" autocomplete="username" dir="ltr" style="margin-bottom:8px;">
+            <div class="quran-menu-row">
+                <input type="password" id="owner-pass-input" placeholder="كلمة المرور" autocomplete="current-password">
+                <button type="button" id="owner-unlock-btn">دخول</button>
+            </div>
+            <div id="owner-auth-msg" class="status-msg hidden"></div>
+        </div>
+
+        <div id="owner-dashboard-box" class="hidden">
+            <div class="quran-menu-option">
+                <label>📊 إحصائيات سريعة</label>
+                <div id="owner-stats-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.88rem;font-weight:700;"></div>
+                <button type="button" id="owner-refresh-stats-btn" class="btn-secondary" style="margin-top:8px;">تحديث الإحصائيات</button>
+            </div>
+
+            <div class="quran-menu-option">
+                <label>🧪 اختبار المميزات قبل النزول (Beta Flags)</label>
+                <div id="owner-flags-list" style="display:flex;flex-direction:column;gap:8px;font-size:0.9rem;font-weight:700;"></div>
+            </div>
+
+            <div class="quran-menu-option">
+                <label for="owner-new-user">🔒 تعديل يوزر وباسورد الـ Owner</label>
+                <input type="text" id="owner-new-user" placeholder="اليوزر الجديد (مثال: bilal_owner)" dir="ltr" style="margin-bottom:8px;">
+                <input type="password" id="owner-new-pass" placeholder="الباسورد الجديد (6 أحرف فأكثر)" style="margin-bottom:8px;">
+                <input type="password" id="owner-confirm-pass" placeholder="تأكيد الباسورد الجديد" style="margin-bottom:8px;">
+                <button type="button" id="owner-save-pass-btn" class="btn-submit">حفظ اليوزر والباسورد</button>
+                <div id="owner-pass-msg" class="status-msg hidden"></div>
+            </div>
+        </div>
+
+        <button type="button" id="owner-close-btn" class="btn-secondary" style="margin-top:8px;">إغلاق</button>
     </div>
 </div>
 
@@ -1167,6 +1223,183 @@
     const authSection = document.getElementById('auth-section');
     const appSection = document.getElementById('app-section');
 
+    // --- لوحة إعدادات صاحب التطبيق (Owner Panel) ---
+    const OWNER_USER_KEY = 'sohbatOwnerUser';
+    const OWNER_HASH_KEY = 'sohbatOwnerPassHash';
+    const OWNER_FLAGS_KEY = 'sohbatBetaFlags';
+    const DEFAULT_OWNER_USER = 'owner';
+    const DEFAULT_FLAGS = {
+        betaKahfChallenge: true,
+        betaOfflineQueue: true,
+        betaExperimentalLeaderboard: false
+    };
+
+    async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getBetaFlags() {
+        try {
+            return { ...DEFAULT_FLAGS, ...JSON.parse(localStorage.getItem(OWNER_FLAGS_KEY) || '{}') };
+        } catch {
+            return { ...DEFAULT_FLAGS };
+        }
+    }
+
+    function applyBetaFlags() {
+        const flags = getBetaFlags();
+        document.body.dataset.betaLeaderboard = flags.betaExperimentalLeaderboard ? '1' : '0';
+        if (!flags.betaKahfChallenge) {
+            document.getElementById('kahf-friday-banner')?.classList.add('hidden');
+        } else if (userProfile) {
+            updateFridayKahfUI();
+        }
+    }
+
+    async function ensureDefaultOwnerCreds() {
+        if (!localStorage.getItem(OWNER_USER_KEY)) {
+            localStorage.setItem(OWNER_USER_KEY, DEFAULT_OWNER_USER);
+        }
+        if (!localStorage.getItem(OWNER_HASH_KEY)) {
+            localStorage.setItem(OWNER_HASH_KEY, await sha256Hex('123456'));
+        }
+        if (navigator.onLine) {
+            try {
+                const snap = await getDoc(doc(db, 'appConfig', 'owner'));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.username) localStorage.setItem(OWNER_USER_KEY, String(data.username).trim().toLowerCase());
+                    if (data.passHash) localStorage.setItem(OWNER_HASH_KEY, String(data.passHash));
+                }
+            } catch {}
+        }
+    }
+
+    function renderFlagsUI() {
+        const flags = getBetaFlags();
+        const container = document.getElementById('owner-flags-list');
+        const defs = [
+            ['betaKahfChallenge', 'تحدي الجمعة (سورة الكهف)'],
+            ['betaOfflineQueue', 'طابور المزامنة الأوفلاين'],
+            ['betaExperimentalLeaderboard', 'وضع اختبار الليدر بورد التجريبي']
+        ];
+        container.innerHTML = '';
+        defs.forEach(([key, label]) => {
+            const row = document.createElement('label');
+            row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;';
+            row.innerHTML = `<span>${label}</span><input type="checkbox" ${flags[key] ? 'checked' : ''}>`;
+            const cb = row.querySelector('input');
+            cb.addEventListener('change', () => {
+                const next = getBetaFlags();
+                next[key] = cb.checked;
+                localStorage.setItem(OWNER_FLAGS_KEY, JSON.stringify(next));
+                applyBetaFlags();
+            });
+            container.appendChild(row);
+        });
+    }
+
+    async function loadOwnerStats() {
+        const grid = document.getElementById('owner-stats-grid');
+        grid.innerHTML = '<div>جاري الفحص...</div>';
+        try {
+            const [usersSnap, groupsSnap, achSnap, sugSnap] = await Promise.all([
+                getDocs(collection(db, 'users')),
+                getDocs(collection(db, 'groups')),
+                getDocs(collection(db, 'achievements')),
+                getDocs(collection(db, 'suggestions'))
+            ]);
+            grid.innerHTML = `
+                <div>المستخدمون: ${usersSnap.size}</div>
+                <div>المجموعات: ${groupsSnap.size}</div>
+                <div>القراءات: ${achSnap.size}</div>
+                <div>الاقتراحات: ${sugSnap.size}</div>
+            `;
+        } catch (err) {
+            grid.innerHTML = `<div style="grid-column:1/-1;color:#b91c1c;">تعذر جلب الإحصائيات: ${escapeHtml(err.message)}</div>`;
+        }
+    }
+
+    const ownerModal = document.getElementById('owner-modal');
+    document.getElementById('owner-panel-btn')?.addEventListener('click', async () => {
+        await ensureDefaultOwnerCreds();
+        document.getElementById('owner-lock-box').classList.remove('hidden');
+        document.getElementById('owner-dashboard-box').classList.add('hidden');
+        document.getElementById('owner-user-input').value = '';
+        document.getElementById('owner-pass-input').value = '';
+        document.getElementById('owner-auth-msg').classList.add('hidden');
+        ownerModal.classList.remove('hidden');
+    });
+
+    document.getElementById('owner-close-btn')?.addEventListener('click', () => ownerModal.classList.add('hidden'));
+
+    document.getElementById('owner-unlock-btn')?.addEventListener('click', async () => {
+        const enteredUser = document.getElementById('owner-user-input').value.trim().toLowerCase();
+        const enteredPass = document.getElementById('owner-pass-input').value;
+        const msg = document.getElementById('owner-auth-msg');
+
+        const savedUser = (localStorage.getItem(OWNER_USER_KEY) || DEFAULT_OWNER_USER).toLowerCase();
+        const savedHash = localStorage.getItem(OWNER_HASH_KEY);
+
+        if (enteredUser === savedUser && (await sha256Hex(enteredPass)) === savedHash) {
+            document.getElementById('owner-lock-box').classList.add('hidden');
+            document.getElementById('owner-dashboard-box').classList.remove('hidden');
+            document.getElementById('owner-new-user').value = savedUser;
+            renderFlagsUI();
+            await loadOwnerStats();
+        } else {
+            msg.textContent = 'اليوزر أو الباسورد غير صحيح.';
+            msg.className = 'status-msg status-error';
+            msg.classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('owner-refresh-stats-btn')?.addEventListener('click', loadOwnerStats);
+
+    document.getElementById('owner-save-pass-btn')?.addEventListener('click', async () => {
+        const newUser = document.getElementById('owner-new-user').value.trim().toLowerCase();
+        const p1 = document.getElementById('owner-new-pass').value;
+        const p2 = document.getElementById('owner-confirm-pass').value;
+        const msg = document.getElementById('owner-pass-msg');
+
+        if (!/^[a-z0-9_]{3,24}$/.test(newUser)) {
+            msg.textContent = 'اليوزر لازم يكون من 3 لـ 24 حرف (إنجليزي/أرقام/_).';
+            msg.className = 'status-msg status-error';
+            msg.classList.remove('hidden');
+            return;
+        }
+
+        if (p1.length < 6 || p1 !== p2) {
+            msg.textContent = 'اكتب باسورد من 6 أحرف على الأقل وتأكد من تطابقه.';
+            msg.className = 'status-msg status-error';
+            msg.classList.remove('hidden');
+            return;
+        }
+
+        const newHash = await sha256Hex(p1);
+        localStorage.setItem(OWNER_USER_KEY, newUser);
+        localStorage.setItem(OWNER_HASH_KEY, newHash);
+
+        if (currentUser && navigator.onLine) {
+            try {
+                await setDoc(doc(db, 'appConfig', 'owner'), {
+                    username: newUser,
+                    passHash: newHash,
+                    updatedBy: currentUser.uid
+                }, { merge: true });
+            } catch {}
+        }
+
+        document.getElementById('owner-new-pass').value = '';
+        document.getElementById('owner-confirm-pass').value = '';
+        msg.textContent = 'تم حفظ اليوزر والباسورد الجديد بنجاح.';
+        msg.className = 'status-msg status-success';
+        msg.classList.remove('hidden');
+    });
+
+    applyBetaFlags();
+
     function updateFridayKahfUI() {
         const banner = document.getElementById('kahf-friday-banner');
         const titleEl = document.getElementById('kahf-banner-title');
@@ -1174,7 +1407,8 @@
         const btnEl = document.getElementById('kahf-banner-btn');
         const popup = document.getElementById('kahf-popup-modal');
 
-        if (!isTodayFriday() || !userProfile) {
+        const flags = getBetaFlags();
+        if (!flags.betaKahfChallenge || !isTodayFriday() || !userProfile) {
             banner.classList.add('hidden');
             popup.classList.add('hidden');
             return;
@@ -1229,12 +1463,14 @@
     // --- ميزة المزامنة التلقائية أوفلاين (آمنة بدون أي لوب) ---
     let isSyncingOffline = false;
     function queueOfflineReading(pages, note) {
+        if (!getBetaFlags().betaOfflineQueue) return;
         const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
         queue.push({ pages, note, date: getTodayStr(), time: Date.now() });
         localStorage.setItem('offlineReadingsQueue', JSON.stringify(queue));
     }
 
     async function syncOfflineReadings() {
+        if (!getBetaFlags().betaOfflineQueue) return;
         if (isSyncingOffline || !navigator.onLine || !currentUser || !userProfile) return;
         const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
         if (queue.length === 0) return;

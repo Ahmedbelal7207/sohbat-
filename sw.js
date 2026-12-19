@@ -1,49 +1,87 @@
-const APP_CACHE = 'sohbat-app-v2';
+const APP_CACHE = 'sohbat-quran-app-v2';
 const QURAN_CACHE = 'sohbat-quran-pages-v1';
 
-const APP_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon.svg',
-  '/SMALL.png',
-  '/BIG.png'
+const APP_SHELL = [
+    '/',
+    '/index.html',
+    '/manifest.json',
+    '/icon.svg'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(APP_CACHE).then((cache) => cache.addAll(APP_ASSETS))
-  );
-  self.skipWaiting();
+    event.waitUntil(
+        caches.open(APP_CACHE).then((cache) => cache.addAll(APP_SHELL))
+    );
+    self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+    event.waitUntil(
+        caches.keys().then((keys) =>
+            Promise.all(
+                keys
+                    .filter((key) => key !== APP_CACHE && key !== QURAN_CACHE)
+                    .map((key) => caches.delete(key))
+            )
+        )
+    );
+    self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = event.request.url;
+    const req = event.request;
+    const url = req.url;
 
-  if (url.includes('quran.ksu.edu.sa/png_big/') || url.includes('android.quran.com/data/')) {
-    event.respondWith(
-      caches.open(QURAN_CACHE).then(async (cache) => {
-        const cached = await cache.match(event.request);
-        if (cached) return cached;
-        try {
-          const response = await fetch(event.request);
-          if (response.ok) cache.put(event.request, response.clone());
-          return response;
-        } catch (err) {
-          return cached;
-        }
-      })
-    );
-    return;
-  }
+    // 1. صور صفحات المصحف (Cache First عشان تفتح أوفلاين فوراً)
+    if (url.includes('quran.ksu.edu.sa/png_big/') || url.includes('android.quran.com/data/')) {
+        event.respondWith(
+            caches.open(QURAN_CACHE).then(async (cache) => {
+                const cached = await cache.match(req);
+                if (cached) return cached;
+                try {
+                    const res = await fetch(req);
+                    if (res.ok) cache.put(req, res.clone());
+                    return res;
+                } catch (e) {
+                    return cached || new Response('', { status: 503 });
+                }
+            })
+        );
+        return;
+    }
 
-  if (event.request.method === 'GET' && url.startsWith(self.location.origin)) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
-  }
+    // 2. التنقل وفتح الصفحة الرئيسية (HTML) - يفتح أوفلاين لو النت مقفول
+    if (req.mode === 'navigate') {
+        event.respondWith(
+            fetch(req)
+                .then((res) => {
+                    const copy = res.clone();
+                    caches.open(APP_CACHE).then((cache) => cache.put('/index.html', copy));
+                    return res;
+                })
+                .catch(async () => {
+                    const cache = await caches.open(APP_CACHE);
+                    return (await cache.match('/index.html')) || (await cache.match('/'));
+                })
+        );
+        return;
+    }
+
+    // 3. باقي ملفات التطبيق الثابتة
+    if (url.startsWith(self.location.origin)) {
+        event.respondWith(
+            caches.match(req).then((cached) => {
+                return (
+                    cached ||
+                    fetch(req).then((res) => {
+                        if (res.ok) {
+                            const copy = res.clone();
+                            caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
+                        }
+                        return res;
+                    })
+                );
+            })
+        );
+    }
 });

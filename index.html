@@ -1304,7 +1304,7 @@
             const cache = await caches.open(QURAN_CACHE_NAME);
             let done = 0;
             const total = 604;
-            const batchSize = 6;
+            const batchSize = 20;
 
             for (let i = 1; i <= total; i += batchSize) {
                 const batch = [];
@@ -1344,7 +1344,6 @@
                 loadingScreen.classList.add('hidden');
                 authSection.classList.add('hidden');
 
-                // حماية صارمة: لا نكتب أبداً فوق حساب موجود بالفعل
                 if (!docSnap.exists()) {
                     if (isCreatingDefaultProfile) return;
                     isCreatingDefaultProfile = true;
@@ -2627,6 +2626,23 @@
 </script>
 
 <script>
+    // وضع الطوارئ أوفلاين: لو النت مقفول وFirebase محملش خلال 2.5 ثانية، افتح المصحف فوراً
+    setTimeout(() => {
+        if (!navigator.onLine) {
+            const loading = document.getElementById('loading-screen');
+            const auth = document.getElementById('auth-section');
+            const app = document.getElementById('app-section');
+            if (loading && !loading.classList.contains('hidden')) {
+                loading.classList.add('hidden');
+                if (auth) auth.classList.add('hidden');
+                if (app) app.classList.remove('hidden');
+                const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+                const badge = document.getElementById('quran-bookmark-badge');
+                if (badge) badge.textContent = `علامة: ص ${savedPage}`;
+            }
+        }
+    }, 2500);
+
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js');
     }

@@ -1598,6 +1598,33 @@
         sessionStorage.setItem('dismissedKahfPopup_' + getKahfCycleId(), '1');
     });
 
+    // --- دوال موحدة لقراءة وحفظ علامة الوقوف (أونلاين + أوفلاين) ---
+    function getSavedBookmarkPage() {
+        const localPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+        const remotePage = (userProfile && typeof userProfile.lastReadPage === 'number') ? userProfile.lastReadPage : 1;
+        const pendingLocal = localStorage.getItem('sohbatQuranBookmarkDirty') === '1';
+        if (pendingLocal) return Math.max(1, Math.min(QURAN_TOTAL_PAGES, localPage));
+        return Math.max(1, Math.min(QURAN_TOTAL_PAGES, Math.max(localPage, remotePage)));
+    }
+
+    async function persistBookmarkPage(pageNum) {
+        const safe = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+        localStorage.setItem('sohbatQuranLastPage', String(safe));
+        const badge = document.getElementById('quran-bookmark-badge');
+        if (badge) badge.textContent = `علامة: ص ${safe}`;
+
+        if (currentUser && userProfile && navigator.onLine) {
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), { lastReadPage: safe });
+                localStorage.removeItem('sohbatQuranBookmarkDirty');
+            } catch (e) {
+                localStorage.setItem('sohbatQuranBookmarkDirty', '1');
+            }
+        } else {
+            localStorage.setItem('sohbatQuranBookmarkDirty', '1');
+        }
+    }
+
     // --- ميزة المزامنة التلقائية أوفلاين (آمنة بدون أي لوب) ---
     let isSyncingOffline = false;
     function queueOfflineReading(pages, note) {
@@ -1610,14 +1637,20 @@
     async function syncOfflineReadings() {
         if (!getBetaFlags().betaOfflineQueue) return;
         if (isSyncingOffline || !navigator.onLine || !currentUser || !userProfile) return;
-        const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
-        if (queue.length === 0) return;
 
         isSyncingOffline = true;
-        localStorage.setItem('offlineReadingsQueue', '[]');
-        let totalSynced = 0;
-
         try {
+            if (localStorage.getItem('sohbatQuranBookmarkDirty') === '1') {
+                const localPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+                await persistBookmarkPage(localPage);
+            }
+
+            const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
+            if (queue.length === 0) return;
+
+            localStorage.setItem('offlineReadingsQueue', '[]');
+            let totalSynced = 0;
+
             for (const item of queue) {
                 totalSynced += item.pages;
                 try {
@@ -2021,6 +2054,7 @@
 
         try {
             localStorage.setItem('sohbatQuranLastPage', '1');
+            localStorage.removeItem('sohbatQuranBookmarkDirty');
             await updateDoc(doc(db, "users", currentUser.uid), {
                 todayDate: getTodayStr(),
                 todayPages: 0,
@@ -2053,7 +2087,8 @@
         document.getElementById('user-meta').textContent = `@${userProfile.username}`;
         document.getElementById('user-avatar').src = userProfile.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.name)}&background=0f766e&color=fff`;
 
-        const savedBookmark = userProfile.lastReadPage || parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+        const savedBookmark = getSavedBookmarkPage();
+        localStorage.setItem('sohbatQuranLastPage', String(savedBookmark));
         document.getElementById('quran-bookmark-badge').textContent = `علامة: ص ${savedBookmark}`;
 
         const todayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
@@ -2112,19 +2147,14 @@
     }
 
     document.getElementById('open-quran-btn').addEventListener('click', () => {
-        const savedPage = (userProfile && userProfile.lastReadPage)
-            ? userProfile.lastReadPage
-            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
+        const savedPage = getSavedBookmarkPage();
         document.getElementById('menu-bookmark-page').textContent = savedPage;
         document.getElementById('menu-page-input').value = '';
         quranOpenMenuModal.classList.remove('hidden');
     });
 
     document.getElementById('menu-open-bookmark-btn').addEventListener('click', () => {
-        const savedPage = (userProfile && userProfile.lastReadPage)
-            ? userProfile.lastReadPage
-            : (parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1);
-        openQuranAtPage(savedPage, false);
+        openQuranAtPage(getSavedBookmarkPage(), false);
     });
 
     document.getElementById('menu-open-page-btn').addEventListener('click', () => {
@@ -2257,12 +2287,7 @@
         document.body.style.overflow = '';
 
         if (!wasKahfMode) {
-            localStorage.setItem('sohbatQuranLastPage', String(readerCurrentPage));
-            if (currentUser && userProfile && navigator.onLine) {
-                try {
-                    await updateDoc(doc(db, "users", currentUser.uid), { lastReadPage: readerCurrentPage });
-                } catch (e) { console.warn("Bookmark save error:", e); }
-            }
+            await persistBookmarkPage(readerCurrentPage);
         }
 
         if (sessionReadPages > 0 && currentUser && userProfile) {
@@ -2324,8 +2349,7 @@
         if (!navigator.onLine || !currentUser || !userProfile) {
             sessionReadPages += 1;
             if (!isKahfMode) {
-                localStorage.setItem('sohbatQuranLastPage', String(nextPage));
-                document.getElementById('quran-bookmark-badge').textContent = `علامة: ص ${nextPage}`;
+                await persistBookmarkPage(nextPage);
             }
             queueOfflineReading(1, `قراءة أوفلاين من المصحف (ص ${readerCurrentPage})`);
             updateSessionBar();
@@ -2367,6 +2391,7 @@
 
             if (!isKahfMode) {
                 localStorage.setItem('sohbatQuranLastPage', String(nextPage));
+                localStorage.removeItem('sohbatQuranBookmarkDirty');
                 updates.lastReadPage = nextPage;
             }
 

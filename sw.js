@@ -1,4 +1,4 @@
-const APP_CACHE = 'sohbat-quran-app-v2';
+const APP_CACHE = 'sohbat-quran-app-v3';
 const QURAN_CACHE = 'sohbat-quran-pages-v1';
 
 const APP_SHELL = [
@@ -31,6 +31,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const req = event.request;
     const url = req.url;
+
+    // 0. عدم تخزين ملفات SEO في الكاش عشان تفضل محدثة دايماً
+    if (url.endsWith('/robots.txt') || url.endsWith('/sitemap.xml')) {
+        event.respondWith(fetch(req));
+        return;
+    }
 
     // 1. صور صفحات المصحف (Cache First عشان تفتح أوفلاين فوراً)
     if (url.includes('quran.ksu.edu.sa/png_big/') || url.includes('android.quran.com/data/')) {
@@ -68,19 +74,17 @@ self.addEventListener('fetch', (event) => {
     }
 
     // 3. باقي ملفات التطبيق الثابتة
-    if (url.startsWith(self.location.origin)) {
+    if (req.method === 'GET' && url.startsWith(self.location.origin)) {
         event.respondWith(
             caches.match(req).then((cached) => {
-                return (
-                    cached ||
-                    fetch(req).then((res) => {
-                        if (res.ok) {
-                            const copy = res.clone();
-                            caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
-                        }
-                        return res;
-                    })
-                );
+                if (cached) return cached;
+                return fetch(req).then((res) => {
+                    if (res.ok) {
+                        const copy = res.clone();
+                        caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
+                    }
+                    return res;
+                });
             })
         );
     }

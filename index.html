@@ -319,34 +319,116 @@
         .btn-open-quran:active { transform: scale(0.98); }
         .quran-bookmark-badge { background: rgba(255, 255, 255, 0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; }
 
+        /* واجهة المصحف النصي الثابتة الشبيهة بمصحف المدينة */
         .quran-modal {
-            position: fixed; inset: 0; background: #fefce8; z-index: 10000;
-            display: flex; flex-direction: column; padding: 12px; align-items: center;
+            position: fixed; inset: 0; background: #f3ead3; z-index: 10000;
+            display: flex; flex-direction: column; padding: 10px; align-items: center;
         }
-        .quran-modal-inner { width: 100%; max-width: 820px; height: 100%; display: flex; flex-direction: column; }
+        .quran-modal-inner { width: 100%; max-width: 780px; height: 100%; display: flex; flex-direction: column; }
         .quran-modal-header {
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding-bottom: 10px; border-bottom: 1.5px solid #fde68a; margin-bottom: 10px;
+            padding: 8px 10px; background: #fffdf5; border: 1.5px solid #d4b46a;
+            border-radius: 14px; margin-bottom: 8px;
         }
         .quran-header-center { text-align: center; flex: 1; min-width: 0; }
-        .quran-surah-title { font-weight: 800; font-size: 1rem; color: #78350f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .quran-page-meta { font-size: 0.78rem; color: #92400e; font-weight: 700; }
+        .quran-surah-title { font-weight: 800; font-size: 1rem; color: #5c3a0a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .quran-page-meta { font-size: 0.78rem; color: #855817; font-weight: 700; }
         .jump-page-wrap { display: flex; align-items: center; gap: 4px; }
         .jump-page-wrap input {
-            width: 58px; padding: 6px; border-radius: 8px; border: 1.5px solid #fcd34d;
+            width: 58px; padding: 6px; border-radius: 8px; border: 1.5px solid #d4b46a;
             text-align: center; font-weight: 700; font-size: 0.88rem; background: #fff; outline: none;
         }
-        .btn-jump-go { background: #d97706; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .btn-jump-go { background: #b45309; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
         .quran-page-body {
-            flex: 1; overflow-y: auto; background: #ffffff; border: 1.5px solid #fcd34d;
-            border-radius: 16px; padding: 6px; color: #1e293b;
-            box-shadow: inset 0 2px 8px rgba(180, 83, 9, 0.06);
+            flex: 1; overflow-y: auto; background: #fffdf5; border: 2px solid #c59b45;
+            border-radius: 16px; padding: 16px 18px; color: #1b1812;
+            box-shadow: inset 0 0 0 3px #f6edd4, 0 8px 24px rgba(92, 58, 10, 0.12);
+        }
+        .mushaf-sheet {
+            max-width: 660px;
+            margin: 0 auto;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #d9be7c;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 45px,
+                rgba(197, 155, 69, 0.12) 45px,
+                rgba(197, 155, 69, 0.12) 46px
+            );
+        }
+        .mushaf-top-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #785016;
+            border-bottom: 1px solid #e5d29f;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        .mushaf-surah-header {
+            text-align: center;
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.45rem;
+            color: #064e3b;
+            background: linear-gradient(135deg, #fef9e7, #f4e5bc);
+            border: 1.5px solid #c59b45;
+            border-radius: 10px;
+            padding: 6px 12px;
+            margin: 10px 0 8px;
+        }
+        .mushaf-basmala {
+            text-align: center;
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.4rem;
+            color: #5c3a0a;
+            margin-bottom: 8px;
+        }
+        .mushaf-text-block {
+            font-family: 'Amiri Quran', serif;
+            font-size: 1.55rem;
+            line-height: 2.35;
+            text-align: justify;
+            text-align-last: center;
+            word-spacing: 2px;
+            color: #161410;
+        }
+        .ayah-marker {
+            display: inline-block;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #0f766e;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            border-radius: 50%;
+            min-width: 24px;
+            height: 24px;
+            line-height: 22px;
+            text-align: center;
+            margin: 0 4px;
+            padding: 0 3px;
+        }
+        .mushaf-bottom-bar {
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #785016;
+            border-top: 1px solid #e5d29f;
+            padding-top: 8px;
+            margin-top: 14px;
         }
         .quran-session-bar {
             text-align: center; font-size: 0.82rem; font-weight: 700; color: #065f46;
             background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 10px; border-radius: 10px; margin-top: 8px;
         }
-        .quran-modal-footer { display: grid; grid-template-columns: 0.85fr 1.8fr 0.85fr; gap: 8px; margin-top: 10px; }
+        .quran-modal-footer { display: grid; grid-template-columns: 0.85fr 1.8fr 0.85fr; gap: 8px; margin-top: 8px; }
         .btn-mark-read {
             background: linear-gradient(135deg, #15803d, #0f766e); color: #ffffff; border: none;
             padding: 13px 10px; border-radius: 12px; font-size: 0.96rem; font-weight: 800;
@@ -649,7 +731,7 @@
                 </button>
 
                 <button type="button" id="download-quran-offline-btn" class="btn-secondary" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                    📥 تحميل المصحف أوفلاين (حوالي 80 ميجا)
+                    📥 حفظ المصحف النصي أوفلاين (سريع جداً)
                 </button>
                 <div id="offline-download-progress" class="hidden" style="margin-bottom: 14px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px;">
                     <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; text-align: center;" id="offline-progress-text">جاري تجهيز التحميل...</div>
@@ -1129,7 +1211,6 @@
     async function processPendingInvite(uid) {
         const pendingCode = localStorage.getItem('pendingGroupInviteCode');
         if (!pendingCode || !uid) return;
-        localStorage.removeItem('pendingGroupInviteCode');
 
         try {
             const q = query(collection(db, "groups"), where("code", "==", pendingCode));
@@ -1137,10 +1218,13 @@
             const statusEl = document.getElementById('group-action-status');
 
             if (snap.empty) {
-                statusEl.textContent = "رابط الدعوة غير صالح أو تم حذف المجموعة.";
-                statusEl.className = "status-msg status-error";
-                statusEl.classList.remove('hidden');
-                setTimeout(() => statusEl.classList.add('hidden'), 4500);
+                localStorage.removeItem('pendingGroupInviteCode');
+                if (statusEl) {
+                    statusEl.textContent = "رابط الدعوة غير صالح أو تم حذف المجموعة.";
+                    statusEl.className = "status-msg status-error";
+                    statusEl.classList.remove('hidden');
+                    setTimeout(() => statusEl.classList.add('hidden'), 4500);
+                }
                 return;
             }
 
@@ -1149,16 +1233,26 @@
 
             if (!groupData.members || !groupData.members.includes(uid)) {
                 await updateDoc(doc(db, "groups", groupDoc.id), { members: arrayUnion(uid) });
-                await updateDoc(doc(db, "users", uid), { groupIds: arrayUnion(groupDoc.id) });
+                await setDoc(doc(db, "users", uid), { groupIds: arrayUnion(groupDoc.id) }, { merge: true });
             }
 
+            localStorage.removeItem('pendingGroupInviteCode');
             selectedGroupId = groupDoc.id;
-            statusEl.textContent = `🎉 أهلاً بك! تم انضمامك تلقائياً لمجموعة "${groupData.name}"`;
-            statusEl.className = "status-msg status-success";
-            statusEl.classList.remove('hidden');
-            setTimeout(() => statusEl.classList.add('hidden'), 5000);
+
+            if (statusEl) {
+                statusEl.textContent = `🎉 أهلاً بك! تم انضمامك تلقائياً لمجموعة "${groupData.name}"`;
+                statusEl.className = "status-msg status-success";
+                statusEl.classList.remove('hidden');
+                setTimeout(() => statusEl.classList.add('hidden'), 5000);
+            }
         } catch (err) {
             console.error("Auto-join error:", err);
+            const statusEl = document.getElementById('group-action-status');
+            if (statusEl) {
+                statusEl.textContent = "تعذر إتمام الانضمام تلقائياً: " + err.message;
+                statusEl.className = "status-msg status-error";
+                statusEl.classList.remove('hidden');
+            }
         }
     }
 
@@ -1259,7 +1353,7 @@
     const appSection = document.getElementById('app-section');
 
     // --- لوحة إعدادات صاحب التطبيق (Owner Panel بالـ UID فقط) ---
-    const OWNER_UID = "n276hnFrOvdqDlcoo3MOPjZ336g1"; // ضع UID حسابك هنا
+    const OWNER_UID = "n276hnFrOvdqDlcoo3MOPjZ336g1";
     const OWNER_FLAGS_KEY = 'sohbatBetaFlags';
     const DEFAULT_FLAGS = {
         betaKahfChallenge: true,
@@ -1510,55 +1604,65 @@
     window.addEventListener('online', syncOfflineReadings);
     setTimeout(syncOfflineReadings, 4000);
 
-    // --- ميزة تحميل المصحف أوفلاين ---
-    const QURAN_CACHE_NAME = 'sohbat-quran-pages-v1';
+    // --- المصحف النصي الثابت (بدون صور) + كاش محلي ---
+    const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';
     const dlBtn = document.getElementById('download-quran-offline-btn');
     const dlBox = document.getElementById('offline-download-progress');
     const dlText = document.getElementById('offline-progress-text');
     const dlBar = document.getElementById('offline-progress-bar');
 
+    async function fetchQuranPageData(pageNum) {
+        const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+        const cacheKey = `${QURAN_TEXT_CACHE_PREFIX}${safePage}`;
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) {
+            try {
+                return JSON.parse(cached);
+            } catch (e) {}
+        }
+
+        const res = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
+        if (!res.ok) throw new Error('تعذر جلب نص الصفحة');
+        const json = await res.json();
+        const data = json?.data;
+        if (!data || !Array.isArray(data.ayahs)) throw new Error('بيانات الصفحة غير مكتملة');
+
+        try {
+            localStorage.setItem(cacheKey, JSON.stringify(data));
+        } catch (e) {}
+        return data;
+    }
+
     if (dlBtn) {
         dlBtn.addEventListener('click', async () => {
-            if (!('caches' in window)) {
-                alert('متصفحك لا يدعم الحفظ أوفلاين.');
-                return;
-            }
             if (!navigator.onLine) {
-                alert('لازم تكون متصل بالنت الأول عشان تنزل المصحف.');
+                alert('لازم تكون متصل بالنت الأول عشان تحفظ المصحف النصي.');
                 return;
             }
 
             dlBtn.disabled = true;
             dlBox.classList.remove('hidden');
-            const cache = await caches.open(QURAN_CACHE_NAME);
             let done = 0;
-            const total = 604;
-            const batchSize = 20;
+            const total = QURAN_TOTAL_PAGES;
+            const batchSize = 25;
 
             for (let i = 1; i <= total; i += batchSize) {
                 const batch = [];
                 for (let j = i; j < i + batchSize && j <= total; j++) {
-                    const url = `https://quran.ksu.edu.sa/png_big/${j}.png`;
                     batch.push(
-                        cache.match(url).then(async (existing) => {
-                            if (!existing) {
-                                try {
-                                    const res = await fetch(url);
-                                    if (res.ok) await cache.put(url, res);
-                                } catch (e) {}
-                            }
+                        fetchQuranPageData(j).catch(() => null).finally(() => {
                             done++;
                         })
                     );
                 }
                 await Promise.all(batch);
                 const pct = Math.round((done / total) * 100);
-                dlText.textContent = `جاري التحميل: ${done} / ${total} صفحة (${pct}%)`;
+                dlText.textContent = `جاري حفظ النص: ${done} / ${total} صفحة (${pct}%)`;
                 dlBar.style.width = `${pct}%`;
             }
 
-            dlText.textContent = '✅ تم تحميل المصحف بالكامل! شغال معاك أوفلاين الآن.';
-            dlBtn.textContent = '✅ المصحف جاهز أوفلاين';
+            dlText.textContent = '✅ تم حفظ المصحف النصي بالكامل! شغال معاك أوفلاين بدون صور.';
+            dlBtn.textContent = '✅ المصحف النصي جاهز أوفلاين';
             dlBtn.disabled = false;
         });
     }
@@ -1680,14 +1784,26 @@
         }
     });
 
-    document.getElementById('google-login-btn').addEventListener('click', async () => {
+    const googleLoginBtn = document.getElementById('google-login-btn');
+    let isLoggingIn = false;
+    googleLoginBtn.addEventListener('click', async () => {
+        if (isLoggingIn) return;
+        isLoggingIn = true;
+        googleLoginBtn.disabled = true;
         const authError = document.getElementById('auth-error');
         authError.classList.add('hidden');
         try {
             await signInWithPopup(auth, provider);
         } catch (error) {
-            authError.textContent = "تعذر تسجيل الدخول: " + error.message;
+            if (error.code === 'auth/cancelled-popup-request' || error.code === 'auth/popup-closed-by-user') {
+                authError.textContent = "تم إغلاق نافذة تسجيل الدخول. اضغط مرة واحدة فقط أو افتح الرابط في Chrome خارجي.";
+            } else {
+                authError.textContent = "تعذر تسجيل الدخول: " + error.message;
+            }
             authError.classList.remove('hidden');
+        } finally {
+            isLoggingIn = false;
+            googleLoginBtn.disabled = false;
         }
     });
 
@@ -1913,25 +2029,6 @@
         }
     }
 
-    async function getCachedQuranImageUrl(primaryUrl, fallbackUrl) {
-        if ('caches' in window) {
-            try {
-                const cache = await caches.open(QURAN_CACHE_NAME);
-                const cachedPrimary = await cache.match(primaryUrl);
-                if (cachedPrimary) {
-                    const blob = await cachedPrimary.blob();
-                    return URL.createObjectURL(blob);
-                }
-                const cachedFallback = await cache.match(fallbackUrl);
-                if (cachedFallback) {
-                    const blob = await cachedFallback.blob();
-                    return URL.createObjectURL(blob);
-                }
-            } catch (e) {}
-        }
-        return null;
-    }
-
     async function loadQuranPage(pageNum) {
         const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
         readerCurrentPage = safePage;
@@ -1956,35 +2053,70 @@
             markReadNextBtn.style.background = "";
         }
 
-        const paddedPage = String(safePage).padStart(3, '0');
-        const primaryUrl = `https://quran.ksu.edu.sa/png_big/${safePage}.png`;
-        const fallbackUrl = `https://android.quran.com/data/width_1024/page${paddedPage}.png`;
+        quranPageContent.innerHTML = `<div class="loader">جاري تحميل نص الصفحة ${safePage}...</div>`;
 
-        quranPageContent.style.padding = "6px";
-        quranPageContent.style.background = "#ffffff";
+        try {
+            const data = await fetchQuranPageData(safePage);
+            const juzNum = data.ayahs?.[0]?.juz || Math.min(30, Math.ceil(safePage / 20));
+            const hizbQuarter = data.ayahs?.[0]?.hizbQuarter || 1;
+            const hizbNum = Math.min(60, Math.ceil(hizbQuarter / 4));
 
-        const offlineBlobUrl = await getCachedQuranImageUrl(primaryUrl, fallbackUrl);
-        if (offlineBlobUrl) {
+            const surahNames = [...new Set(data.ayahs.map(a => a.surah?.name).filter(Boolean))];
+            if (surahNames.length > 0) {
+                readerSurahTitleEl.textContent = surahNames.join(' • ');
+            }
+
+            let bodyHtml = '';
+            let lastSurahNumber = null;
+
+            data.ayahs.forEach((ayah) => {
+                const surahNum = ayah.surah?.number;
+                if (surahNum !== lastSurahNumber) {
+                    if (lastSurahNumber !== null) {
+                        bodyHtml += `</div>`;
+                    }
+                    lastSurahNumber = surahNum;
+                    if (ayah.numberInSurah === 1) {
+                        bodyHtml += `<div class="mushaf-surah-header">${escapeHtml(ayah.surah?.name || '')}</div>`;
+                        if (surahNum !== 1 && surahNum !== 9) {
+                            bodyHtml += `<div class="mushaf-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+                        }
+                    }
+                    bodyHtml += `<div class="mushaf-text-block">`;
+                }
+
+                let text = ayah.text || '';
+                if (ayah.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9) {
+                    text = text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '');
+                }
+
+                bodyHtml += `${escapeHtml(text)}<span class="ayah-marker">${ayah.numberInSurah}</span>`;
+            });
+
+            if (lastSurahNumber !== null) {
+                bodyHtml += `</div>`;
+            }
+
             quranPageContent.innerHTML = `
-                <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
-                    <img src="${offlineBlobUrl}"
-                         alt="صفحة ${safePage} من المصحف الشريف"
-                         style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;">
+                <div class="mushaf-sheet">
+                    <div>
+                        <div class="mushaf-top-bar">
+                            <span>الجزء ${juzNum}</span>
+                            <span>${escapeHtml(surahNames.join(' • ') || currentSurahName)}</span>
+                            <span>الحزب ${hizbNum}</span>
+                        </div>
+                        ${bodyHtml}
+                    </div>
+                    <div class="mushaf-bottom-bar">— ${safePage} —</div>
                 </div>
             `;
-            return;
+        } catch (err) {
+            quranPageContent.innerHTML = `
+                <div class="status-msg status-error">
+                    تعذر تحميل نص الصفحة ${safePage} بدون إنترنت. افتح الإنترنت أو اضغط «حفظ المصحف النصي أوفلاين».
+                </div>
+            `;
         }
-
-        quranPageContent.innerHTML = `
-            <div style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
-                <img src="${primaryUrl}"
-                     data-fallback-tried="0"
-                     alt="صفحة ${safePage} من المصحف الشريف"
-                     style="width: 100%; max-width: 560px; height: auto; border-radius: 10px; display: block; margin: 0 auto;"
-                     loading="eager"
-                     onerror="if(this.dataset.fallbackTried==='0'){this.dataset.fallbackTried='1';this.src='${fallbackUrl}';}else{this.parentElement.innerHTML='<div class=\\'status-msg status-error\\'>صفحة ${safePage} غير محملة في الكاش الأوفلاين. افتح النت وأكمل تحميل المصحف.</div>';}">
-            </div>
-        `;
     }
 
     async function closeQuranModal() {

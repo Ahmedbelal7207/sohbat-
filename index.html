@@ -17,10 +17,29 @@
 
     <!-- عشان لما الرابط يتبعت على واتساب أو فيسبوك يظهر عنوان ووصف مرتب -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="صحبة قرآن" />
     <meta property="og:url" content="https://sohbat-quraan.vercel.app/" />
     <meta property="og:title" content="صحبة قرآن | تختيم قرآن جماعي بسهولة ومنافسة مع الأصحاب" />
     <meta property="og:description" content="أنشئ مجموعتك مع أصحابك وتنافسوا في ختم القرآن الكريم يومياً مع المصحف التفاعلي والستريك الجماعي." />
     <meta property="og:image" content="https://sohbat-quraan.vercel.app/icon.svg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="صحبة قرآن | موقع تختيم القرآن جماعياً" />
+    <meta name="twitter:description" content="تختيم قرآن جماعي ومنافسة يومية مع مصحف تفاعلي أوفلاين." />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "صحبة قرآن",
+      "url": "https://sohbat-quraan.vercel.app/",
+      "inLanguage": "ar",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web",
+      "description": "موقع صحبة قرآن يتيح لك تختيم القرآن الكريم بسهولة جماعياً مع أصحابك، مع نظام منافسة يومية، ستريك جماعي، وليدر بورد لمتابعة وردك اليومي ومصحف تفاعلي أوفلاين."
+    }
+    </script>
 
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -92,6 +111,27 @@
             margin-bottom: 16px;
             box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
             border: 1px solid var(--border-color);
+        }
+
+        .seo-features-box {
+            margin-top: 22px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            text-align: right;
+        }
+        .seo-features-box h3 {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .seo-features-box ul {
+            padding-right: 18px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.8;
         }
 
         .ramadan-preview-banner {
@@ -682,6 +722,16 @@
             الدخول بحساب Google
         </button>
         <div id="auth-error" class="status-msg status-error hidden"></div>
+
+        <div class="seo-features-box">
+            <h3>ليه تختار «صحبة قرآن» لتختيم القرآن جماعياً؟</h3>
+            <ul>
+                <li><strong>تختيم قرآن جماعي بسهولة:</strong> أنشئ مجموعة مع أصحابك أو عائلتك وشارك رابط الدعوة على واتساب.</li>
+                <li><strong>منافسة في قراءة القرآن:</strong> نظام نقاط، ليدر بورد، وستريك يومي وجماعي يحمسكم تكملوا وردكم اليومي.</li>
+                <li><strong>مصحف تفاعلي أوفلاين:</strong> اقرأ مباشرة من المصحف النصي بدون إنترنت مع حفظ تلقائي لصفحة الوقوف.</li>
+                <li><strong>تحدي سورة الكهف:</strong> تذكير أسبوعي يوم الجمعة مع نقاط بونص إضافية في الترتيب.</li>
+            </ul>
+        </div>
     </div>
 
     <div id="app-section" class="hidden">

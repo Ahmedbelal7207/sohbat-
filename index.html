@@ -1655,12 +1655,31 @@
     window.addEventListener('online', syncOfflineReadings);
     setTimeout(syncOfflineReadings, 4000);
 
-    // --- المصحف النصي الثابت (بدون صور) + كاش محلي ---
+    // --- المصحف النصي الثابت (بدون صور) + تحميل محلي من quran-604.json ---
     const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';
     const dlBtn = document.getElementById('download-quran-offline-btn');
     const dlBox = document.getElementById('offline-download-progress');
     const dlText = document.getElementById('offline-progress-text');
     const dlBar = document.getElementById('offline-progress-bar');
+
+    let bundledQuranPagesPromise = null;
+    let hasBundledQuranPages = false;
+
+    async function loadBundledQuranPages() {
+        if (!bundledQuranPagesPromise) {
+            bundledQuranPagesPromise = fetch('./quran-604.json')
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                    if (data && typeof data === 'object' && data['1']) {
+                        hasBundledQuranPages = true;
+                        return data;
+                    }
+                    return null;
+                })
+                .catch(() => null);
+        }
+        return bundledQuranPagesPromise;
+    }
 
     function countCachedQuranPages() {
         let count = 0;
@@ -1672,10 +1691,16 @@
         return count;
     }
 
-    function syncOfflineButtonState() {
+    async function syncOfflineButtonState() {
         if (!dlBtn) return;
         const savedCount = countCachedQuranPages();
         if (savedCount >= 600) {
+            dlBtn.textContent = '✅ المصحف النصي جاهز أوفلاين';
+            return;
+        }
+
+        const bundled = await loadBundledQuranPages();
+        if (bundled || hasBundledQuranPages) {
             dlBtn.textContent = '✅ المصحف النصي جاهز أوفلاين';
         } else if (savedCount > 0) {
             dlBtn.textContent = `📥 استكمال حفظ المصحف (${savedCount} / ${QURAN_TOTAL_PAGES})`;
@@ -1692,6 +1717,15 @@
             try {
                 return JSON.parse(cached);
             } catch (e) {}
+        }
+
+        const bundled = await loadBundledQuranPages();
+        if (bundled && bundled[String(safePage)]) {
+            const pageData = bundled[String(safePage)];
+            try {
+                localStorage.setItem(cacheKey, JSON.stringify(pageData));
+            } catch (e) {}
+            return pageData;
         }
 
         const res = await fetch(`https://api.alquran.cloud/v1/page/${safePage}/quran-uthmani`);
@@ -3144,7 +3178,7 @@
     }, 2500);
 
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js');
+        navigator.serviceWorker.register('./sw.js');
     }
 </script>
 

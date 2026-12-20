@@ -768,10 +768,11 @@
                 </div>
             </div>
             <div class="user-bar-actions">
-    <button type="button" id="share-app-btn" class="btn-secondary" style="width:auto;padding:7px 11px;" title="مشاركة الموقع">📤</button>
-    <button type="button" id="owner-panel-btn" class="btn-secondary hidden" style="width:auto;padding:7px 11px;" title="إعدادات صاحب التطبيق">🔑</button>
-    <button id="logout-btn" class="btn-logout">خروج</button>
-</div>
+                <button type="button" id="share-app-btn" class="btn-secondary" style="width:auto;padding:7px 11px;" title="مشاركة الموقع">📤</button>
+                <button type="button" id="owner-panel-btn" class="btn-secondary hidden" style="width:auto;padding:7px 11px;" title="إعدادات صاحب التطبيق">🔑</button>
+                <button id="logout-btn" class="btn-logout">خروج</button>
+            </div>
+        </div>
 
         <div class="app-grid">
             <div class="app-col-side">
@@ -1661,6 +1662,28 @@
     const dlText = document.getElementById('offline-progress-text');
     const dlBar = document.getElementById('offline-progress-bar');
 
+    function countCachedQuranPages() {
+        let count = 0;
+        for (let i = 1; i <= QURAN_TOTAL_PAGES; i++) {
+            if (localStorage.getItem(`${QURAN_TEXT_CACHE_PREFIX}${i}`)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    function syncOfflineButtonState() {
+        if (!dlBtn) return;
+        const savedCount = countCachedQuranPages();
+        if (savedCount >= 600) {
+            dlBtn.textContent = '✅ المصحف النصي جاهز أوفلاين';
+        } else if (savedCount > 0) {
+            dlBtn.textContent = `📥 استكمال حفظ المصحف (${savedCount} / ${QURAN_TOTAL_PAGES})`;
+        }
+    }
+
+    syncOfflineButtonState();
+
     async function fetchQuranPageData(pageNum) {
         const safePage = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
         const cacheKey = `${QURAN_TEXT_CACHE_PREFIX}${safePage}`;
@@ -1859,29 +1882,30 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
     document.getElementById('share-app-btn')?.addEventListener('click', async () => {
-    const shareData = {
-        title: 'صحبة قرآن',
-        text: 'تختيم قرآن جماعي ومنافسة يومية مع الأصحاب ﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾',
-        url: 'https://sohbat-quraan.vercel.app/'
-    };
-    if (navigator.share) {
-        try {
-            await navigator.share(shareData);
-        } catch (err) {
-            if (err.name !== 'AbortError') {
+        const shareData = {
+            title: 'صحبة قرآن',
+            text: 'تختيم قرآن جماعي ومنافسة يومية مع الأصحاب ﴿وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ﴾',
+            url: 'https://sohbat-quraan.vercel.app/'
+        };
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    await navigator.clipboard.writeText(shareData.url);
+                    alert('✅ تم نسخ رابط الموقع!');
+                }
+            }
+        } else {
+            try {
                 await navigator.clipboard.writeText(shareData.url);
                 alert('✅ تم نسخ رابط الموقع!');
+            } catch (e) {
+                prompt('انسخ رابط الموقع:', shareData.url);
             }
         }
-    } else {
-        try {
-            await navigator.clipboard.writeText(shareData.url);
-            alert('✅ تم نسخ رابط الموقع!');
-        } catch (e) {
-            prompt('انسخ رابط الموقع:', shareData.url);
-        }
-    }
-});
+    });
+
     document.getElementById('edit-name-btn').addEventListener('click', async () => {
         if (!currentUser || !userProfile) return;
         const newName = prompt("اكتب الاسم اللي تحب يظهر لأصحابك:", userProfile.name);
@@ -3107,9 +3131,15 @@
             loading.classList.add('hidden');
             if (auth) auth.classList.add('hidden');
             if (app) app.classList.remove('hidden');
+
             const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
             const badge = document.getElementById('quran-bookmark-badge');
             if (badge) badge.textContent = `علامة: ص ${savedPage}`;
+
+            const nameEl = document.getElementById('user-name');
+            if (nameEl && !nameEl.textContent.trim()) {
+                nameEl.textContent = 'وضع أوفلاين';
+            }
         }
     }, 2500);
 

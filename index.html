@@ -3181,30 +3181,163 @@
 </script>
 
 <script>
-    // وضع الطوارئ أوفلاين: لو Firebase محملش خلال 2.5 ثانية، افتح المصحف فوراً
-    setTimeout(() => {
-        const loading = document.getElementById('loading-screen');
-        const auth = document.getElementById('auth-section');
-        const app = document.getElementById('app-section');
-        if (loading && !loading.classList.contains('hidden')) {
-            loading.classList.add('hidden');
-            if (auth) auth.classList.add('hidden');
-            if (app) app.classList.remove('hidden');
+    // تسجيل Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+    }
 
-            const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
-            const badge = document.getElementById('quran-bookmark-badge');
-            if (badge) badge.textContent = `علامة: ص ${savedPage}`;
+    // وضع الأوفلاين المستقل (يشتغل حتى لو فشل تحميل Firebase SDK)
+    (function () {
+        const QURAN_TOTAL_PAGES = 604;
+        const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';
+        let bundledPromise = null;
+        let offlinePage = 1;
 
-            const nameEl = document.getElementById('user-name');
-            if (nameEl && !nameEl.textContent.trim()) {
-                nameEl.textContent = 'وضع أوفلاين';
+        function enterOfflineUI() {
+            const loading = document.getElementById('loading-screen');
+            const auth = document.getElementById('auth-section');
+            const app = document.getElementById('app-section');
+            if (loading && !loading.classList.contains('hidden')) {
+                loading.classList.add('hidden');
+                if (auth) auth.classList.add('hidden');
+                if (app) app.classList.remove('hidden');
+
+                const savedPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+                const badge = document.getElementById('quran-bookmark-badge');
+                if (badge) badge.textContent = `علامة: ص ${savedPage}`;
+
+                const nameEl = document.getElementById('user-name');
+                if (nameEl && !nameEl.textContent.trim()) {
+                    nameEl.textContent = 'وضع أوفلاين';
+                }
             }
         }
-    }, 2500);
 
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js');
-    }
+        // لو مفيش نت، ادخل فوراً
+        if (!navigator.onLine) {
+            setTimeout(enterOfflineUI, 150);
+        } else {
+            // أو لو Firebase اتأخر
+            setTimeout(enterOfflineUI, 2500);
+        }
+
+        async function getOfflinePageData(pageNum) {
+            const safe = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+            const cached = localStorage.getItem(QURAN_TEXT_CACHE_PREFIX + safe);
+            if (cached) {
+                try { return JSON.parse(cached); } catch (e) {}
+            }
+            if (!bundledPromise) {
+                bundledPromise = fetch('./quran-604.json')
+                    .then(r => (r.ok ? r.json() : null))
+                    .catch(() => null);
+            }
+            const bundled = await bundledPromise;
+            if (bundled && bundled[String(safe)]) {
+                return bundled[String(safe)];
+            }
+            return null;
+        }
+
+        async function renderOfflinePage(pageNum) {
+            const safe = Math.max(1, Math.min(QURAN_TOTAL_PAGES, parseInt(pageNum, 10) || 1));
+            offlinePage = safe;
+            const numEl = document.getElementById('reader-page-num');
+            const bodyEl = document.getElementById('quran-page-content');
+            const titleEl = document.getElementById('reader-surah-title');
+            if (numEl) numEl.textContent = safe;
+            if (!bodyEl) return;
+
+            bodyEl.innerHTML = `<div class="loader">جاري تحميل نص الصفحة ${safe}...</div>`;
+            const data = await getOfflinePageData(safe);
+            if (!data || !Array.isArray(data.ayahs)) {
+                bodyEl.innerHTML = `<div class="status-msg status-error">الصفحة غير متوفرة أوفلاين حالياً.</div>`;
+                return;
+            }
+
+            const surahNames = [...new Set(data.ayahs.map(a => a.surah?.name).filter(Boolean))];
+            if (titleEl && surahNames.length) titleEl.textContent = surahNames.join(' • ');
+
+            let html = '';
+            let lastSurah = null;
+            data.ayahs.forEach(a => {
+                const sNum = a.surah?.number;
+                if (sNum !== lastSurah) {
+                    if (lastSurah !== null) html += `</div>`;
+                    lastSurah = sNum;
+                    if (a.numberInSurah === 1) {
+                        html += `<div class="mushaf-surah-header">${a.surah?.name || ''}</div>`;
+                        if (sNum !== 1 && sNum !== 9) {
+                            html += `<div class="mushaf-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+                        }
+                    }
+                    html += `<div class="mushaf-text-block">`;
+                }
+                let text = a.text || '';
+                if (a.numberInSurah === 1 && sNum !== 1 && sNum !== 9) {
+                    text = text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '');
+                }
+                html += `${text}<span class="ayah-marker">${a.numberInSurah}</span>`;
+            });
+            if (lastSurah !== null) html += `</div>`;
+
+            bodyEl.innerHTML = `
+                <div class="mushaf-sheet">
+                    <div>
+                        <div class="mushaf-top-bar">
+                            <span>الجزء ${data.ayahs?.[0]?.juz || Math.min(30, Math.ceil(safe / 20))}</span>
+                            <span>${surahNames.join(' • ')}</span>
+                            <span>صفحة ${safe}</span>
+                        </div>
+                        ${html}
+                    </div>
+                    <div class="mushaf-bottom-bar">— ${safe} —</div>
+                </div>
+            `;
+            localStorage.setItem('sohbatQuranLastPage', String(safe));
+            const badge = document.getElementById('quran-bookmark-badge');
+            if (badge) badge.textContent = `علامة: ص ${safe}`;
+        }
+
+        // ربط احتياطي لأزرار المصحف لو موديول Firebase محملش بسبب الأوفلاين
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (window.navigator.onLine) return;
+
+                const openBtn = document.getElementById('open-quran-btn');
+                const modal = document.getElementById('quran-reader-modal');
+                const closeBtn = document.getElementById('close-quran-btn');
+                const prevBtn = document.getElementById('prev-page-btn');
+                const nextBtn = document.getElementById('next-page-btn');
+                const markBtn = document.getElementById('mark-read-next-btn');
+
+                if (openBtn && modal) {
+                    openBtn.onclick = () => {
+                        const saved = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
+                        modal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden';
+                        renderOfflinePage(saved);
+                    };
+                }
+                if (closeBtn && modal) {
+                    closeBtn.onclick = () => {
+                        modal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    };
+                }
+                if (prevBtn) prevBtn.onclick = () => { if (offlinePage > 1) renderOfflinePage(offlinePage - 1); };
+                if (nextBtn) nextBtn.onclick = () => { if (offlinePage < QURAN_TOTAL_PAGES) renderOfflinePage(offlinePage + 1); };
+                if (markBtn) markBtn.onclick = () => {
+                    const next = offlinePage < QURAN_TOTAL_PAGES ? offlinePage + 1 : 1;
+                    const q = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
+                    q.push({ pages: 1, note: `قراءة أوفلاين (ص ${offlinePage})`, time: Date.now() });
+                    localStorage.setItem('offlineReadingsQueue', JSON.stringify(q));
+                    localStorage.setItem('sohbatQuranBookmarkDirty', '1');
+                    renderOfflinePage(next);
+                };
+            }, 300);
+        });
+    })();
 </script>
 
 </body>

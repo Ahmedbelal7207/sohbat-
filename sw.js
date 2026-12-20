@@ -1,11 +1,12 @@
-const APP_CACHE = 'sohbat-quran-app-v4';
+const APP_CACHE = 'sohbat-quran-app-v5';
 const QURAN_CACHE = 'sohbat-quran-pages-v1';
 
 const APP_SHELL = [
     '/',
     '/index.html',
     '/manifest.json',
-    '/icon.svg'
+    '/icon.svg',
+    '/quran-604.json'
 ];
 
 self.addEventListener('install', (event) => {

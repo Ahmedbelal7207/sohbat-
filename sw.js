@@ -1,4 +1,4 @@
-const APP_CACHE = 'sohbat-quran-app-v3';
+const APP_CACHE = 'sohbat-quran-app-v4';
 const QURAN_CACHE = 'sohbat-quran-pages-v1';
 
 const APP_SHELL = [
@@ -32,14 +32,18 @@ self.addEventListener('fetch', (event) => {
     const req = event.request;
     const url = req.url;
 
-    // 0. عدم تخزين ملفات SEO في الكاش عشان تفضل محدثة دايماً
+    // 0. استثناء ملفات SEO من الكاش
     if (url.endsWith('/robots.txt') || url.endsWith('/sitemap.xml')) {
         event.respondWith(fetch(req));
         return;
     }
 
-    // 1. صور صفحات المصحف (Cache First عشان تفتح أوفلاين فوراً)
-    if (url.includes('quran.ksu.edu.sa/png_big/') || url.includes('android.quran.com/data/')) {
+    // 1. نصوص وصور المصحف (Cache First عشان تفتح أوفلاين فوراً)
+    if (
+        url.includes('api.alquran.cloud/v1/page/') ||
+        url.includes('quran.ksu.edu.sa/png_big/') ||
+        url.includes('android.quran.com/data/')
+    ) {
         event.respondWith(
             caches.open(QURAN_CACHE).then(async (cache) => {
                 const cached = await cache.match(req);
@@ -73,8 +77,8 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 3. باقي ملفات التطبيق الثابتة
-    if (req.method === 'GET' && url.startsWith(self.location.origin)) {
+    // 3. باقي ملفات التطبيق الثابتة + خطوط جوجل
+    if (req.method === 'GET' && (url.startsWith(self.location.origin) || url.includes('fonts.gstatic.com'))) {
         event.respondWith(
             caches.match(req).then((cached) => {
                 if (cached) return cached;
@@ -84,7 +88,7 @@ self.addEventListener('fetch', (event) => {
                         caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
                     }
                     return res;
-                });
+                }).catch(() => cached || new Response('', { status: 503 }));
             })
         );
     }

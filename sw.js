@@ -1,17 +1,28 @@
-const APP_CACHE = 'sohbat-quran-app-v5';
+const APP_CACHE = 'sohbat-quran-app-v6';
 const QURAN_CACHE = 'sohbat-quran-pages-v1';
 
 const APP_SHELL = [
-    '/',
-    '/index.html',
-    '/manifest.json',
-    '/icon.svg',
-    '/quran-604.json'
+    './',
+    './index.html',
+    './manifest.json',
+    './icon.svg',
+    './quran-604.json'
 ];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(APP_CACHE).then((cache) => cache.addAll(APP_SHELL))
+        caches.open(APP_CACHE).then(async (cache) => {
+            await Promise.all(
+                APP_SHELL.map(async (asset) => {
+                    try {
+                        const res = await fetch(asset, { cache: 'no-cache' });
+                        if (res.ok) await cache.put(asset, res);
+                    } catch (_) {
+                        // لا تسقط التثبيت بالكامل بسبب ملف واحد
+                    }
+                })
+            );
+        })
     );
     self.skipWaiting();
 });
@@ -39,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 1. نصوص وصور المصحف (Cache First عشان تفتح أوفلاين فوراً)
+    // 1. نصوص وصور المصحف (Cache First)
     if (
         url.includes('api.alquran.cloud/v1/page/') ||
         url.includes('quran.ksu.edu.sa/png_big/') ||
@@ -53,7 +64,7 @@ self.addEventListener('fetch', (event) => {
                     const res = await fetch(req);
                     if (res.ok) cache.put(req, res.clone());
                     return res;
-                } catch (e) {
+                } catch (_) {
                     return cached || new Response('', { status: 503 });
                 }
             })
@@ -61,35 +72,53 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 2. التنقل وفتح الصفحة الرئيسية (HTML) - يفتح أوفلاين لو النت مقفول
+    // 2. التنقل وفتح الصفحة الرئيسية (HTML)
     if (req.mode === 'navigate') {
         event.respondWith(
             fetch(req)
                 .then((res) => {
-                    const copy = res.clone();
-                    caches.open(APP_CACHE).then((cache) => cache.put('/index.html', copy));
+                    if (res.ok) {
+                        const copy = res.clone();
+                        caches.open(APP_CACHE).then((cache) => cache.put('./index.html', copy));
+                    }
                     return res;
                 })
                 .catch(async () => {
                     const cache = await caches.open(APP_CACHE);
-                    return (await cache.match('/index.html')) || (await cache.match('/'));
+                    return (
+                        (await cache.match(req)) ||
+                        (await cache.match('./index.html')) ||
+                        (await cache.match('./')) ||
+                        new Response('غير متصل بالإنترنت', {
+                            status: 503,
+                            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                        })
+                    );
                 })
         );
         return;
     }
 
     // 3. باقي ملفات التطبيق الثابتة + خطوط جوجل
-    if (req.method === 'GET' && (url.startsWith(self.location.origin) || url.includes('fonts.gstatic.com'))) {
+    if (
+        req.method === 'GET' &&
+        (url.startsWith(self.location.origin) ||
+            url.includes('fonts.gstatic.com') ||
+            url.includes('fonts.googleapis.com'))
+    ) {
         event.respondWith(
-            caches.match(req).then((cached) => {
+            caches.match(req).then(async (cached) => {
                 if (cached) return cached;
-                return fetch(req).then((res) => {
+                try {
+                    const res = await fetch(req);
                     if (res.ok) {
                         const copy = res.clone();
                         caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
                     }
                     return res;
-                }).catch(() => cached || new Response('', { status: 503 }));
+                } catch (_) {
+                    return new Response('', { status: 503 });
+                }
             })
         );
     }

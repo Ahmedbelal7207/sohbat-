@@ -2522,9 +2522,10 @@
             const whiteDaysRes = calculateWhiteDaysBonus(prevTodayPages, 1);
 
             let newStreak = userProfile.personalStreak || 0;
-            if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) newStreak = 0;
             let newLastStreakDate = userProfile.lastStreakDate || "";
-
+            if (newLastStreakDate !== today && newLastStreakDate !== yesterday) {
+                newStreak = 0;
+            }
             if (newTodayPages >= goal && newLastStreakDate !== today) {
                 newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
                 newLastStreakDate = today;
@@ -3086,6 +3087,16 @@
                     currentGroupStreak = 0;
                     streakBrokenByNames = slackers.map(s => s.name);
                     streakBrokenByUids = slackers.map(s => s.id);
+
+                    const prevBrokenKey = (groupData.streakBrokenByUids || []).slice().sort().join(',');
+                    const nextBrokenKey = streakBrokenByUids.slice().sort().join(',');
+                    if ((groupData.groupStreak || 0) !== 0 || prevBrokenKey !== nextBrokenKey) {
+                        await updateDoc(groupRef, {
+                            groupStreak: 0,
+                            streakBrokenBy: streakBrokenByNames,
+                            streakBrokenByUids: streakBrokenByUids
+                        });
+                    }
                 } else if (memberCount > 0 && allMembersDoneToday && groupData.lastGroupStreakDate !== today) {
                     currentGroupStreak = (groupData.lastGroupStreakDate === yesterday && slackers.length === 0) ? (currentGroupStreak + 1) : 1;
                     streakBrokenByNames = [];
@@ -3216,8 +3227,10 @@
             const whiteDaysRes = calculateWhiteDaysBonus(prevTodayPages, pagesAdded);
 
             let newStreak = userProfile.personalStreak || 0;
-            if (userProfile.lastStreakDate !== today && userProfile.lastStreakDate !== yesterday) newStreak = 0;
             let newLastStreakDate = userProfile.lastStreakDate || "";
+            if (newLastStreakDate !== today && newLastStreakDate !== yesterday) {
+                newStreak = 0;
+            }
             if (newTodayPages >= goal && newLastStreakDate !== today) {
                 newStreak = (newLastStreakDate === yesterday) ? (newStreak + 1) : 1;
                 newLastStreakDate = today;

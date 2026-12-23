@@ -531,6 +531,10 @@
             text-align: center; font-size: 0.82rem; font-weight: 700; color: #065f46;
             background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 10px; border-radius: 10px; margin-top: 8px;
         }
+        .quran-repeat-notice {
+            text-align: center; font-size: 0.84rem; font-weight: 800; color: #92400e;
+            background: #fef3c7; border: 1.5px solid #f59e0b; padding: 6px 10px; border-radius: 10px; margin-top: 6px;
+        }
         .quran-modal-footer { display: grid; grid-template-columns: 0.85fr 1.8fr 0.85fr; gap: 8px; margin-top: 8px; }
         .btn-mark-read {
             background: linear-gradient(135deg, #15803d, #0f766e); color: #ffffff; border: none;
@@ -1152,6 +1156,7 @@
             </div>
         </div>
         <div id="quran-page-content" class="quran-page-body">جاري تحميل الصفحة...</div>
+        <div id="quran-repeat-notice" class="quran-repeat-notice hidden"></div>
         <div id="quran-session-bar" class="quran-session-bar hidden"></div>
         <div class="quran-modal-footer">
             <button type="button" id="prev-page-btn" class="btn-secondary">→ السابق</button>
@@ -1790,10 +1795,10 @@
                 .filter(n => Number.isFinite(n) && n >= 1 && n <= QURAN_TOTAL_PAGES)
         );
 
-        // لو الحساب قديم وعنده totalPages > 0 لكن مصفوفة khatmaPagesRead فاضية، نعتبر الصفحات من 1 لحد رصيده الحالي مقروءة بالفعل
+        // لو الحساب قديم وعنده totalPages > 0 ولسه مفيش سجل صفحات مفصل يغطيه، نعتبر 1..currentCyclePages مقروءة
         const totalP = Number(userProfile?.totalPages || 0);
         const currentCyclePages = totalP % QURAN_TOTAL_PAGES;
-        if (merged.size === 0 && currentCyclePages > 0) {
+        if (currentCyclePages > 0 && merged.size < currentCyclePages) {
             for (let p = 1; p <= currentCyclePages; p++) {
                 merged.add(p);
             }
@@ -2317,6 +2322,7 @@
     const quranPageContent = document.getElementById('quran-page-content');
     const readerPageNumEl = document.getElementById('reader-page-num');
     const readerSurahTitleEl = document.getElementById('reader-surah-title');
+    const repeatNoticeEl = document.getElementById('quran-repeat-notice');
     const sessionBarEl = document.getElementById('quran-session-bar');
     const markReadNextBtn = document.getElementById('mark-read-next-btn');
 
@@ -2410,13 +2416,22 @@
         const khatmaSet = getKhatmaReadPagesSet();
         const isAlreadyReadInKhatma = khatmaSet.has(safePage);
 
+        if (repeatNoticeEl) {
+            if (isAlreadyReadInKhatma) {
+                repeatNoticeEl.textContent = `⭐ أنت قرأت الصفحة ${safePage} من قبل — اقرأها وخد بونص (+1 نقطة ولا تُحسب في الختمة)`;
+                repeatNoticeEl.classList.remove('hidden');
+            } else {
+                repeatNoticeEl.classList.add('hidden');
+            }
+        }
+
         if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getKahfCycleId()) {
             markReadNextBtn.textContent = isAlreadyReadInKhatma
                 ? "✅ أتممت الكهف! (+1 إعادة +12 بونص جمعة 🎉)"
                 : "✅ أتممت سورة الكهف! استلم +12 نقطة بونص 🎉";
             markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
         } else if (isAlreadyReadInKhatma) {
-            markReadNextBtn.textContent = "⭐ إعادة (تُحسب بونص) ← التالية";
+            markReadNextBtn.textContent = "⭐ اقرأها وخد بونص ← التالية";
             markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
         } else {
             markReadNextBtn.textContent = "✅ قرأتها ← التالية";
@@ -2511,7 +2526,6 @@
             const rangeText = `صفحة ${sessionStartPage}${totalInSession > 1 ? ` إلى ${endPage}` : ''}`;
             const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
 
-            // 1) تسجيل الصفحات الجديدة في الختمة
             if (newPagesToLog > 0) {
                 const noteStr = wasKahfMode
                     ? `سورة الكهف يوم الجمعة (${rangeText})`
@@ -2541,7 +2555,6 @@
                 }
             }
 
-            // 2) تسجيل الصفحات المكررة كبونص فقط (لا تزيد الختمة)
             if (repeatBonusToLog > 0 && navigator.onLine) {
                 const repeatNote = wasKahfMode
                     ? `🔁 إعادة سورة الكهف (${repeatBonusToLog} ص بونص — خارج عداد الختمة)`
@@ -2633,7 +2646,6 @@
                 newLastStreakDate = today;
             }
 
-            // التحقق: هل الصفحة مقروءة من قبل في الختمة الحالية (بما فيها الصفحات القديمة)?
             const repeatBonusPoints = isRepeatPage ? 1 : 0;
             const totalBonusToAdd = (earnedKahfBonusNow ? KAHF_BONUS_POINTS : 0) + whiteDaysRes.bonusPoints + repeatBonusPoints;
 
@@ -2645,22 +2657,19 @@
             };
 
             if (isRepeatPage) {
-                // لا تُحسب في الختمة — تُضاف كبونص فقط
                 sessionRepeatBonusPages += 1;
                 if (!Array.isArray(userProfile.khatmaPagesRead) || userProfile.khatmaPagesRead.length === 0) {
-                    updates.khatmaPagesRead = Array.from(khatmaSet);
+                    const arr = Array.from(khatmaSet);
+                    updates.khatmaPagesRead = arr;
+                    userProfile.khatmaPagesRead = arr;
                 }
             } else {
-                // صفحة جديدة تُحسب في الختمة
                 updates.totalPages = increment(1);
                 khatmaSet.add(readerCurrentPage);
-                if (khatmaSet.size >= QURAN_TOTAL_PAGES) {
-                    updates.khatmaPagesRead = []; // بداية ختمة جديدة بعد إتمام 604 صفحة
-                    saveKhatmaReadPagesLocally(new Set());
-                } else {
-                    updates.khatmaPagesRead = Array.from(khatmaSet);
-                    saveKhatmaReadPagesLocally(khatmaSet);
-                }
+                const nextArr = khatmaSet.size >= QURAN_TOTAL_PAGES ? [] : Array.from(khatmaSet);
+                updates.khatmaPagesRead = nextArr;
+                userProfile.khatmaPagesRead = nextArr;
+                saveKhatmaReadPagesLocally(khatmaSet.size >= QURAN_TOTAL_PAGES ? new Set() : khatmaSet);
                 sessionReadPages += 1;
             }
 

@@ -1773,12 +1773,46 @@
         }
     }
 
+    // --- دالة موحدة لمعرفة الصفحات المقروءة في الختمة الحالية (تدعم الحسابات القديمة + الأوفلاين) ---
+    function getKhatmaReadPagesSet() {
+        const remoteList = Array.isArray(userProfile?.khatmaPagesRead) ? userProfile.khatmaPagesRead : [];
+        let localList = [];
+        try {
+            localList = JSON.parse(localStorage.getItem('sohbatKhatmaPagesRead') || '[]');
+            if (!Array.isArray(localList)) localList = [];
+        } catch {
+            localList = [];
+        }
+
+        const merged = new Set(
+            [...remoteList, ...localList]
+                .map(n => Number(n))
+                .filter(n => Number.isFinite(n) && n >= 1 && n <= QURAN_TOTAL_PAGES)
+        );
+
+        // لو الحساب قديم وعنده totalPages > 0 لكن مصفوفة khatmaPagesRead فاضية، نعتبر الصفحات من 1 لحد رصيده الحالي مقروءة بالفعل
+        const totalP = Number(userProfile?.totalPages || 0);
+        const currentCyclePages = totalP % QURAN_TOTAL_PAGES;
+        if (merged.size === 0 && currentCyclePages > 0) {
+            for (let p = 1; p <= currentCyclePages; p++) {
+                merged.add(p);
+            }
+        }
+        return merged;
+    }
+
+    function saveKhatmaReadPagesLocally(pagesSet) {
+        try {
+            localStorage.setItem('sohbatKhatmaPagesRead', JSON.stringify(Array.from(pagesSet)));
+        } catch {}
+    }
+
     // --- ميزة المزامنة التلقائية أوفلاين (آمنة بدون أي لوب) ---
     let isSyncingOffline = false;
-    function queueOfflineReading(pages, note) {
+    function queueOfflineReading(pages, note, bonusPoints = 0) {
         if (!getBetaFlags().betaOfflineQueue) return;
         const queue = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
-        queue.push({ pages, note, date: getTodayStr(), time: Date.now() });
+        queue.push({ pages, bonusPoints, note, date: getTodayStr(), time: Date.now() });
         localStorage.setItem('offlineReadingsQueue', JSON.stringify(queue));
     }
 
@@ -1798,9 +1832,13 @@
 
             localStorage.setItem('offlineReadingsQueue', '[]');
             let totalSynced = 0;
+            let totalBonusSynced = 0;
 
             for (const item of queue) {
-                totalSynced += item.pages;
+                const p = item.pages || 0;
+                const b = item.bonusPoints || 0;
+                totalSynced += p;
+                totalBonusSynced += b;
                 try {
                     const batchId = `${currentUser.uid}_offline_${item.time}`;
                     const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
@@ -1809,10 +1847,11 @@
                             uid: currentUser.uid,
                             groupId: gId,
                             batchId: batchId,
-                            type: "reading",
+                            type: b > 0 && p === 0 ? "bonus" : "reading",
                             name: userProfile.name,
                             photoURL: userProfile.photoURL || '',
-                            pages: item.pages,
+                            pages: p,
+                            bonusPoints: b,
                             note: item.note || 'قراءة أوفلاين (تمت المزامنة)',
                             createdAt: serverTimestamp()
                         });
@@ -1820,13 +1859,15 @@
                 } catch (e) {}
             }
 
-            if (totalSynced > 0) {
-                await updateDoc(doc(db, "users", currentUser.uid), {
-                    totalPages: increment(totalSynced),
+            if (totalSynced > 0 || totalBonusSynced > 0) {
+                const u = {
                     todayDate: getTodayStr(),
-                    todayPages: increment(totalSynced)
-                });
-                alert(`✅ رجع النت! تمت مزامنة ${totalSynced} صفحة قرأتها أوفلاين وإضافتها لليدر بورد 🎉`);
+                    todayPages: increment(totalSynced + totalBonusSynced)
+                };
+                if (totalSynced > 0) u.totalPages = increment(totalSynced);
+                if (totalBonusSynced > 0) u.bonusPoints = increment(totalBonusSynced);
+                await updateDoc(doc(db, "users", currentUser.uid), u);
+                alert(`✅ رجع النت! تمت مزامنة ${totalSynced} صفحة جديدة + ${totalBonusSynced} بونص إعادة وإضافتها لليدر بورد 🎉`);
             }
         } finally {
             isSyncingOffline = false;
@@ -2205,6 +2246,7 @@
         try {
             localStorage.setItem('sohbatQuranLastPage', '1');
             localStorage.removeItem('sohbatQuranBookmarkDirty');
+            localStorage.removeItem('sohbatKhatmaPagesRead');
             await updateDoc(doc(db, "users", currentUser.uid), {
                 todayDate: getTodayStr(),
                 todayPages: 0,
@@ -2365,7 +2407,7 @@
         }
         readerSurahTitleEl.textContent = currentSurahName;
 
-        const khatmaSet = new Set(Array.isArray(userProfile?.khatmaPagesRead) ? userProfile.khatmaPagesRead : []);
+        const khatmaSet = getKhatmaReadPagesSet();
         const isAlreadyReadInKhatma = khatmaSet.has(safePage);
 
         if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getKahfCycleId()) {
@@ -2475,7 +2517,7 @@
                     ? `سورة الكهف يوم الجمعة (${rangeText})`
                     : `من المصحف التفاعلي (${rangeText})`;
                 if (!navigator.onLine) {
-                    queueOfflineReading(newPagesToLog, noteStr);
+                    queueOfflineReading(newPagesToLog, noteStr, 0);
                 } else {
                     try {
                         const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
@@ -2494,7 +2536,7 @@
                         }
                     } catch (err) {
                         console.error("Session log error:", err);
-                        queueOfflineReading(newPagesToLog, noteStr);
+                        queueOfflineReading(newPagesToLog, noteStr, 0);
                     }
                 }
             }
@@ -2544,13 +2586,22 @@
 
     markReadNextBtn.addEventListener('click', async () => {
         const nextPage = readerCurrentPage < QURAN_TOTAL_PAGES ? readerCurrentPage + 1 : 1;
+        const khatmaSet = getKhatmaReadPagesSet();
+        const isRepeatPage = khatmaSet.has(readerCurrentPage);
 
         if (!navigator.onLine || !currentUser || !userProfile) {
-            sessionReadPages += 1;
+            if (isRepeatPage) {
+                sessionRepeatBonusPages += 1;
+                queueOfflineReading(0, `🔁 إعادة قراءة أوفلاين (ص ${readerCurrentPage})`, 1);
+            } else {
+                sessionReadPages += 1;
+                khatmaSet.add(readerCurrentPage);
+                saveKhatmaReadPagesLocally(khatmaSet);
+                queueOfflineReading(1, `قراءة أوفلاين من المصحف (ص ${readerCurrentPage})`, 0);
+            }
             if (!isKahfMode) {
                 await persistBookmarkPage(nextPage);
             }
-            queueOfflineReading(1, `قراءة أوفلاين من المصحف (ص ${readerCurrentPage})`);
             updateSessionBar();
             await loadQuranPage(nextPage);
             return;
@@ -2582,10 +2633,7 @@
                 newLastStreakDate = today;
             }
 
-            // التحقق: هل الصفحة مقروءة من قبل في الختمة الحالية؟
-            const readPagesList = Array.isArray(userProfile.khatmaPagesRead) ? userProfile.khatmaPagesRead : [];
-            const isRepeatPage = readPagesList.includes(readerCurrentPage);
-
+            // التحقق: هل الصفحة مقروءة من قبل في الختمة الحالية (بما فيها الصفحات القديمة)?
             const repeatBonusPoints = isRepeatPage ? 1 : 0;
             const totalBonusToAdd = (earnedKahfBonusNow ? KAHF_BONUS_POINTS : 0) + whiteDaysRes.bonusPoints + repeatBonusPoints;
 
@@ -2599,13 +2647,19 @@
             if (isRepeatPage) {
                 // لا تُحسب في الختمة — تُضاف كبونص فقط
                 sessionRepeatBonusPages += 1;
+                if (!Array.isArray(userProfile.khatmaPagesRead) || userProfile.khatmaPagesRead.length === 0) {
+                    updates.khatmaPagesRead = Array.from(khatmaSet);
+                }
             } else {
                 // صفحة جديدة تُحسب في الختمة
                 updates.totalPages = increment(1);
-                if (readPagesList.length + 1 >= QURAN_TOTAL_PAGES) {
+                khatmaSet.add(readerCurrentPage);
+                if (khatmaSet.size >= QURAN_TOTAL_PAGES) {
                     updates.khatmaPagesRead = []; // بداية ختمة جديدة بعد إتمام 604 صفحة
+                    saveKhatmaReadPagesLocally(new Set());
                 } else {
-                    updates.khatmaPagesRead = arrayUnion(readerCurrentPage);
+                    updates.khatmaPagesRead = Array.from(khatmaSet);
+                    saveKhatmaReadPagesLocally(khatmaSet);
                 }
                 sessionReadPages += 1;
             }
@@ -3275,7 +3329,7 @@
         if (!pagesAdded || pagesAdded < 1) return;
 
         if (!navigator.onLine || !currentUser || !userProfile) {
-            queueOfflineReading(pagesAdded, noteText);
+            queueOfflineReading(pagesAdded, noteText, 0);
             document.getElementById('pages-input').value = '';
             document.getElementById('note-input').value = '';
             formStatus.textContent = `📥 تم حفظ ${pagesAdded} صفحة أوفلاين! هتتضاف لليدر بورد أول ما النت يرجع.`;
@@ -3611,7 +3665,7 @@
                 if (markBtn) markBtn.onclick = () => {
                     const next = offlinePage < QURAN_TOTAL_PAGES ? offlinePage + 1 : 1;
                     const q = JSON.parse(localStorage.getItem('offlineReadingsQueue') || '[]');
-                    q.push({ pages: 1, note: `قراءة أوفلاين (ص ${offlinePage})`, time: Date.now() });
+                    q.push({ pages: 1, bonusPoints: 0, note: `قراءة أوفلاين (ص ${offlinePage})`, time: Date.now() });
                     localStorage.setItem('offlineReadingsQueue', JSON.stringify(q));
                     localStorage.setItem('sohbatQuranBookmarkDirty', '1');
                     renderOfflinePage(next);

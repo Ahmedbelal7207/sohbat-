@@ -422,7 +422,6 @@
         .btn-open-quran:active { transform: scale(0.98); }
         .quran-bookmark-badge { background: rgba(255, 255, 255, 0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; }
 
-        /* واجهة المصحف النصي الثابتة الشبيهة بمصحف المدينة */
         .quran-modal {
             position: fixed; inset: 0; background: #f3ead3; z-index: 10000;
             display: flex; flex-direction: column; padding: 10px; align-items: center;
@@ -809,7 +808,6 @@
     </div>
 
     <div id="app-section" class="hidden">
-        <!-- بانر تذكير يوم 12 هجري وبونص الأيام البيض (13، 14، 15 خارج رمضان) -->
         <div id="white-days-banner" class="white-days-banner hidden">
             <h3 id="white-days-title">🌕 تذكير الأيام البيض</h3>
             <p id="white-days-sub"></p>
@@ -1138,6 +1136,10 @@
             </div>
         </div>
 
+        <button type="button" id="reset-khatma-pages-only-btn" class="btn-secondary" style="margin-bottom: 8px; color: #b45309; background: #fffbeb; border-color: #fde68a;">
+            🧹 تصفير سجل صفحات الختمة فقط (مع بقاء نقطك)
+        </button>
+
         <button type="button" id="menu-close-btn" class="btn-secondary" style="margin-top: 4px;">إلغاء</button>
     </div>
 </div>
@@ -1227,11 +1229,10 @@
     const KAHF_START_PAGE = 293;
     const KAHF_END_PAGE = 304;
     const KAHF_BONUS_POINTS = 12;
-    const OWNER_SIM_KEY = 'sohbatOwnerSimMode'; // 'real' | 'friday' | 'ramadan'
+    const OWNER_SIM_KEY = 'sohbatOwnerSimMode';
 
-    // --- إعدادات الأيام البيض (13، 14، 15 هجري خارج رمضان) ---
     const SOHBAT_HIJRI_OFFSET_KEY = 'sohbat_hijri_offset_days';
-    const WHITE_DAYS_THRESHOLD = 15; // بعد 3/4 جزء (15 صفحة) الصفحة بتتحسب بنقطتين (+1 بونص إضافي)
+    const WHITE_DAYS_THRESHOLD = 15;
 
     function getHijriOffsetDays() {
         const raw = Number(localStorage.getItem(SOHBAT_HIJRI_OFFSET_KEY) || 0);
@@ -1520,8 +1521,8 @@
     let unsubscribeFeed = null;
 
     let readerCurrentPage = 1;
-    let sessionReadPages = 0;       // صفحات جديدة (فريدة في الختمة)
-    let sessionRepeatBonusPages = 0; // صفحات مكررة (تحسب كبونص فقط)
+    let sessionReadPages = 0;
+    let sessionRepeatBonusPages = 0;
     let sessionStartPage = null;
     let isKahfMode = false;
 
@@ -1555,7 +1556,6 @@
     const authSection = document.getElementById('auth-section');
     const appSection = document.getElementById('app-section');
 
-    // --- لوحة إعدادات صاحب التطبيق (Owner Panel بالـ UID فقط) ---
     const OWNER_UID = "n276hnFrOvdqDlcoo3MOPjZ336g1";
     const OWNER_FLAGS_KEY = 'sohbatBetaFlags';
     const DEFAULT_FLAGS = {
@@ -1751,7 +1751,6 @@
         sessionStorage.setItem('dismissedKahfPopup_' + getKahfCycleId(), '1');
     });
 
-    // --- دوال موحدة لقراءة وحفظ علامة الوقوف (أونلاين + أوفلاين) ---
     function getSavedBookmarkPage() {
         const localPage = parseInt(localStorage.getItem('sohbatQuranLastPage') || '1', 10) || 1;
         const remotePage = (userProfile && typeof userProfile.lastReadPage === 'number') ? userProfile.lastReadPage : 1;
@@ -1778,7 +1777,7 @@
         }
     }
 
-    // --- دالة موحدة لمعرفة الصفحات المقروءة في الختمة الحالية (تدعم الحسابات القديمة + الأوفلاين) ---
+    // --- دالة موحدة لمعرفة الصفحات المقروءة فعلياً في الختمة الحالية (بدون افتراض 1..currentCyclePages) ---
     function getKhatmaReadPagesSet() {
         const remoteList = Array.isArray(userProfile?.khatmaPagesRead) ? userProfile.khatmaPagesRead : [];
         let localList = [];
@@ -1789,21 +1788,11 @@
             localList = [];
         }
 
-        const merged = new Set(
+        return new Set(
             [...remoteList, ...localList]
                 .map(n => Number(n))
                 .filter(n => Number.isFinite(n) && n >= 1 && n <= QURAN_TOTAL_PAGES)
         );
-
-        // لو الحساب قديم وعنده totalPages > 0 ولسه مفيش سجل صفحات مفصل يغطيه، نعتبر 1..currentCyclePages مقروءة
-        const totalP = Number(userProfile?.totalPages || 0);
-        const currentCyclePages = totalP % QURAN_TOTAL_PAGES;
-        if (currentCyclePages > 0 && merged.size < currentCyclePages) {
-            for (let p = 1; p <= currentCyclePages; p++) {
-                merged.add(p);
-            }
-        }
-        return merged;
     }
 
     function saveKhatmaReadPagesLocally(pagesSet) {
@@ -1812,7 +1801,6 @@
         } catch {}
     }
 
-    // --- ميزة المزامنة التلقائية أوفلاين (آمنة بدون أي لوب) ---
     let isSyncingOffline = false;
     function queueOfflineReading(pages, note, bonusPoints = 0) {
         if (!getBetaFlags().betaOfflineQueue) return;
@@ -1882,7 +1870,6 @@
     window.addEventListener('online', syncOfflineReadings);
     setTimeout(syncOfflineReadings, 4000);
 
-    // --- المصحف النصي الثابت (بدون صور) + تحميل محلي من quran-604.json ---
     const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';
     const dlBtn = document.getElementById('download-quran-offline-btn');
     const dlBox = document.getElementById('offline-download-progress');
@@ -2372,6 +2359,25 @@
         openQuranAtPage(startPage, isKahfSelected);
     });
 
+    document.getElementById('reset-khatma-pages-only-btn')?.addEventListener('click', async () => {
+        if (!confirm("هل تريد تصفير سجل صفحات الختمة المقروءة في الختمة الحالية فقط؟\nملاحظة: نقطك، إجمالي صفحاتك، البونص، والستريك مش هيتغيروا خالص!")) return;
+
+        localStorage.removeItem('sohbatKhatmaPagesRead');
+        if (userProfile) {
+            userProfile.khatmaPagesRead = [];
+        }
+        if (currentUser && navigator.onLine) {
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), { khatmaPagesRead: [] });
+            } catch (err) {
+                alert("حدث خطأ أثناء تصفير السجل على السيرفر: " + err.message);
+                return;
+            }
+        }
+        alert("✅ تم تصفير سجل صفحات الختمة فقط بنجاح مع الحفاظ على كل نقطك ورصيدك!");
+        quranOpenMenuModal.classList.add('hidden');
+    });
+
     document.getElementById('menu-close-btn').addEventListener('click', () => {
         quranOpenMenuModal.classList.add('hidden');
     });
@@ -2658,11 +2664,6 @@
 
             if (isRepeatPage) {
                 sessionRepeatBonusPages += 1;
-                if (!Array.isArray(userProfile.khatmaPagesRead) || userProfile.khatmaPagesRead.length === 0) {
-                    const arr = Array.from(khatmaSet);
-                    updates.khatmaPagesRead = arr;
-                    userProfile.khatmaPagesRead = arr;
-                }
             } else {
                 updates.totalPages = increment(1);
                 khatmaSet.add(readerCurrentPage);
@@ -3528,12 +3529,10 @@
 </script>
 
 <script>
-    // تسجيل Service Worker
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(console.error);
     }
 
-    // وضع الأوفلاين المستقل (يشتغل حتى لو فشل تحميل Firebase SDK)
     (function () {
         const QURAN_TOTAL_PAGES = 604;
         const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';

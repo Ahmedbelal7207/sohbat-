@@ -68,7 +68,7 @@
             --whatsapp-hover: #1ebe5d;
         }
 
-* {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -1515,7 +1515,8 @@
     let unsubscribeFeed = null;
 
     let readerCurrentPage = 1;
-    let sessionReadPages = 0;
+    let sessionReadPages = 0;       // صفحات جديدة (فريدة في الختمة)
+    let sessionRepeatBonusPages = 0; // صفحات مكررة (تحسب كبونص فقط)
     let sessionStartPage = null;
     let isKahfMode = false;
 
@@ -1990,6 +1991,7 @@
                                 todayPages: 0,
                                 totalPages: 0,
                                 bonusPoints: 0,
+                                khatmaPagesRead: [],
                                 lastReadPage: 1,
                                 groupIds: [],
                                 createdAt: serverTimestamp()
@@ -2211,6 +2213,7 @@
                 lastKahfBonusDate: "",
                 totalPages: 0,
                 bonusPoints: 0,
+                khatmaPagesRead: [],
                 lastReadPage: 1
             });
             alert("✅ تم تصفير رصيدك الشخصي بنجاح!");
@@ -2287,6 +2290,7 @@
         quranOpenMenuModal.classList.add('hidden');
         isKahfMode = kahfModeFlag;
         sessionReadPages = 0;
+        sessionRepeatBonusPages = 0;
         sessionStartPage = safePage;
         updateSessionBar();
         quranModal.classList.remove('hidden');
@@ -2325,10 +2329,17 @@
     });
 
     function updateSessionBar() {
-        if (sessionReadPages > 0) {
-            sessionBarEl.textContent = isKahfMode
-                ? `🕌 وضع سورة الكهف (${sessionReadPages}/12 ص) — علامتك الأصلية محفوظة ولن تتغير`
-                : `✨ قرأت في هذه الجلسة: ${formatQuranProgress(sessionReadPages)} (تُسجّل في الجروب عند الإغلاق أو المزامنة)`;
+        const totalSession = sessionReadPages + sessionRepeatBonusPages;
+        if (totalSession > 0) {
+            if (isKahfMode) {
+                const extraNote = sessionRepeatBonusPages > 0 ? ` (${sessionRepeatBonusPages} ص بونص إعادة)` : '';
+                sessionBarEl.textContent = `🕌 وضع سورة الكهف (${totalSession}/12 ص)${extraNote} — علامتك الأصلية محفوظة`;
+            } else {
+                const parts = [];
+                if (sessionReadPages > 0) parts.push(`${formatQuranProgress(sessionReadPages)} في الختمة`);
+                if (sessionRepeatBonusPages > 0) parts.push(`⭐ ${sessionRepeatBonusPages} ص بونص إعادة`);
+                sessionBarEl.textContent = `✨ جلسة اليوم: ${parts.join(' + ')} (تُسجّل في الجروب عند الإغلاق)`;
+            }
             sessionBarEl.classList.remove('hidden');
         } else if (isKahfMode) {
             sessionBarEl.textContent = '🕌 وضع سورة الكهف — علامتك الأصلية في المصحف محفوظة ولن تتغير';
@@ -2354,8 +2365,16 @@
         }
         readerSurahTitleEl.textContent = currentSurahName;
 
+        const khatmaSet = new Set(Array.isArray(userProfile?.khatmaPagesRead) ? userProfile.khatmaPagesRead : []);
+        const isAlreadyReadInKhatma = khatmaSet.has(safePage);
+
         if ((isKahfMode || isTodayFriday()) && safePage === KAHF_END_PAGE && userProfile && userProfile.lastKahfBonusDate !== getKahfCycleId()) {
-            markReadNextBtn.textContent = "✅ أتممت سورة الكهف! استلم +12 نقطة بونص 🎉";
+            markReadNextBtn.textContent = isAlreadyReadInKhatma
+                ? "✅ أتممت الكهف! (+1 إعادة +12 بونص جمعة 🎉)"
+                : "✅ أتممت سورة الكهف! استلم +12 نقطة بونص 🎉";
+            markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
+        } else if (isAlreadyReadInKhatma) {
+            markReadNextBtn.textContent = "⭐ إعادة (تُحسب بونص) ← التالية";
             markReadNextBtn.style.background = "linear-gradient(135deg, #d97706, #b45309)";
         } else {
             markReadNextBtn.textContent = "✅ قرأتها ← التالية";
@@ -2438,41 +2457,73 @@
             await persistBookmarkPage(readerCurrentPage);
         }
 
-        if (sessionReadPages > 0 && currentUser && userProfile) {
-            const pagesToLog = sessionReadPages;
-            const endPage = wasKahfMode ? Math.min(KAHF_END_PAGE, readerCurrentPage) : Math.max(1, readerCurrentPage - 1);
-            const noteStr = wasKahfMode
-                ? `سورة الكهف يوم الجمعة (صفحة ${sessionStartPage} إلى ${endPage})`
-                : `من المصحف التفاعلي (صفحة ${sessionStartPage}${pagesToLog > 1 ? ` إلى ${endPage}` : ''})`;
-            sessionReadPages = 0;
-            updateSessionBar();
+        const newPagesToLog = sessionReadPages;
+        const repeatBonusToLog = sessionRepeatBonusPages;
+        sessionReadPages = 0;
+        sessionRepeatBonusPages = 0;
+        updateSessionBar();
 
-            if (!navigator.onLine) {
-                queueOfflineReading(pagesToLog, noteStr);
-            } else {
+        if ((newPagesToLog > 0 || repeatBonusToLog > 0) && currentUser && userProfile) {
+            const totalInSession = newPagesToLog + repeatBonusToLog;
+            const endPage = wasKahfMode ? Math.min(KAHF_END_PAGE, readerCurrentPage) : Math.max(1, readerCurrentPage - 1);
+            const rangeText = `صفحة ${sessionStartPage}${totalInSession > 1 ? ` إلى ${endPage}` : ''}`;
+            const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+
+            // 1) تسجيل الصفحات الجديدة في الختمة
+            if (newPagesToLog > 0) {
+                const noteStr = wasKahfMode
+                    ? `سورة الكهف يوم الجمعة (${rangeText})`
+                    : `من المصحف التفاعلي (${rangeText})`;
+                if (!navigator.onLine) {
+                    queueOfflineReading(newPagesToLog, noteStr);
+                } else {
+                    try {
+                        const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+                        for (const gId of targetGroups) {
+                            await addDoc(collection(db, "achievements"), {
+                                uid: currentUser.uid,
+                                groupId: gId,
+                                batchId: batchId,
+                                type: "reading",
+                                name: userProfile.name,
+                                photoURL: userProfile.photoURL || '',
+                                pages: newPagesToLog,
+                                note: noteStr,
+                                createdAt: serverTimestamp()
+                            });
+                        }
+                    } catch (err) {
+                        console.error("Session log error:", err);
+                        queueOfflineReading(newPagesToLog, noteStr);
+                    }
+                }
+            }
+
+            // 2) تسجيل الصفحات المكررة كبونص فقط (لا تزيد الختمة)
+            if (repeatBonusToLog > 0 && navigator.onLine) {
+                const repeatNote = wasKahfMode
+                    ? `🔁 إعادة سورة الكهف (${repeatBonusToLog} ص بونص — خارج عداد الختمة)`
+                    : `🔁 إعادة قراءة (${repeatBonusToLog} ص بونص — ${rangeText})`;
                 try {
-                    const batchId = `${currentUser.uid}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-                    const targetGroups = userGroupsList.length > 0 ? userGroupsList.map(g => g.id) : ["none"];
+                    const repBatchId = `${currentUser.uid}_repeat_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
                     for (const gId of targetGroups) {
                         await addDoc(collection(db, "achievements"), {
                             uid: currentUser.uid,
                             groupId: gId,
-                            batchId: batchId,
-                            type: "reading",
+                            batchId: repBatchId,
+                            type: "bonus",
                             name: userProfile.name,
                             photoURL: userProfile.photoURL || '',
-                            pages: pagesToLog,
-                            note: noteStr,
+                            pages: 0,
+                            bonusPoints: repeatBonusToLog,
+                            note: repeatNote,
                             createdAt: serverTimestamp()
                         });
                     }
                 } catch (err) {
-                    console.error("Session log error:", err);
-                    queueOfflineReading(pagesToLog, noteStr);
+                    console.error("Repeat bonus log error:", err);
                 }
             }
-        } else {
-            updateSessionBar();
         }
     }
 
@@ -2531,15 +2582,33 @@
                 newLastStreakDate = today;
             }
 
-            const totalBonusToAdd = (earnedKahfBonusNow ? KAHF_BONUS_POINTS : 0) + whiteDaysRes.bonusPoints;
+            // التحقق: هل الصفحة مقروءة من قبل في الختمة الحالية؟
+            const readPagesList = Array.isArray(userProfile.khatmaPagesRead) ? userProfile.khatmaPagesRead : [];
+            const isRepeatPage = readPagesList.includes(readerCurrentPage);
+
+            const repeatBonusPoints = isRepeatPage ? 1 : 0;
+            const totalBonusToAdd = (earnedKahfBonusNow ? KAHF_BONUS_POINTS : 0) + whiteDaysRes.bonusPoints + repeatBonusPoints;
 
             const updates = {
                 todayDate: today,
                 todayPages: newTodayPages,
                 personalStreak: newStreak,
-                lastStreakDate: newLastStreakDate,
-                totalPages: increment(1)
+                lastStreakDate: newLastStreakDate
             };
+
+            if (isRepeatPage) {
+                // لا تُحسب في الختمة — تُضاف كبونص فقط
+                sessionRepeatBonusPages += 1;
+            } else {
+                // صفحة جديدة تُحسب في الختمة
+                updates.totalPages = increment(1);
+                if (readPagesList.length + 1 >= QURAN_TOTAL_PAGES) {
+                    updates.khatmaPagesRead = []; // بداية ختمة جديدة بعد إتمام 604 صفحة
+                } else {
+                    updates.khatmaPagesRead = arrayUnion(readerCurrentPage);
+                }
+                sessionReadPages += 1;
+            }
 
             if (!isKahfMode) {
                 localStorage.setItem('sohbatQuranLastPage', String(nextPage));
@@ -2556,7 +2625,6 @@
             }
 
             await updateDoc(doc(db, "users", currentUser.uid), updates);
-            sessionReadPages += 1;
 
             if (whiteDaysRes.bonusPoints > 0) {
                 const wdBatchId = `${currentUser.uid}_whitedays_${Date.now()}`;
@@ -2594,7 +2662,10 @@
                         createdAt: serverTimestamp()
                     });
                 }
-                alert("🎉 تقبل الله! أتممت قراءة سورة الكهف وحصلت على +12 نقطة بونص في الليدر بورد!\nعلامتك الأصلية في المصحف محفوظة كما هي.");
+                const extraRepeatMsg = isRepeatPage
+                    ? "\nلأنك قرأتها من قبل، اتحسبت كبونص إضافي ولم تزد عداد الختمة!"
+                    : "";
+                alert("🎉 تقبل الله! أتممت قراءة سورة الكهف وحصلت على +12 نقطة بونص في الليدر بورد!" + extraRepeatMsg + "\nعلامتك الأصلية في المصحف محفوظة كما هي.");
                 await closeQuranModal();
                 return;
             }

@@ -697,6 +697,38 @@
         }
         .zikr-close:hover { background: rgba(255, 255, 255, 0.3); }
 
+        .guide-toast-card {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            max-width: 320px;
+            width: calc(100% - 36px);
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 12px 14px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+            z-index: 9998;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transform: translateY(140%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s ease, opacity 0.3s ease;
+        }
+        .guide-toast-card.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .guide-toast-body { flex: 1; font-size: 0.85rem; line-height: 1.55; color: var(--text-main); }
+        .guide-toast-body strong { display: block; color: var(--primary); font-size: 0.9rem; margin-bottom: 2px; }
+        .guide-toast-close {
+            background: #f1f5f9; border: none; color: var(--text-muted); width: 26px; height: 26px;
+            border-radius: 50%; cursor: pointer; font-weight: 800; flex-shrink: 0;
+        }
+
         @media (min-width: 960px) {
             body { padding: 24px 28px 50px; }
             .container { max-width: 1120px; }
@@ -1204,6 +1236,14 @@
         </div>
     </div>
     <button type="button" id="zikr-close-btn" class="zikr-close" aria-label="إغلاق">×</button>
+</div>
+
+<div id="guide-toast-card" class="guide-toast-card" role="status" aria-live="polite">
+    <div class="guide-toast-body">
+        <strong id="guide-toast-title">💡 نصيحة سريعة</strong>
+        <span id="guide-toast-text">اضغط على «فتح المصحف» للقراءة المباشرة أوفلاين وحفظ علامتك تلقائياً.</span>
+    </div>
+    <button type="button" id="guide-toast-close" class="guide-toast-close" aria-label="إغلاق">×</button>
 </div>
 
 <script type="module">
@@ -2836,7 +2876,7 @@
 
                 let text = ayah.text || '';
                 if (ayah.numberInSurah === 1 && surahNum !== 1 && surahNum !== 9) {
-                    text = text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '');
+                    text = stripLeadingBasmala(text);
                 }
 
                 bodyHtml += `${escapeHtml(text)}<span class="ayah-marker">${ayah.numberInSurah}</span>`;
@@ -2986,7 +3026,8 @@
         const yesterday = getYesterdayStr();
         const kahfCycleId = getKahfCycleId();
 
-        const earnedKahfBonusNow = (isKahfMode || isTodayFriday()) && readerCurrentPage === KAHF_END_PAGE && userProfile.lastKahfBonusDate !== kahfCycleId;
+        let earnedKahfBonusNow = false;
+        earnedKahfBonusNow = (isKahfMode || isTodayFriday()) && readerCurrentPage === KAHF_END_PAGE && userProfile.lastKahfBonusDate !== kahfCycleId;
 
         try {
             const prevTodayPages = (userProfile.todayDate === today) ? (userProfile.todayPages || 0) : 0;
@@ -3826,6 +3867,12 @@
         return div.innerHTML;
     }
 
+    function stripLeadingBasmala(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/^\s*[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\uFEFF]*[ب][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[س][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ه][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ر][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ح][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ن][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ر][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ح][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ي][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u, '');
+    }
+
     const azkarList = [
         "لا حول ولا قوة إلا بالله العلي العظيم 🌿",
         "سبحان الله وبحمده، سبحان الله العظيم ✨",
@@ -3877,6 +3924,18 @@
     document.getElementById('zikr-close-btn').addEventListener('click', hideZikrToast);
     document.getElementById('zikr-toast-body').addEventListener('click', hideZikrToast);
     setInterval(showZikrToast, 60000);
+
+    const guideToast = document.getElementById('guide-toast-card');
+    const guideCloseBtn = document.getElementById('guide-toast-close');
+    if (guideToast && guideCloseBtn) {
+        guideCloseBtn.addEventListener('click', () => {
+            guideToast.classList.remove('show');
+            localStorage.setItem('sohbat_guide_toast_seen_v1', '1');
+        });
+        if (!localStorage.getItem('sohbat_guide_toast_seen_v1')) {
+            setTimeout(() => guideToast.classList.add('show'), 3500);
+        }
+    }
 </script>
 
 <script>
@@ -3889,6 +3948,12 @@
         const QURAN_TEXT_CACHE_PREFIX = 'sohbat_quran_page_v1_';
         let bundledPromise = null;
         let offlinePage = 1;
+
+        function stripLeadingBasmalaOffline(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/^\s*[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\uFEFF]*[ب][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[س][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ه][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ر][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ح][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ن][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s+[اأإٱ][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ل][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ر][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ح][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[ي][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*[م][\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]*\s*/u, '');
+        }
 
         function enterOfflineUI() {
             const loading = document.getElementById('loading-screen');
@@ -3970,7 +4035,7 @@
                 }
                 let text = a.text || '';
                 if (a.numberInSurah === 1 && sNum !== 1 && sNum !== 9) {
-                    text = text.replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/u, '');
+                    text = stripLeadingBasmalaOffline(text);
                 }
                 html += `${text}<span class="ayah-marker">${a.numberInSurah}</span>`;
             });

@@ -1062,6 +1062,21 @@
     </div>
 </div>
 
+<!-- إشعار منبثق للعضو لو اتسجل عليه غرامة تلقائية -->
+<div id="user-fine-popup-modal" class="kahf-popup-overlay hidden" role="dialog" aria-modal="true">
+    <div class="kahf-popup-card" style="background:#fff7ed;border-color:#f97316;">
+        <div class="kahf-popup-icon">😅🫙</div>
+        <h2 style="color:#9a3412;">اتسجل عليك غرامة 10 جنيه!</h2>
+        <p id="user-fine-popup-text" style="color:#7c2d12;">
+            شكلك نسيت تقرأ ورد أمس، فاتسجل عليك 10 جنيه في برطمان الصدقة. شد حيلك النهارده!
+        </p>
+        <div class="kahf-popup-actions">
+            <button type="button" id="user-fine-open-jar-btn" class="btn-submit" style="background:#ea580c;">افتح البرطمان</button>
+            <button type="button" id="user-fine-close-btn" class="btn-secondary">حاضر، هقرأ النهارده</button>
+        </div>
+    </div>
+</div>
+
 <!-- لوحة إعدادات صاحب التطبيق (Owner) -->
 <div id="owner-modal" class="quran-menu-overlay hidden" role="dialog" aria-modal="true">
     <div class="quran-menu-card" style="max-width:460px;max-height:88vh;overflow-y:auto;">
@@ -1718,6 +1733,105 @@
         activeGroupDataCache.charityJarEntries = entries;
         updateCharityJarBarUI(activeGroupDataCache);
         renderCharityJarModal();
+    }
+
+    let isAutoFiningRunning = false;
+
+    function maybeShowUserAutoFinePopup(groupId, groupData) {
+        if (!currentUser || !groupId || !groupData) return;
+        const entries = Array.isArray(groupData.charityJarEntries) ? groupData.charityJarEntries : [];
+        const yesterday = getYesterdayStr();
+
+        const myAutoFine = entries.find(e =>
+            e.uid === currentUser.uid &&
+            e.date === yesterday &&
+            String(e.id || '').startsWith('auto_')
+        );
+        if (!myAutoFine) return;
+
+        const seenKey = `sohbat_seen_fine_${myAutoFine.id}`;
+        if (localStorage.getItem(seenKey)) return;
+
+        localStorage.setItem(seenKey, '1');
+        const textEl = document.getElementById('user-fine-popup-text');
+        if (textEl) {
+            textEl.textContent = `شكلك نسيت تقرأ ورد أمس (${yesterday}) في مجموعة "${groupData.name || ''}"، فاتسجل عليك ${myAutoFine.amount || FINE_AMOUNT} جنيه في برطمان الصدقة. شد حيلك النهارده عشان الستريك!`;
+        }
+        document.getElementById('user-fine-popup-modal')?.classList.remove('hidden');
+    }
+
+    document.getElementById('user-fine-open-jar-btn')?.addEventListener('click', () => {
+        document.getElementById('user-fine-popup-modal')?.classList.add('hidden');
+        renderCharityJarModal();
+        document.getElementById('charity-jar-modal')?.classList.remove('hidden');
+    });
+    document.getElementById('user-fine-close-btn')?.addEventListener('click', () => {
+        document.getElementById('user-fine-popup-modal')?.classList.add('hidden');
+    });
+
+    async function autoCheckAndApplyCharityFines(groupId, groupData, membersArray) {
+        if (!currentUser || !groupId || !groupData || !Array.isArray(membersArray) || membersArray.length === 0) return;
+        if (isAutoFiningRunning) return;
+
+        const today = getTodayStr();
+        const yesterday = getYesterdayStr();
+        const startDate = groupData.charityAutoFineStartDate || '';
+
+        if (!startDate) {
+            isAutoFiningRunning = true;
+            try {
+                await updateDoc(doc(db, 'groups', groupId), {
+                    charityAutoFineStartDate: today,
+                    charityAutoFinedKeys: Array.isArray(groupData.charityAutoFinedKeys) ? groupData.charityAutoFinedKeys : []
+                });
+            } catch (e) {
+                console.warn('Init charityAutoFineStartDate error:', e);
+            } finally {
+                isAutoFiningRunning = false;
+            }
+            return;
+        }
+
+        if (yesterday < startDate) return;
+
+        const finedKeys = Array.isArray(groupData.charityAutoFinedKeys) ? [...groupData.charityAutoFinedKeys] : [];
+        const finedKeysSet = new Set(finedKeys);
+        const existingEntries = Array.isArray(groupData.charityJarEntries) ? [...groupData.charityJarEntries] : [];
+        let addedCount = 0;
+
+        membersArray.forEach((m) => {
+            if (m.lastStreakDate === yesterday || m.lastStreakDate === today) return;
+
+            const fineKey = `${m.id}_${yesterday}`;
+            if (finedKeysSet.has(fineKey)) return;
+
+            finedKeysSet.add(fineKey);
+            finedKeys.push(fineKey);
+            existingEntries.push({
+                id: `auto_${m.id}_${yesterday}_${Math.floor(Math.random() * 1000)}`,
+                uid: m.id,
+                name: m.name || 'عضو',
+                amount: FINE_AMOUNT,
+                remaining: FINE_AMOUNT,
+                date: yesterday,
+                reason: 'تلقائي: تخلف عن ورد أمس'
+            });
+            addedCount++;
+        });
+
+        if (addedCount === 0) return;
+
+        isAutoFiningRunning = true;
+        try {
+            await updateDoc(doc(db, 'groups', groupId), {
+                charityJarEntries: existingEntries,
+                charityAutoFinedKeys: finedKeys
+            });
+        } catch (err) {
+            console.warn('Auto fine update error:', err);
+        } finally {
+            isAutoFiningRunning = false;
+        }
     }
 
     async function payout100FromJar() {
@@ -3081,6 +3195,8 @@
             streakBrokenByUids: [],
             charityJarEntries: [],
             charityJarPayouts: [],
+            charityAutoFineStartDate: getTodayStr(),
+            charityAutoFinedKeys: [],
             createdAt: serverTimestamp()
         });
         await updateDoc(doc(db, "users", currentUser.uid), { groupIds: arrayUnion(groupRef.id) });
@@ -3313,8 +3429,8 @@
             if (!gSnap.exists()) return;
             const groupData = gSnap.data();
 
-            // تحديث برطمان الصدقة تلقائياً
             updateCharityJarBarUI({ id: groupId, ...groupData });
+            maybeShowUserAutoFinePopup(groupId, groupData);
 
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
             document.getElementById('feed-section-title').textContent = `📜 أحدث قراءات: ${groupData.name}`;
@@ -3370,6 +3486,8 @@
 
                 membersArray.sort((a, b) => b.totalPoints - a.totalPoints);
                 activeGroupMembersCache = membersArray;
+                autoCheckAndApplyCharityFines(groupId, groupData, membersArray);
+
                 const topPoints = membersArray.length > 0 ? membersArray[0].totalPoints : 0;
 
                 membersArray.forEach((m, idx) => {

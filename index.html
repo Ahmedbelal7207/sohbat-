@@ -68,7 +68,7 @@
             --whatsapp-hover: #1ebe5d;
         }
 
-- {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -785,8 +785,8 @@
 
         <div id="charity-intro-banner" class="charity-intro-banner hidden">
             <div style="flex:1;min-width:200px;">
-                <h3>🫙 جديد: برطمان الصدقة في المجموعات!</h3>
-                <p>أي حد يتخلف عن ورد اليوم بيتسجل عليه 10 جنيه في البرطمان (من دلوقتي بس، مش بأثر رجعي). وأول ما البرطمان يكمل 100 جنيه نطلعها صدقة والباقي يكمّل في البرطمان!</p>
+                <h3>🎉 جديد وحصري: «برطمان العقوبات» وصل يا أبطال! 💸🏆</h3>
+                <p>بما إن النسيان والتسويف شغالين الله ينور، قررنا نقسّم الـ 10 جنيه غرامة نصّين بالعدل: <strong>5 جنيه لبرطمان الصدقة</strong> (شغال للخير ومش بيتصفّر أبداً)، و<strong>5 جنيه لبرطمان العقوبات</strong> (بيتحوّش لحد ما أول واحد يكمل ختمة وهو في المركز الأول يقوم واخده كله مكافأة وحلال عليه 🔥). شد حيلك واقرأ وردك بدل ما تكون أنت اللي بتدفع الجائزة لغيرك! 😉</p>
             </div>
             <button type="button" id="charity-intro-dismiss-btn" class="btn-submit" style="width:auto;padding:8px 14px;background:#0891b2;">فهمت 👍</button>
         </div>
@@ -984,6 +984,15 @@
                             <span class="jar-amount-badge" id="jar-bar-amount">0 ج</span>
                         </button>
 
+                        <button type="button" id="open-penalty-jar-btn" class="jar-bar-btn" style="background:linear-gradient(135deg,#fefce8,#fef3c7);border-color:#d97706;">
+                            <span class="jar-icon-wrap">🏆</span>
+                            <div class="jar-info">
+                                <div class="jar-title" id="penalty-jar-bar-title" style="color:#92400e;">برطمان العقوبات (الجائزة)</div>
+                                <div class="jar-sub" id="penalty-jar-bar-sub" style="color:#b45309;">الجولة 1 • لأول من يكمل الختمة وهو المركز الأول</div>
+                            </div>
+                            <span class="jar-amount-badge" id="penalty-jar-bar-amount" style="border-color:#d97706;color:#92400e;">0 ج</span>
+                        </button>
+
                         <div class="group-streak-banner" id="group-streak-banner">
                             <div style="min-width: 0;">
                                 <div style="font-weight: 800; font-size: 0.95rem;">🔥 ستريك المجموعة الجماعي</div>
@@ -1059,12 +1068,12 @@
         </div>
 
         <div id="jar-admin-add-box" class="quran-menu-option hidden">
-            <label>➕ تسجيل غرامة يدوية (10 جنيه - للمشرف)</label>
+            <label>➕ تسجيل غرامة يدوية (10 ج: 5 صدقة + 5 عقوبات - للمشرف)</label>
             <div class="quran-menu-row" style="margin-bottom:6px;">
                 <select id="jar-member-select"></select>
                 <button type="button" id="jar-add-fine-btn" style="background:#d97706;">غرامة 10 ج</button>
             </div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">بتتسجل من تاريخ اليوم فقط، وممكن تحذف أي غرامة بالغلط من السجل بالأسفل.</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">بتتسجل من تاريخ اليوم فقط (5 ج صدقة + 5 ج برطمان عقوبات)، وممكن تحذف أي غرامة بالغلط من السجل بالأسفل.</div>
         </div>
 
         <div class="quran-menu-option">
@@ -1078,6 +1087,27 @@
         </div>
 
         <button type="button" id="charity-jar-close-btn" class="btn-secondary">إغلاق</button>
+    </div>
+</div>
+
+<!-- نافذة تفاصيل برطمان العقوبات -->
+<div id="penalty-jar-modal" class="quran-menu-overlay hidden" role="dialog" aria-modal="true">
+    <div class="quran-menu-card" style="max-width:460px;max-height:88vh;overflow-y:auto;border-color:#d97706;">
+        <h3 style="color:#b45309;">🏆 برطمان العقوبات (الجائزة)</h3>
+        <div class="quran-menu-option" style="text-align:center;">
+            <div style="font-size:0.84rem;color:var(--text-muted);font-weight:700;" id="penalty-modal-round-label">جائزة الجولة 1 (الهدف: 604 صفحة)</div>
+            <div id="penalty-modal-total" style="font-size:1.7rem;font-weight:800;color:#b45309;margin:4px 0;">0 جنيه</div>
+            <div style="font-size:0.82rem;font-weight:700;color:#0f766e;">تُصرف لصاحب المركز الأول فقط عند إتمام ختمة الجولة — ثم يبدأ العد من 0 للجولة التالية (بينما الصدقة لا تُصفّر).</div>
+        </div>
+        <div class="quran-menu-option">
+            <label>👥 تفاصيل المشاركين في الجائزة الحالية</label>
+            <div id="penalty-breakdown-list" style="font-size:0.84rem;color:var(--text-muted);">البرطمان فاضي لحد دلوقتي.</div>
+        </div>
+        <div class="quran-menu-option">
+            <label>✅ سجل الفائزين بالجولات السابقة</label>
+            <div id="penalty-payouts-list" style="max-height:150px;overflow-y:auto;font-size:0.84rem;color:var(--text-muted);">لم يتم تسليم أي جائزة بعد.</div>
+        </div>
+        <button type="button" id="penalty-jar-close-btn" class="btn-secondary">إغلاق</button>
     </div>
 </div>
 
@@ -1100,7 +1130,7 @@
         <div class="kahf-popup-icon">😅🫙</div>
         <h2 style="color:#9a3412;">اتسجل عليك غرامة 10 جنيه!</h2>
         <p id="user-fine-popup-text" style="color:#7c2d12;">
-            شكلك نسيت تقرأ ورد أمس، فاتسجل عليك 10 جنيه في برطمان الصدقة. شد حيلك النهارده!
+            شكلك نسيت تقرأ ورد أمس، فاتسجل عليك 10 جنيه (5 ج صدقة + 5 ج برطمان العقوبات). شد حيلك النهارده!
         </p>
         <div class="kahf-popup-actions">
             <button type="button" id="user-fine-open-jar-btn" class="btn-submit" style="background:#ea580c;">افتح البرطمان</button>
@@ -1594,9 +1624,11 @@
     let sessionStartPage = null;
     let isKahfMode = false;
 
-    // ===== نظام برطمان الصدقة والغرامات (10 ج / تفريغ 100 ج FIFO) =====
-    const CHARITY_INTRO_KEY = 'sohbat_charity_intro_seen_v1';
+    // ===== نظام برطمان الصدقة وبرطمان العقوبات / الجائزة (10 ج = 5 صدقة + 5 عقوبات) =====
+    const CHARITY_INTRO_KEY = 'sohbat_charity_intro_seen_v2'; // v2 عشان البانر الجديد يظهر للكل مرة تانية
     const FINE_AMOUNT = 10;
+    const SADAQA_SHARE = 5;
+    const PENALTY_SHARE = 5;
     const PAYOUT_AMOUNT = 100;
 
     let activeGroupMembersCache = [];
@@ -1654,6 +1686,95 @@
             subEl.textContent = total === 0
                 ? 'البرطمان فاضي حالياً — اضغط لعرض التفاصيل'
                 : `متبقي ${PAYOUT_AMOUNT - total} جنيه عشان يكمل 100 — اضغط للتفاصيل`;
+        }
+    }
+
+    function updatePenaltyJarBarUI(groupData) {
+        const entries = Array.isArray(groupData?.penaltyJarEntries) ? groupData.penaltyJarEntries : [];
+        const total = getJarRemainingTotal(entries);
+        const round = groupData?.currentPrizeRound || 1;
+        const amtEl = document.getElementById('penalty-jar-bar-amount');
+        const subEl = document.getElementById('penalty-jar-bar-sub');
+        if (amtEl) amtEl.textContent = `${total} ج`;
+        if (subEl) subEl.textContent = `جولة الختمة #${round} (الهدف ${round * QURAN_TOTAL_PAGES} ص) • لأول مركز أول`;
+    }
+
+    function renderPenaltyJarModal() {
+        if (!activeGroupDataCache) return;
+        const entries = Array.isArray(activeGroupDataCache.penaltyJarEntries) ? activeGroupDataCache.penaltyJarEntries : [];
+        const payouts = Array.isArray(activeGroupDataCache.penaltyJarPayouts) ? activeGroupDataCache.penaltyJarPayouts : [];
+        const round = activeGroupDataCache.currentPrizeRound || 1;
+        const total = getJarRemainingTotal(entries);
+
+        document.getElementById('penalty-modal-round-label').textContent = `جائزة الجولة #${round} (الهدف: ${round * QURAN_TOTAL_PAGES} صفحة)`;
+        document.getElementById('penalty-modal-total').textContent = `${total} جنيه`;
+
+        const breakdownEl = document.getElementById('penalty-breakdown-list');
+        if (breakdownEl) {
+            const byUser = {};
+            entries.forEach(e => {
+                const rem = Number(e.remaining) || 0;
+                if (rem <= 0) return;
+                if (!byUser[e.uid]) byUser[e.uid] = { name: e.name || 'عضو', amount: 0, count: 0 };
+                byUser[e.uid].amount += rem;
+                byUser[e.uid].count += 1;
+            });
+            const userItems = Object.values(byUser).sort((a, b) => b.amount - a.amount);
+            if (userItems.length === 0) {
+                breakdownEl.innerHTML = 'البرطمان فاضي لحد دلوقتي.';
+            } else {
+                breakdownEl.innerHTML = userItems.map(u => `
+                    <div class="jar-breakdown-row">
+                        <span>${escapeHtml(u.name)} <small style="color:var(--text-muted);">(${u.count} ${u.count === 1 ? 'مرة' : 'مرات'})</small></span>
+                        <span style="color:#b45309;">${u.amount} جنيه</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        const listEl = document.getElementById('penalty-payouts-list');
+        if (payouts.length === 0) {
+            listEl.innerHTML = 'لم يتم تسليم أي جائزة بعد.';
+        } else {
+            listEl.innerHTML = payouts.slice().reverse().map(p =>
+                `<div style="padding:5px 0;border-bottom:1px dashed #e2e8f0;">🏆 جولة #${p.round}: <strong>${escapeHtml(p.winnerName)}</strong> فاز بـ <strong>${p.amount} جنيه</strong> (${escapeHtml(p.date || '')})</div>`
+            ).join('');
+        }
+    }
+
+    document.getElementById('open-penalty-jar-btn')?.addEventListener('click', () => {
+        renderPenaltyJarModal();
+        document.getElementById('penalty-jar-modal')?.classList.remove('hidden');
+    });
+    document.getElementById('penalty-jar-close-btn')?.addEventListener('click', () => {
+        document.getElementById('penalty-jar-modal')?.classList.add('hidden');
+    });
+
+    async function checkAndAwardPenaltyPrize(groupId, groupData, membersArray) {
+        if (!groupId || !groupData || !Array.isArray(membersArray) || membersArray.length === 0) return;
+        const currentRound = groupData.currentPrizeRound || 1;
+        const targetPages = currentRound * QURAN_TOTAL_PAGES;
+        const leader = membersArray[0]; // مرتبين تنازلياً حسب النقط
+
+        if (leader && (leader.totalPages || 0) >= targetPages) {
+            const penaltyEntries = Array.isArray(groupData.penaltyJarEntries) ? groupData.penaltyJarEntries : [];
+            const prizeAmount = getJarRemainingTotal(penaltyEntries);
+            const payouts = Array.isArray(groupData.penaltyJarPayouts) ? [...groupData.penaltyJarPayouts] : [];
+
+            payouts.push({
+                round: currentRound,
+                winnerUid: leader.id,
+                winnerName: leader.name || 'المركز الأول',
+                amount: prizeAmount,
+                date: getTodayStr()
+            });
+
+            await updateDoc(doc(db, 'groups', groupId), {
+                penaltyJarEntries: [], // تصفير برطمان العقوبات فقط
+                penaltyJarPayouts: payouts,
+                currentPrizeRound: currentRound + 1 // فتح الجولة التالية
+                // ملاحظة: charityJarEntries (برطمان الصدقة) لا يُلمس!
+            });
         }
     }
 
@@ -1745,33 +1866,60 @@
 
     async function addFineToJar(targetUid, targetName, reason = 'نسيت تقرأ النهاردة ولا إيه؟') {
         if (!selectedGroupId || !activeGroupDataCache) return;
-        const entries = Array.isArray(activeGroupDataCache.charityJarEntries)
+        const charityEntries = Array.isArray(activeGroupDataCache.charityJarEntries)
             ? [...activeGroupDataCache.charityJarEntries]
             : [];
-        const newEntry = {
-            id: `${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        const penaltyEntries = Array.isArray(activeGroupDataCache.penaltyJarEntries)
+            ? [...activeGroupDataCache.penaltyJarEntries]
+            : [];
+        const entryId = `${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        const todayStr = getTodayStr();
+
+        charityEntries.push({
+            id: entryId,
             uid: targetUid,
             name: targetName,
-            amount: FINE_AMOUNT,
-            remaining: FINE_AMOUNT,
-            date: getTodayStr(),
-            reason
-        };
-        entries.push(newEntry);
-        await updateDoc(doc(db, 'groups', selectedGroupId), { charityJarEntries: entries });
-        activeGroupDataCache.charityJarEntries = entries;
+            amount: SADAQA_SHARE,
+            remaining: SADAQA_SHARE,
+            date: todayStr,
+            reason: `${reason} (نصيب الصدقة)`
+        });
+
+        penaltyEntries.push({
+            id: entryId,
+            uid: targetUid,
+            name: targetName,
+            amount: PENALTY_SHARE,
+            remaining: PENALTY_SHARE,
+            date: todayStr,
+            reason: `${reason} (نصيب العقوبات)`
+        });
+
+        await updateDoc(doc(db, 'groups', selectedGroupId), {
+            charityJarEntries: charityEntries,
+            penaltyJarEntries: penaltyEntries
+        });
+        activeGroupDataCache.charityJarEntries = charityEntries;
+        activeGroupDataCache.penaltyJarEntries = penaltyEntries;
         updateCharityJarBarUI(activeGroupDataCache);
+        updatePenaltyJarBarUI(activeGroupDataCache);
         renderCharityJarModal();
-        alert(`😅 تم تسجيل غرامة 10 جنيه على "${targetName}" — نسيت تقرأ النهاردة ولا إيه؟`);
+        alert(`😅 تم تسجيل غرامة 10 جنيه على "${targetName}" (${SADAQA_SHARE} ج صدقة + ${PENALTY_SHARE} ج برطمان العقوبات)!`);
     }
 
     async function removeJarEntry(entryId) {
         if (!selectedGroupId || !activeGroupDataCache) return;
-        if (!confirm('هل تريد إلغاء/حذف هذه الغرامة من البرطمان؟')) return;
-        const entries = (activeGroupDataCache.charityJarEntries || []).filter(e => e.id !== entryId);
-        await updateDoc(doc(db, 'groups', selectedGroupId), { charityJarEntries: entries });
-        activeGroupDataCache.charityJarEntries = entries;
+        if (!confirm('هل تريد إلغاء/حذف هذه الغرامة من البرطمانين؟')) return;
+        const charityEntries = (activeGroupDataCache.charityJarEntries || []).filter(e => e.id !== entryId);
+        const penaltyEntries = (activeGroupDataCache.penaltyJarEntries || []).filter(e => e.id !== entryId);
+        await updateDoc(doc(db, 'groups', selectedGroupId), {
+            charityJarEntries: charityEntries,
+            penaltyJarEntries: penaltyEntries
+        });
+        activeGroupDataCache.charityJarEntries = charityEntries;
+        activeGroupDataCache.penaltyJarEntries = penaltyEntries;
         updateCharityJarBarUI(activeGroupDataCache);
+        updatePenaltyJarBarUI(activeGroupDataCache);
         renderCharityJarModal();
     }
 
@@ -1795,7 +1943,7 @@
         localStorage.setItem(seenKey, '1');
         const textEl = document.getElementById('user-fine-popup-text');
         if (textEl) {
-            textEl.textContent = `شكلك نسيت تقرأ ورد أمس (${yesterday}) في مجموعة "${groupData.name || ''}"، فاتسجل عليك ${myAutoFine.amount || FINE_AMOUNT} جنيه في برطمان الصدقة. شد حيلك النهارده عشان الستريك!`;
+            textEl.textContent = `شكلك نسيت تقرأ ورد أمس (${yesterday}) في مجموعة "${groupData.name || ''}"، فاتسجل عليك ${FINE_AMOUNT} جنيه (${SADAQA_SHARE} ج صدقة + ${PENALTY_SHARE} ج برطمان العقوبات). شد حيلك النهارده عشان الستريك!`;
         }
         document.getElementById('user-fine-popup-modal')?.classList.remove('hidden');
     }
@@ -1836,7 +1984,8 @@
 
         const finedKeys = Array.isArray(groupData.charityAutoFinedKeys) ? [...groupData.charityAutoFinedKeys] : [];
         const finedKeysSet = new Set(finedKeys);
-        const existingEntries = Array.isArray(groupData.charityJarEntries) ? [...groupData.charityJarEntries] : [];
+        const existingCharityEntries = Array.isArray(groupData.charityJarEntries) ? [...groupData.charityJarEntries] : [];
+        const existingPenaltyEntries = Array.isArray(groupData.penaltyJarEntries) ? [...groupData.penaltyJarEntries] : [];
         let addedCount = 0;
 
         membersArray.forEach((m) => {
@@ -1847,15 +1996,28 @@
 
             finedKeysSet.add(fineKey);
             finedKeys.push(fineKey);
-            existingEntries.push({
-                id: `auto_${m.id}_${yesterday}_${Math.floor(Math.random() * 1000)}`,
+            const autoId = `auto_${m.id}_${yesterday}_${Math.floor(Math.random() * 1000)}`;
+
+            existingCharityEntries.push({
+                id: autoId,
                 uid: m.id,
                 name: m.name || 'عضو',
-                amount: FINE_AMOUNT,
-                remaining: FINE_AMOUNT,
+                amount: SADAQA_SHARE,
+                remaining: SADAQA_SHARE,
                 date: yesterday,
-                reason: 'تلقائي: تخلف عن ورد أمس'
+                reason: 'تلقائي: تخلف عن ورد أمس (نصيب الصدقة)'
             });
+
+            existingPenaltyEntries.push({
+                id: autoId,
+                uid: m.id,
+                name: m.name || 'عضو',
+                amount: PENALTY_SHARE,
+                remaining: PENALTY_SHARE,
+                date: yesterday,
+                reason: 'تلقائي: تخلف عن ورد أمس (نصيب العقوبات)'
+            });
+
             addedCount++;
         });
 
@@ -1864,7 +2026,8 @@
         isAutoFiningRunning = true;
         try {
             await updateDoc(doc(db, 'groups', groupId), {
-                charityJarEntries: existingEntries,
+                charityJarEntries: existingCharityEntries,
+                penaltyJarEntries: existingPenaltyEntries,
                 charityAutoFinedKeys: finedKeys
             });
         } catch (err) {
@@ -3236,6 +3399,9 @@
             streakBrokenByUids: [],
             charityJarEntries: [],
             charityJarPayouts: [],
+            penaltyJarEntries: [],
+            penaltyJarPayouts: [],
+            currentPrizeRound: 1,
             charityAutoFineStartDate: getTodayStr(),
             charityAutoFinedKeys: [],
             createdAt: serverTimestamp()
@@ -3471,6 +3637,7 @@
             const groupData = gSnap.data();
 
             updateCharityJarBarUI({ id: groupId, ...groupData });
+            updatePenaltyJarBarUI({ id: groupId, ...groupData });
             maybeShowUserAutoFinePopup(groupId, groupData);
 
             document.getElementById('active-group-title').textContent = `مجموعة: ${groupData.name}`;
@@ -3528,6 +3695,8 @@
                 membersArray.sort((a, b) => b.totalPoints - a.totalPoints);
                 activeGroupMembersCache = membersArray;
                 autoCheckAndApplyCharityFines(groupId, groupData, membersArray);
+                updatePenaltyJarBarUI({ id: groupId, ...groupData });
+                checkAndAwardPenaltyPrize(groupId, groupData, membersArray);
 
                 const topPoints = membersArray.length > 0 ? membersArray[0].totalPoints : 0;
 
@@ -4101,4 +4270,3 @@
 
 </body>
 </html>
-
